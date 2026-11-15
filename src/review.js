@@ -18,7 +18,11 @@ function spectrum({ peaks, numbered, unit }, n) {
 
 export function reviewPage(book, r, focus, nav) {
   document.title = `${r.title} · My Chemistry`;
-  let first = store.get('rev:' + r.id) ?? {};   // question number → 1 if right at the first attempt, 0 if not
+  // Scores are stored under a versioned key. Version 2 began when review questions were replaced, so scores
+  // saved for the earlier questions are dropped rather than shown against new questions with the same number.
+  const key = 'rev2:' + r.id;
+  try { localStorage.removeItem('em:rev:' + r.id); } catch { /* storage blocked */ }
+  let first = store.get(key) ?? {};   // question number → 1 if right at the first attempt, 0 if not
   const tag = n => (first[n] === 1 ? '<span class="tag fill">right first time</span>' : first[n] === 0 ? '<span class="tag">tried before</span>' : '');
   const card = q => `<section class="step rq" id="q${q.n}" data-n="${q.n}">
       <div class="meta"><b>Question ${q.n}</b><span>about ${q.min} min</span><a href="#/${q.lesson}">Lesson ${q.lesson}: ${esc(lessonById[q.lesson].title)}</a><span class="was">${tag(q.n)}</span></div>
@@ -38,8 +42,8 @@ export function reviewPage(book, r, focus, nav) {
     </div></article>${nav}`;
 
   const score = () => { const v = Object.values(first); book.querySelector('#score').textContent = v.length ? `${v.filter(Boolean).length} right first time, ${v.length} of ${r.questions.length} tried` : ''; };
-  const record = (n, ok) => { if (first[n] === undefined) { first[n] = ok ? 1 : 0; store.set('rev:' + r.id, first); score(); } };
-  book.querySelector('#again').addEventListener('click', () => { store.set('rev:' + r.id, {}); reviewPage(book, r, null, nav); window.scrollTo(0, 0); });
+  const record = (n, ok) => { if (first[n] === undefined) { first[n] = ok ? 1 : 0; store.set(key, first); score(); } };
+  book.querySelector('#again').addEventListener('click', () => { store.set(key, {}); reviewPage(book, r, null, nav); window.scrollTo(0, 0); });
 
   for (const q of r.questions) {
     const el = book.querySelector('#q' + q.n), out = el.querySelector('.out'), show = el.querySelector('[data-show]');

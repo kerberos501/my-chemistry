@@ -74,13 +74,13 @@ Significant figures show how well a number is known. An answer cannot be known b
 - *significant figures*: The digits in a measured number that are known, plus one that is estimated.
 - *SI prefix*: A label such as milli, nano or pico that multiplies a unit by a power of ten.
 
-**Predict.** A calculator shows 92.181069… for 11.2 ÷ 12.15 × 100. What should be written down?
-- 92.181069
-- 92.18
-- 92.2 ✓
-- 92
+**Predict.** A calculator shows 76.851852… for 8.30 ÷ 10.80 × 100. What should be written down?
+- 76.851852
+- 76.85
+- 76.9 ✓
+- 77
 
-**Explain.** 92.2. The measurement 11.2 has three significant figures and 12.15 has four, so the answer is trusted to three. The 100 is exact (it defines percent) and does not limit anything.
+**Explain.** 76.9. The measurement 8.30 has three significant figures and 10.80 has four, so the answer is trusted to three. The 100 is exact (it defines percent) and does not limit anything.
 
 **Worked example.** An atom has a radius of 143 pm. Express this in centimetres.
 1. 1 pm = 10⁻¹² m and 1 cm = 10⁻² m.
@@ -1989,9 +1989,9 @@ Answer: Cl₂ < Br₂ < ICl
 
 **Try.** Which has the highest boiling point?
 - CH₄
-- C₃H₈
-- CH₃CH₂CH₂CH₂CH₃ (pentane) ✓
-- C(CH₃)₄ (neopentane)
+- C₄H₁₀ (butane)
+- CH₃(CH₂)₄CH₃ (hexane) ✓
+- (CH₃)₃CCH₂CH₃ (2,2-dimethylbutane)
 
 **Objectives.**
 - Rank substances by boiling point from their intermolecular forces.
@@ -2003,7 +2003,7 @@ Answer: Cl₂ < Br₂ < ICl
 - Saying a molecule “has more electrons” when two isomers have the same number.
 
 **Questions to ask.**
-- Why is neopentane a gas at room temperature while pentane is a liquid?
+- Hexane and 2,2-dimethylbutane have the same formula, C₆H₁₄. Why does hexane boil at a higher temperature?
 
 **Model.** A row of flasks on a hot plate, each with its molecules drawn above: which boils first?.
 

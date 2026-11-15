@@ -47,8 +47,8 @@ export default {
         siPrefix: ['SI prefix', 'A label such as milli, nano or pico that multiplies a unit by a power of ten.'],
       },
       needs: ['sciNotation'],
-      predict: { q: 'A calculator shows 92.181069… for 11.2 ÷ 12.15 × 100. What should be written down?', opts: ['92.181069', '92.18', '92.2', '92'], a: 2 },
-      explain: '92.2. The measurement 11.2 has three significant figures and 12.15 has four, so the answer is trusted to three. The 100 is exact (it defines percent) and does not limit anything.',
+      predict: { q: 'A calculator shows 76.851852… for 8.30 ÷ 10.80 × 100. What should be written down?', opts: ['76.851852', '76.85', '76.9', '77'], a: 2 },
+      explain: '76.9. The measurement 8.30 has three significant figures and 10.80 has four, so the answer is trusted to three. The 100 is exact (it defines percent) and does not limit anything.',
       worked: {
         q: 'An atom has a radius of 143 pm. Express this in centimetres.',
         steps: ['1 pm = 10⁻¹² m and 1 cm = 10⁻² m.', '143 pm × (10⁻¹² m ÷ 1 pm) × (1 cm ÷ 10⁻² m) = 143 × 10⁻¹⁰ cm.', 'In scientific notation: 1.43 × 10⁻⁸ cm, still three significant figures.'],

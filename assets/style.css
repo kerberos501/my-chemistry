@@ -152,7 +152,10 @@ ol.steps li[hidden] { display: none; }
   .bar .mark span { display: none; } .bar .btn { padding: 4px 9px !important; font-size: 13.5px !important; }
 }
 @media (prefers-reduced-motion: no-preference) { .flap, .stamp { animation: in .28s ease-out; } @keyframes in { from { opacity: 0; transform: translateY(-6px); } } .stamp { animation-name: stampin; } @keyframes stampin { from { opacity: 0; transform: rotate(7deg) scale(1.6); } } }
-@media print { body { background: #fff; } .bar, .turn { display: none; } .doc, .spread { box-shadow: none; margin: 0; max-width: none; } .note { break-inside: avoid; } }
+/* page footer: credits link and trademark notice */
+.site-foot { max-width: 1080px; margin: 0 auto 28px; padding: 0 16px; text-align: center; font-size: 13.5px; line-height: 1.5; color: rgba(241, 236, 223, 0.8); }
+.site-foot p { margin: 0 0 4px; } .site-foot a { color: inherit; }
+@media print { body { background: #fff; } .bar, .turn { display: none; } .doc, .spread { box-shadow: none; margin: 0; max-width: none; } .note { break-inside: avoid; } .site-foot { color: #444; } }
 
 /* working models: shared pieces */
 .model .lab { font: 600 13.5px/1.3 var(--serif); color: var(--part); margin: 4px 0 6px; }

@@ -18,10 +18,10 @@ function spectrum({ peaks, numbered, unit }, n) {
 
 export function reviewPage(book, r, focus, nav) {
   document.title = `${r.title} · My Chemistry`;
-  // Scores are stored under a versioned key. Version 2 began when review questions were replaced, so scores
-  // saved for the earlier questions are dropped rather than shown against new questions with the same number.
-  const key = 'rev2:' + r.id;
-  try { localStorage.removeItem('em:rev:' + r.id); } catch { /* storage blocked */ }
+  // Scores are stored under a versioned key. The version goes up whenever review questions are replaced, so scores
+  // saved for earlier questions are dropped rather than shown against new questions with the same number.
+  const key = 'rev3:' + r.id;
+  try { for (const old of ['rev:', 'rev2:']) localStorage.removeItem('em:' + old + r.id); } catch { /* storage blocked */ }
   let first = store.get(key) ?? {};   // question number → 1 if right at the first attempt, 0 if not
   const tag = n => (first[n] === 1 ? '<span class="tag fill">right first time</span>' : first[n] === 0 ? '<span class="tag">tried before</span>' : '');
   const card = q => `<section class="step rq" id="q${q.n}" data-n="${q.n}">

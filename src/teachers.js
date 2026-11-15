@@ -40,8 +40,8 @@ main.innerHTML = `
   <p>Natural logarithms are not assumed: lesson 4.5 introduces them where they are first used.</p>
 
   <h2 id="outside">Not in this course</h2>
-  <p>This course does not cover the topics below, so the book does not teach them. They are part of a full AP Chemistry course, and a class sitting the AP exam will need them from elsewhere.</p>
-  <div class="scroll"><table><thead><tr><th>Topic</th><th>AP unit</th><th>Note</th></tr></thead><tbody>${OUTSIDE.map(o => `<tr><td>${esc(o.topic)}</td><td class="n">${esc(o.ap)}</td><td>${esc(o.note ?? '')}</td></tr>`).join('')}</tbody></table></div>
+  <p>This course does not cover the topics below, so the book does not teach them. They are part of a full AP® Chemistry course, and a class taking the AP® Chemistry Exam will need them from elsewhere.</p>
+  <div class="scroll"><table><thead><tr><th>Topic</th><th>AP® Chemistry unit</th><th>Note</th></tr></thead><tbody>${OUTSIDE.map(o => `<tr><td>${esc(o.topic)}</td><td class="n">${esc(o.ap)}</td><td>${esc(o.note ?? '')}</td></tr>`).join('')}</tbody></table></div>
 
   ${notes}`;
 

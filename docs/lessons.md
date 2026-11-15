@@ -42,7 +42,7 @@ Answer: 13.9 g
 - Use the mass ratio from one sample to find a missing mass in another sample of the same compound.
 
 **Common errors.**
-- Inverting the ratio (the exam’s commonest wrong answer).
+- Inverting the ratio.
 - Scaling the total sample mass instead of one element.
 - Reaching for molar masses when the data already give the ratio.
 
@@ -105,8 +105,6 @@ Answer: 0.375 L
 
 **Model.** A counter of significant figures and a unit-conversion track.
 
-**Why this lesson is here.** Not tested as an item of its own, but the Exam 1 rubric deducts for units and significant figures, Exam 1 Q9 needs mL → L, and Exam 3 needs pm → cm and Å → m.
-
 ## 1.3 Names and formulas: Ions and compounds
 
 Metals lose electrons to form positive ions (cations); non-metals gain them to form negative ions (anions). An ionic formula is the smallest whole-number ratio of ions whose charges add to zero.
@@ -168,8 +166,6 @@ Answer: Ca(NO₃)₂, with 2 nitrate ions per formula unit
 
 **Model.** Ion tiles that click together until the charges cancel.
 
-**Why this lesson is here.** Exam 1 names compounds without always giving a formula (Q1 aluminum oxide, Q6 aluminum chloride, Q8 iron(III) oxide, Q12 sodium carbonate and calcium chloride), and every ionic equation depends on knowing each ion’s charge.
-
 ## 1.4 The mole: Counting by weighing
 
 Atoms are too small to count, so chemists weigh them. One mole is 6.022 × 10²³ particles, and the molar mass is the mass of one mole.
@@ -213,8 +209,6 @@ Answer: 20.5 g
 - Why is a mole of water (18 g) so much smaller than a mole of sugar (342 g)?
 
 **Model.** A balance that counts: grams on one dial, particles on the other.
-
-**Why this lesson is here.** Every calculation on Exam 1 from Q2 to Q9 starts with grams → moles. The exam prints the molar masses, but a student still has to know what they mean and which one to use.
 
 ## 1.5 Balanced equations: Atoms in, atoms out
 
@@ -270,8 +264,6 @@ Answer: 3 mol
 - Why may you change a coefficient but never a subscript?
 
 **Model.** Reactant and product pans with an atom counter under each.
-
-**Added beyond the exam.** Exam 1 prints its equations already balanced for the calculations, but Q12 to Q14 need students to write and balance the molecular equation themselves before splitting it into ions.
 
 ## 1.6 Mass to mass: Stoichiometry
 
@@ -458,8 +450,6 @@ Answer: 75 mL
 
 **Model.** A flask of dissolved ions with a concentration dial; add water and watch it fall.
 
-**Added beyond the exam.** Dilution (M₁V₁ = M₂V₂) is not on Exam 1 but is the natural next question once molarity is known, and it is needed to prepare any solution used in the laboratory.
-
 ## 1.10 What dissolves: Electrolytes and solubility
 
 A strong electrolyte exists in water entirely as ions; a weak electrolyte mostly stays as molecules; a non-electrolyte forms no ions at all.
@@ -518,8 +508,6 @@ Answer: Yes: Cu(OH)₂(s)
 - Why does “soluble” for an ionic compound also mean “strong electrolyte”?
 
 **Model.** A grid of cations against anions; each crossing stays clear or turns cloudy.
-
-**Added beyond the exam.** Weak electrolytes are not tested on Exam 1, but without them students cannot explain why a weak acid is written as a molecule in an ionic equation (lesson 1.12).
 
 ## 1.11 Ionic equations: Spectators and the net change
 
@@ -630,8 +618,6 @@ Answer: 0.120 M H₂SO₄
 - Why is the net ionic equation the same for HCl + NaOH and HNO₃ + KOH?
 
 **Model.** A burette dripping base into acid; H⁺ and OH⁻ pair off as water.
-
-**Added beyond the exam.** Exam 1 uses only strong acids and bases. Weak acids and titration are added so that students do not conclude every acid–base net ionic equation is H⁺ + OH⁻ → H₂O, and so that molarity is put to its main laboratory use.
 
 ## 1.13 Redox: Oxidation numbers
 
@@ -754,8 +740,6 @@ Answer: -75 J
 
 **Model.** A gas in a cylinder with a piston: heat arrows through the wall, work arrows on the piston.
 
-**Added beyond the exam.** Exam 2 asks only for the signs of q and w, but the signs mean nothing without the first law that ties them together. State functions are needed later for Hess’s law.
-
 ## 2.2 Specific heat: Heat and temperature change
 
 The heat needed to change a sample’s temperature depends on its mass, on the size of the change, and on what it is made of.
@@ -845,8 +829,6 @@ Answer: 0.409 J/g·°C
 
 **Model.** A hot metal block lowered into an insulated cup of water; two temperature traces meet.
 
-**Added beyond the exam.** The same method with a reaction in the cup gives the heat of the reaction: q(reaction) = −q(solution). That link, used in the next lesson, is not on Exam 2 but is how every ΔH in the tables was measured.
-
 ## 2.4 Enthalpy: Heat of reaction
 
 The heat a reaction gives out or takes in at constant pressure is its enthalpy change, ΔH. Exothermic reactions release heat and have a negative ΔH; endothermic reactions absorb it and have a positive ΔH.
@@ -891,8 +873,6 @@ Answer: 445 kJ
 - An instant cold pack gets cold. Is the reaction inside exothermic or endothermic?
 
 **Model.** An energy level diagram: reactants on one shelf, products on another, the gap labelled ΔH.
-
-**Why this lesson is here.** Exam 2 jumps straight to Hess’s law and enthalpies of formation. Both rest on three ideas taught here and tested nowhere on their own: what ΔH is, that it scales with the coefficients, and that it changes sign when the equation is reversed.
 
 ## 2.5 Hess’s law: Adding reactions
 
@@ -982,8 +962,6 @@ Answer: -1322.9 kJ
 - How is “products minus reactants” just Hess’s law in disguise?
 
 **Model.** A height chart with the elements at zero and compounds on rungs above and below.
-
-**Added beyond the exam.** The exam’s table leaves O₂ out without comment; students need to know why its value is zero.
 
 ## 2.7 Light: Waves and photons
 
@@ -1087,8 +1065,6 @@ Answer: 2920000000000000 s⁻¹
 
 **Model.** A ladder of levels that crowd together near the top; an electron jumps and a coloured photon leaves.
 
-**Added beyond the exam.** The equation sheet writes the two levels as n₂ and n₁ without saying which is which. Reading it as final and initial makes the sign of ΔE tell you absorption from emission.
-
 ## 2.9 Orbitals: Quantum numbers
 
 An electron in an atom is described by an orbital: a region where it is likely to be found. Three quantum numbers name the orbital and a fourth gives the electron’s spin.
@@ -1148,8 +1124,6 @@ Answer: l = 0, 1, 2; 9 orbitals
 
 **Model.** A building of shells and subshells: pick n, l and mₗ and the orbital’s shape appears.
 
-**Added beyond the exam.** Exam 2 Q18 asks for all four quantum numbers of one electron. That cannot be done by rule alone; students need to know what each number means and which values are allowed.
-
 ## 2.10 Electron configurations: Filling the orbitals
 
 In the ground state, electrons fill the lowest-energy orbitals available. The periodic table gives the order: read it left to right, row by row, through the s, p, d and f blocks.
@@ -1165,7 +1139,7 @@ Within a subshell, electrons go one to each orbital with the same spin before an
 - Valence electrons are those in the outermost shell (for main-group elements, the s and p electrons of the highest n).
 - Exceptions: Cr is [Ar] 4s¹ 3d⁵ and Cu is [Ar] 4s¹ 3d¹⁰; a half-filled or filled d subshell is extra stable.
 - Ions: transition metals lose their outer s electrons before d electrons. Fe²⁺ is [Ar] 3d⁶.
-- The exam’s convention for the “last electron”: fill mₗ from −l up to +l with spin +½ first, then go round again with −½.
+- This book’s convention for the “last electron”: fill mₗ from −l up to +l with spin +½ first, then go round again with −½.
 
 **Key words.**
 - *electron configuration*: A list of the occupied subshells of an atom and the number of electrons in each.
@@ -1182,7 +1156,7 @@ Within a subshell, electrons go one to each orbital with the same spin before an
 
 **Explain.** 3d. Scandium to zinc, the first row of the d block, sits in the fourth row of the table but fills the 3d subshell. Only when 3d is full does 4p begin. There is no 4d until the fifth row.
 
-**Worked example.** Write the ground-state configuration of iron (Z = 26) and give the four quantum numbers of the last electron added, using the exam’s convention.
+**Worked example.** Write the ground-state configuration of iron (Z = 26) and give the four quantum numbers of the last electron added, using this book’s convention.
 1. Argon accounts for 18 electrons; 8 remain: [Ar] 4s² 3d⁶.
 2. The last electron is the sixth one in 3d, so n = 3 and l = 2.
 3. Five electrons fill mₗ = −2, −1, 0, +1, +2 with spin +½. The sixth pairs up in the first orbital.
@@ -1208,8 +1182,6 @@ Answer: 15 electrons
 - Why do elements in the same group have similar chemistry?
 
 **Model.** A periodic table whose s, p, d and f blocks light up as electrons are dealt in.
-
-**Added beyond the exam.** The Cr and Cu exceptions and the configurations of ions are not on Exam 2, but ion configurations are needed for ionic radius (2.13) and for bonding in Part 3.
 
 ## 2.11 The pull of the nucleus: Coulomb’s law and shielding
 
@@ -1253,8 +1225,6 @@ Answer: 5
 - Down a group Z(eff) barely changes. What does change?
 
 **Model.** A nucleus, a screen of core electrons, and a valence electron feeling what is left of the pull.
-
-**Why this lesson is here.** Never asked directly, but it is the reason behind every periodic-trend item on Exam 2 (Q7, Q8, Q14, Q15, Q19) and behind where the peaks sit in a photoelectron spectrum. Without it the trends are a list to memorise.
 
 ## 2.12 Photoelectron spectra: Seeing the subshells
 
@@ -1353,8 +1323,6 @@ Answer: Cl < Mg < K
 
 **Model.** A periodic table of circles drawn to scale; add or remove an electron and watch one change.
 
-**Added beyond the exam.** Isoelectronic ions are not on Exam 2 but are the standard next question after “compare O²⁻ and S²⁻”, and the reasoning is the same.
-
 ## 2.14 Losing electrons: Ionization energy
 
 Ionization energy is the energy needed to remove an electron from a gaseous atom. It rises across a period (greater effective nuclear charge) and falls down a group (the electron is farther away).
@@ -1410,8 +1378,6 @@ Answer: Aluminum
 - Why is the first ionization energy of neon higher than that of fluorine, and of sodium so much lower than either?
 
 **Model.** An atom giving up electrons one at a time; a bar chart of the energies with one sudden step.
-
-**Added beyond the exam.** Electronegativity is not on Exam 2, but Exam 3 uses it from the first question (bond polarity, molecular polarity, hydrogen bonding). It belongs with the other trends.
 
 # Part 3. Bonds, shapes and solids
 
@@ -1472,8 +1438,6 @@ Answer: NaF ionic; HCl polar covalent; Cl₂ non-polar covalent
 - Why does MgO melt at 2852 °C and NaCl at 801 °C?
 
 **Model.** Two atoms on a slider of electronegativity difference; the shared electrons drift, then jump.
-
-**Why this lesson is here.** Exam 3 opens with Lewis structures, but every polarity and intermolecular-force item (Q1, Q4, Q12 to Q15, Q19) needs bond polarity first, and Q19 needs the idea of an ionic solid dissolving. None of this is tested on its own.
 
 ## 3.2 Lewis structures: Counting valence electrons
 
@@ -1575,8 +1539,6 @@ Answer: 1
 - Why must the formal charges add up to the overall charge?
 
 **Model.** Three drawings of one ion that blend into a single averaged picture.
-
-**Added beyond the exam.** The reference sheet gives the formal-charge formula, but the N₂O₄ in Q1 also needs resonance, which the exam never names. Resonance is also why NO₂⁻, CO₃²⁻ and SO₂ in Q5 and Q9 count as three electron domains.
 
 ## 3.4 Breaking the octet rule: Exceptions
 
@@ -1787,8 +1749,6 @@ Answer: H₂CO: sp²; SF₄: sp³d
 
 **Model.** One s and three p orbitals pour into a mixer; identical hybrids come out pointing at the corners of a shape.
 
-**Added beyond the exam.** This course tests sp³d and sp³d² (Q5, Q8, Q9, Q20). The current AP Chemistry course description examines only sp, sp² and sp³, so students who also sit the AP exam should know the longer list is a course requirement, not an AP one.
-
 ## 3.8 Sigma and pi bonds: Counting bonds in a structure
 
 A sigma (σ) bond is an end-to-end overlap of orbitals along the line between two atoms. A pi (π) bond is a side-by-side overlap of p orbitals above and below that line.
@@ -1841,8 +1801,6 @@ Answer: 6 σ bonds
 - Why can the two ends of ethane spin freely but the two ends of ethene cannot?
 
 **Model.** Two atoms whose orbitals overlap end to end, then side by side above and below.
-
-**Added beyond the exam.** Q6 and Q7 show a large drawn molecule and ask for one kind of bond. Reading such a drawing, and counting only what is asked, is a skill the exam assumes and nothing before it teaches.
 
 ## 3.9 Bond enthalpy: Breaking and making bonds
 
@@ -1951,8 +1909,6 @@ Answer: CH₃Cl dipole–dipole; CH₃NH₂ hydrogen bonding; CCl₄ London disp
 
 **Model.** Pairs of molecules approaching: flickering charge clouds, lined-up dipoles, an H reaching for a lone pair.
 
-**Added beyond the exam.** Ion–dipole forces are the answer to Q19 but are easy to leave out of a list that stops at hydrogen bonding.
-
 ## 3.11 Boiling points: Forces and properties
 
 The stronger the forces between molecules, the more energy it takes to separate them, and the higher the boiling point.
@@ -2006,8 +1962,6 @@ Answer: Cl₂ < Br₂ < ICl
 - Hexane and 2,2-dimethylbutane have the same formula, C₆H₁₄. Why does hexane boil at a higher temperature?
 
 **Model.** A row of flasks on a hot plate, each with its molecules drawn above: which boils first?.
-
-**Added beyond the exam.** Vapour pressure and solubility are not on Exam 3, but they are the same reasoning applied to different properties and are needed for any further work on liquids and solutions.
 
 ## 3.12 Solids: Crystals and unit cells
 
@@ -2064,8 +2018,6 @@ Answer: 4 atoms
 - Why does graphite conduct electricity when diamond, also pure carbon, does not?
 
 **Model.** A cube that repeats in every direction; slice it to see how much of each atom is inside.
-
-**Why this lesson is here.** Exam 3 is titled “…Intermolecular Forces & Solids” and its reference sheet gives edge-length formulas, but nothing gives the number of atoms in each cell. Q16 and Q17 cannot be started without it.
 
 ## 3.13 Density of a crystal: Unit-cell calculations
 
@@ -2220,8 +2172,6 @@ Answer: More surface, more collisions per second, higher rate
 
 **Model.** A box of bouncing particles with dials for concentration, temperature and surface area, and a counter of successful collisions.
 
-**Added beyond the exam.** The Final starts with rate calculations. Its Q1 lists temperature, surface area, catalyst and concentration as answer choices, and nothing earlier in the course explains why any of them matters.
-
 ## 4.2 Measuring rate: Change over time
 
 A rate is a change in concentration divided by the time it took, in M/s. It is the slope of a concentration–time graph, and it usually falls as the reactants are used up.
@@ -2272,8 +2222,6 @@ Answer: 0.06 M/s
 - Why does the rate of most reactions fall as time goes on?
 
 **Model.** A concentration–time graph with a reactant falling and a product rising; a tangent line you can slide.
-
-**Added beyond the exam.** Initial rate is the quantity used in the method of initial rates (4.4); the Final uses the idea without defining it.
 
 ## 4.3 Rate laws: Order and the rate constant
 
@@ -2430,8 +2378,6 @@ Answer: 30 s
 
 **Model.** A decay curve stepping down by half in equal times, with its ln[A] plot drawn as a straight line beside it.
 
-**Added beyond the exam.** These items need ln and eˣ, which the course has not used before. A line on what they are and how they undo each other is included so the mathematics does not hide the chemistry.
-
 ## 4.6 Zero and second order: Straight-line plots
 
 Each order has its own integrated rate law, and each gives a straight line when the right quantity is plotted against time.
@@ -2486,8 +2432,6 @@ Answer: 10. s
 - Two of three plots look almost straight over a short time. What would you do to tell them apart?
 
 **Model.** One set of data plotted three ways; only one of the three graphs is a straight line.
-
-**Added beyond the exam.** Zero-order reactions are asked about (Q17) but their integrated law and half-life are never used in a calculation; they are given here so the set of three is complete.
 
 ## 4.7 Temperature: The spread of molecular energies
 
@@ -2547,8 +2491,6 @@ Answer: about 1.93 times
 - Why does the area under the curve stay the same when the gas is heated?
 
 **Model.** A hump-shaped curve of molecular energies with a movable line at Eₐ; warm the gas and the tail past the line swells.
-
-**Added beyond the exam.** Q1 is a kinetic-energy distribution and Q18 mentions “frequency factors”. Both come from the Arrhenius picture, which the Final assumes. Kelvin is introduced here because the course has no gases unit to introduce it.
 
 ## 4.8 Energy profiles: Activation energy and the transition state
 
@@ -2661,8 +2603,6 @@ Answer: NO₂ + CO → NO + CO₂; rate = k[NO₂]²
 - Why are elementary steps involving three particles at once so rare?
 
 **Model.** A two-stage production line with a narrow gate at one stage; the queue forms there.
-
-**Added beyond the exam.** Q11 and Q19 both put a fast reversible step before the slow one. Solving them needs the idea that forward and reverse rates balance, which belongs to an equilibrium unit this course does not have. Just enough of it is taught here.
 
 ## 4.10 Catalysts and intermediates: A lower hill
 

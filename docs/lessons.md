@@ -432,12 +432,12 @@ A soluble ionic compound separates into its ions when it dissolves, so each ion�
 
 **Explain.** 0.20 M MgCl₂. Each formula unit of MgCl₂ releases two chloride ions, so [Cl⁻] = 2 × 0.20 = 0.40 M. NaCl releases one, giving 0.30 M. Count the ions before comparing.
 
-**Worked example.** Zn + 2 HCl → ZnCl₂ + H₂. What mass of hydrogen forms when 6.54 g of zinc is added to 150. mL of 1.00 M HCl?
-1. Zn: 6.54 g ÷ 65.38 g/mol = 0.1000 mol. HCl: 0.150 L × 1.00 mol/L = 0.150 mol.
-2. Divide by coefficients: Zn 0.1000 ÷ 1 = 0.1000; HCl 0.150 ÷ 2 = 0.0750. HCl is limiting.
-3. 0.150 mol HCl × (1 mol H₂ ÷ 2 mol HCl) × 2.016 g/mol = 0.151 g H₂.
+**Worked example.** 2 AgNO₃ + K₂CrO₄ → Ag₂CrO₄ + 2 KNO₃, and Ag₂CrO₄ forms as a brick-red solid. What mass of Ag₂CrO₄ forms when 50.0 mL of 0.100 M AgNO₃ is mixed with 30.0 mL of 0.100 M K₂CrO₄? (Ag₂CrO₄ = 331.7 g/mol)
+1. AgNO₃: 0.0500 L × 0.100 mol/L = 0.00500 mol. K₂CrO₄: 0.0300 L × 0.100 mol/L = 0.00300 mol.
+2. Divide by coefficients: AgNO₃ 0.00500 ÷ 2 = 0.00250; K₂CrO₄ 0.00300 ÷ 1 = 0.00300. AgNO₃ is limiting.
+3. 0.00500 mol AgNO₃ × (1 mol Ag₂CrO₄ ÷ 2 mol AgNO₃) × 331.7 g/mol = 0.829 g Ag₂CrO₄.
 
-Answer: 0.151 g of H₂
+Answer: 0.829 g of Ag₂CrO₄
 
 **Try.** What volume of 2.00 M HCl contains 0.150 mol of HCl? Give your answer in mL.
 Answer: 75 mL
@@ -609,11 +609,11 @@ Strong acids and strong bases are fully ionized, so every strong acid–strong b
 
 Answer: 0.120 M H₂SO₄
 
-**Try.** What is the net ionic equation for the reaction of HBr(aq) with Ca(OH)₂(aq)?
-- Ca²⁺(aq) + 2 Br⁻(aq) → CaBr₂(s)
+**Try.** The complete ionic equation for H₂SO₄(aq) + 2 KOH(aq) is 2 H⁺(aq) + SO₄²⁻(aq) + 2 K⁺(aq) + 2 OH⁻(aq) → 2 K⁺(aq) + SO₄²⁻(aq) + 2 H₂O(l). What is the net ionic equation, in lowest whole-number coefficients?
 - 2 H⁺(aq) + 2 OH⁻(aq) → 2 H₂O(l)
 - H⁺(aq) + OH⁻(aq) → H₂O(l) ✓
-- No reaction occurs
+- 2 K⁺(aq) + SO₄²⁻(aq) → K₂SO₄(aq)
+- 2 H⁺(aq) + SO₄²⁻(aq) + 2 OH⁻(aq) → SO₄²⁻(aq) + 2 H₂O(l)
 
 **Objectives.**
 - Recognise acids, bases and neutralization reactions, and tell neutralization from the other reaction types.

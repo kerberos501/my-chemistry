@@ -2,14 +2,21 @@
 import { A } from './chem.js';
 import { esc } from './ui.js';
 
-const COMPOUNDS = [
+export const COMPOUNDS = [
   { id: 'MgO', name: 'magnesium oxide', a: ['Mg', 1, 'magnesium'], b: ['O', 1, 'oxygen'] },
   { id: 'H2O', name: 'water', a: ['H', 2, 'hydrogen'], b: ['O', 1, 'oxygen'] },
   { id: 'FeS', name: 'iron(II) sulfide', a: ['Fe', 1, 'iron'], b: ['S', 1, 'sulfur'] },
   { id: 'CO2', name: 'carbon dioxide', a: ['C', 1, 'carbon'], b: ['O', 2, 'oxygen'] },
 ];
 const fmt = (x, n = 3) => Number(x).toPrecision(n).replace(/\.?0+e/, 'e');
-const TARGET = 8.00; // challenge: a sample of magnesium oxide that holds exactly 8.00 g of oxygen
+export const TARGET = 8.00; // challenge: a sample of magnesium oxide that holds exactly 8.00 g of oxygen
+/** How a sample of `mass` grams of a compound splits into its two elements (masses in g), the fixed mass ratio b ÷ a,
+ *  and the sample mass that holds the challenge's TARGET grams of element b. Tested in test/early-models.test.mjs. */
+export function split(comp, mass) {
+  const [ea, na] = comp.a, [eb, nb] = comp.b;
+  const ma = A[ea] * na, mb = A[eb] * nb, tot = ma + mb;
+  return { ma, mb, tot, ga: mass * ma / tot, gb: mass * mb / tot, ratio: mb / ma, forTarget: TARGET * tot / mb };
+}
 
 export function mountModel(host, onStamp) {
   let comp = COMPOUNDS[0], mass = 6.0, found = new Set();
@@ -36,9 +43,8 @@ export function mountModel(host, onStamp) {
   </section>`;
   const $ = id => host.querySelector('#' + id);
   const draw = () => {
-    const [ea, na, an] = comp.a, [eb, nb, bn] = comp.b;
-    const ma = A[ea] * na, mb = A[eb] * nb, tot = ma + mb;
-    const ga = mass * ma / tot, gb = mass * mb / tot, side = 40 + mass * 2.7;
+    const [, , an] = comp.a, [, , bn] = comp.b;
+    const { ma, mb, tot, ga, gb } = split(comp, mass), side = 40 + mass * 2.7;
     $('m11s').setAttribute('width', side); $('m11s').setAttribute('height', side);
     $('m11s').setAttribute('x', 84 - side / 2); $('m11s').setAttribute('y', 120 - side / 2);
     $('m11sl').textContent = `${mass.toFixed(1)} g ${comp.name}`;

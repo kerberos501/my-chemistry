@@ -1,33 +1,42 @@
 /* My Chemistry — a lab notebook on a bench. Paper, ink, and four reagent colours, one per part. */
-@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/source-serif-4-latin-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215; }
-@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("fonts/source-serif-4-latin-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070-209F, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215; }
-@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/source-serif-4-greek-normal.woff2") format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSerif4Variable-Roman.ttf.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSerif4Variable-Italic.ttf.woff2") format("woff2"); }
+@font-face { font-family: "STIX Two Math"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/STIXTwoMath-Regular.woff2") format("woff2"); }
+/* Ionic charges and Unicode superscripts (A9.16 owner review): Source Serif 4 has ¹ ² ³ but not ⁺ or ⁻, so a charge such as ²⁻ mixed
+   two fonts with different superscript sizes and heights. This face serves only the superscript digits, signs and ⁿ, all from
+   the bundled STIX Two Math, so a whole charge or exponent comes from one font. Ordinary +, −, digits and subscripts are untouched. Its URL has its own
+   query string on purpose: sharing the math face's URL let Chrome reuse the range-limited font for MathML, and radicals lost the width of √. */
+@font-face { font-family: "Book Superscripts"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/STIXTwoMath-Regular.woff2?superscripts") format("woff2"); unicode-range: U+00B2-00B3, U+00B9, U+2070, U+2074-207B, U+207F; }
 @font-face { font-family: "Caveat"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/caveat-latin-normal.woff2") format("woff2"); }
 
 :root {
   --bench: #27312f; --paper: #f8f4e9; --paper-2: #efe8d6; --rule: rgba(46, 92, 110, 0.13);
   --ink: #1c2433; --ink-2: #4c5566; --line: rgba(28, 36, 51, 0.16);
-  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --part: var(--u1);
+  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --part: var(--u1);
   --good: #23794c; --bad: #a8321f; --hi: #f2d24b;
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif; --hand: "Caveat", "Segoe Script", cursive;
+  --serif: "Book Superscripts", "Source Serif 4", "STIX Two Math", Georgia, "Times New Roman", serif; --hand: "Book Superscripts", "Caveat", "Segoe Script", cursive;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bench: #141a19; --paper: #23272b; --paper-2: #2b3035; --rule: rgba(150, 190, 205, 0.09);
     --ink: #ece7da; --ink-2: #b3b0a6; --line: rgba(236, 231, 218, 0.18);
-    --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
+    --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
 }
 :root[data-theme="dark"] { --bench: #141a19; --paper: #23272b; --paper-2: #2b3035; --rule: rgba(150, 190, 205, 0.09);
   --ink: #ece7da; --ink-2: #b3b0a6; --line: rgba(236, 231, 218, 0.18);
-  --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
+  --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
+/* Printing always uses the light colours, whatever the screen theme, so text and equations print dark on white paper. */
+@media print { :root:root, :root:root[data-theme="dark"] { --bench: #fff; --paper: #fff; --paper-2: #f3efe4; --rule: rgba(46, 92, 110, 0.13); --ink: #1c2433; --ink-2: #4c5566; --line: rgba(28, 36, 51, 0.16);
+  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --good: #23794c; --bad: #a8321f; --hi: #f2d24b; color-scheme: light; } }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bench); color: var(--ink); font: 400 17px/1.55 var(--serif); -webkit-font-smoothing: antialiased; }
-[data-u="u1"] { --part: var(--u1); } [data-u="u2"] { --part: var(--u2); } [data-u="u3"] { --part: var(--u3); } [data-u="u4"] { --part: var(--u4); }
+[data-u="u1"] { --part: var(--u1); } [data-u="u2"] { --part: var(--u2); } [data-u="u3"] { --part: var(--u3); } [data-u="u4"] { --part: var(--u4); } [data-u="u5"] { --part: var(--u5); } [data-u="u6"] { --part: var(--u6); } [data-u="u7"] { --part: var(--u7); } [data-u="u8"] { --part: var(--u8); }
 a { color: var(--part); text-underline-offset: 0.15em; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--part); outline-offset: 2px; border-radius: 4px; }
+h1[tabindex="-1"]:focus { outline: none; }   /* focused only so screen readers start at the new page's heading */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 h1, h2, h3, p { margin: 0; }
 
@@ -179,6 +188,7 @@ table.tally { border-collapse: collapse; width: 100%; font-size: 14.5px; margin-
 table.solgrid { border-collapse: separate; border-spacing: 2px; font-size: 13px; margin: 0 auto; } .solgrid th { font-weight: 620; padding: 1px 4px; white-space: nowrap; }
 .solgrid button { width: 42px; height: 25px; border: 1.2px solid var(--line); border-radius: 4px; background: var(--paper); cursor: pointer; font-size: 12.5px; color: var(--ink-2); padding: 0; }
 .solgrid button.s { background: color-mix(in srgb, var(--ink-2) 38%, var(--paper)); color: var(--ink); font-weight: 700; } .solgrid button.sl { background: color-mix(in srgb, var(--ink-2) 16%, var(--paper)); } .solgrid button.na { opacity: 0.45; }
+.solgrid button.rx { font-style: italic; color: var(--ink); border-style: dashed; }
 .solgrid button.was { outline: 2px dashed var(--ink-2); outline-offset: 0; } .solgrid button.new { outline: 3px solid var(--part); outline-offset: 0; }
 dl.eqs { margin: 0; font-size: 15.5px; } .eqs div { margin-bottom: 7px; } .eqs dt { font: 600 13px/1.3 var(--serif); color: var(--part); } .eqs dd { margin: 0; } .eqs .spec { color: var(--ink-2); } .eqs .spec.cut { text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 2px; opacity: 0.7; }
 form.challenge { align-items: center; }
@@ -203,4 +213,226 @@ form.challenge { align-items: center; }
 
 /* Part 3: drawings with worked answers, spectra on review pages */
 .sketch { margin: 10px 0 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-2); } .sketch svg, .pes svg { display: block; width: 100%; height: auto; }
-.pes { margin: 4px 0 12px; max-width: 34em; } .rq .given { white-space: pre-line; } .model select { font: inherit; padding: 4px 8px; border: 1.2px solid var(--line); border-radius: 6px; background: var(--paper); color: inherit; }
+.pes { margin: 4px 0 12px; max-width: 34em; } .rplot { margin: 4px 0 12px; max-width: 34em; } .rplot svg { display: block; width: 100%; height: auto; } .rlewis { margin: 4px 0 12px; max-width: 34em; } .rlewis svg { display: block; width: 100%; height: auto; } .rlewis figcaption { font-size: 14px; margin-top: 2px; } .rev-extra { margin-top: 34px; padding-top: 14px; border-top: 1.5px dashed var(--line); } .rq-opt { border-style: dashed; } .rplot figcaption { font-size: 14px; margin-top: 2px; } .rplot-data caption { text-align: left; font-size: 13.5px; font-weight: 600; } .tag.ext { border-style: dashed; } .rq .given { white-space: pre-line; } .model select { font: inherit; padding: 4px 8px; border: 1.2px solid var(--line); border-radius: 6px; background: var(--paper); color: inherit; }
+
+/* the expanded part of a lesson (src/deeper.js): below the spread, same paper and type */
+.why { margin: -6px 0 16px; padding: 8px 12px; border-left: 3px solid var(--part); background: color-mix(in srgb, var(--part) 6%, var(--paper)); font-size: 16px; max-width: 34em; }
+.why b { color: var(--part); }
+.deep { margin-top: 18px; min-height: 0; }
+.deep .page { max-width: 52em; margin: 0 auto; width: 100%; }   /* width: auto margins in a grid item would size it to its widest table */
+.deep .sec { margin-bottom: 22px; }
+.deep .sec h3, .deep .further h3 { font: 640 21px/1.25 var(--serif); margin-bottom: 8px; color: var(--ink); }
+.deep .sec p, .deep .further p { margin-bottom: 10px; max-width: 40em; }
+h2.dh { font: 640 24px/1.2 var(--serif); margin: 30px 0 10px; padding-top: 12px; border-top: 1.5px solid var(--line); color: var(--part); }
+.dnote { font-size: 15px; font-style: italic; color: var(--ink-2); margin-bottom: 10px; }
+details.ex { border: 1px solid var(--line); border-radius: 5px; padding: 10px 14px; margin-bottom: 10px; background: var(--paper); }
+details.ex > summary { cursor: pointer; line-height: 1.4; }
+details.ex > summary b { color: var(--part); }
+details.ex[open] > summary { margin-bottom: 10px; }
+dl.plan { margin: 0 0 8px; font-size: 15.5px; } dl.plan div { margin-bottom: 3px; } dl.plan dt { display: inline; font-weight: 620; color: var(--part); } dl.plan dt::after { content: ": "; } dl.plan dd { display: inline; margin: 0; }
+.meaning { margin-top: 6px; font-size: 16px; } .meaning b { color: var(--part); }
+.acts { margin-top: 8px; }
+ul.watch { list-style: none; padding: 0; margin: 0; }
+ul.watch li { border-left: 3px solid var(--bad); padding: 6px 12px; margin-bottom: 10px; background: color-mix(in srgb, var(--bad) 5%, var(--paper)); border-radius: 0 5px 5px 0; }
+ul.watch .wrong { font-weight: 620; color: var(--bad); } ul.watch .right { font-size: 16px; margin-top: 3px; }
+ol.pset { padding-left: 0; list-style: none; counter-reset: pq; margin: 0; }
+ol.pset li.pq { counter-increment: pq; }
+ol.pset li.pq > .q::before { content: counter(pq) ". "; font-weight: 700; color: var(--part); }
+.flap .explain { display: block; margin-top: 6px; }
+details.further { margin-top: 26px; border: 1.5px dashed color-mix(in srgb, var(--part) 55%, transparent); border-radius: 6px; padding: 10px 16px; }
+details.further > summary { cursor: pointer; font: 640 22px/1.2 var(--serif); color: var(--part); }
+details.further[open] > summary { margin-bottom: 8px; }
+figure.reftable { margin: 18px 0 22px; }
+figure.reftable figcaption { font: 640 17px/1.3 var(--serif); margin-bottom: 4px; }
+figure.reftable table { font-size: 15px; border-collapse: collapse; width: auto; min-width: 60%; }
+figure.reftable th, figure.reftable td { text-align: left; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line); background: none; white-space: nowrap; }
+figure.reftable thead th { border-bottom: 1.5px solid var(--ink); font-size: 14px; color: var(--ink-2); }
+figure.reftable tbody th { font-weight: 600; }
+figure.reftable .source, details.ex .source { font-size: 13.5px; font-style: italic; color: var(--ink-2); margin-top: 4px; }
+details.ex .source { margin-top: 8px; overflow-wrap: anywhere; }
+figure.reftable .notes { font-size: 14px; color: var(--ink-2); margin: 4px 0 0; padding-left: 18px; }
+.keypoints { margin-top: 26px; } .keypoints ul { margin: 0; padding-left: 20px; } .keypoints li { margin-bottom: 6px; } .keypoints li::marker { color: var(--part); }
+@media print { .deep ol.steps li[hidden] { display: list-item !important; } .deep .ans[hidden], .deep .meaning[hidden], .deep .source[hidden], .deep .sketch[hidden] { display: block !important; } .deep details > summary { list-style: none; } .deep .acts, .deep .tryrow button { display: none; } .deep .sec, .deep details.ex, .deep li.pq, figure.reftable { break-inside: avoid; } }
+
+/* the gas box (model 4.11) */
+.gb-run { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 10px; font-size: 15px; }
+.gb-grid { display: grid; gap: 10px; }
+.gb-box { margin: 0 auto; width: 100%; max-width: 420px; } .gb-box canvas { display: block; width: 100%; height: auto; aspect-ratio: 300 / 236; }
+.gb-box figcaption { font-size: 13px; color: var(--ink-2); font-style: italic; margin-top: 4px; }
+.gb-read { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px; } .gb-cmp { grid-column: 1 / -1; }
+.gb-p { border-left: 3px solid var(--line); padding: 2px 0 2px 10px; }
+.gb-p .lab { display: block; margin: 0; } .gb-p b { font: 620 19px/1.3 var(--serif); font-variant-numeric: tabular-nums; } .gb-p small { display: block; font-size: 13px; color: var(--ink-2); }
+.gb-p.inst { border-left-color: color-mix(in srgb, var(--bad) 60%, transparent); }
+.gb-bar { position: relative; height: 8px; background: var(--paper-2); border-radius: 4px; margin: 4px 0 2px; overflow: hidden; }
+.gb-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--bad) 55%, transparent); }
+.gb-bar s { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--part); }
+.gb-cmp { font-size: 14.5px; }
+.gb-graph { margin-top: 12px; } .gb-graph svg { max-width: 520px; margin: 0 auto; }
+.gb-key { font-size: 13.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; line-height: 1.6; }
+.gb-key span { display: inline-block; } .gb-key .ln { width: 18px; height: 2px; background: var(--part); } .gb-key .pt { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); margin-left: 6px; } .gb-key .now { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--bad); margin-left: 6px; } .gb-acts { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; } .gb-note { font-size: 14.5px; color: var(--ink-2); margin-top: 6px; }
+.gb-assume { margin-top: 12px; font-size: 14.5px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.gb-assume summary { cursor: pointer; font-weight: 620; color: var(--part); } .gb-assume ul { padding-left: 18px; margin: 6px 0 0; } .gb-assume li { margin-bottom: 5px; }
+.model input[type=range]:disabled { opacity: 0.45; }
+
+/* the ideal-gas solver (model 4.12) */
+.gs-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 14px; margin: 6px 0 10px; font-size: 15px; }
+.gs-f { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; align-items: center; } .gs-f label { grid-column: 1 / -1; font-weight: 600; color: var(--ink-2); font-size: 13.5px; }
+.gs-f input { padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 5px; background: var(--paper); min-width: 0; }
+.gs-err { border-left: 3px solid var(--bad); padding: 6px 10px; background: color-mix(in srgb, var(--bad) 7%, var(--paper)); font-size: 15px; } .gs-err ul { margin: 4px 0 0; padding-left: 18px; }
+.gs-res { margin-top: 6px; } .gs-mean { font-size: 15.5px; margin-top: 6px; } .gs-mean b, .gs-h { color: var(--part); }
+.gs-warn { font-size: 15px; color: var(--bad); margin-top: 6px; } .gs-h { font: 620 16px/1.3 var(--serif); margin: 14px 0 6px; }
+table.gs-what { font-size: 14px; border-collapse: collapse; width: 100%; } table.gs-what th, table.gs-what td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); background: none; white-space: normal; }
+table.gs-what thead th { color: var(--ink-2); font-size: 13px; border-bottom: 1.5px solid var(--ink); }
+.gs-note { font-size: 14px; color: var(--ink-2); } .gs-load { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+#gsBox { margin-top: 4px; }
+.gs-f[hidden], .gs [hidden] { display: none; }
+
+/* the gas-stoichiometry bridge (model 4.13) */
+.sb-eq { font: 560 17px/1.4 var(--serif); margin: 2px 0 8px; }
+.sb-ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.sb-end { border: 1px solid var(--line); border-radius: 5px; padding: 6px 10px 8px; margin: 0; display: grid; gap: 5px; font-size: 14.5px; }
+.sb-end legend { font-weight: 620; color: var(--part); padding: 0 4px; }
+.sb-in { display: grid; gap: 5px; } .sb-end input { padding: 3px 6px; border: 1.5px solid var(--line); border-radius: 4px; background: var(--paper); width: 6em; }
+.sb-note { font-size: 14.5px; color: var(--ink-2); margin-top: 6px; }
+/* 4.14 gas mixtures */
+.mx-scene[hidden] { display: none; }
+.mx-bar { margin: 8px 0; }
+.mx-stack { display: flex; height: 26px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; font-size: 13.5px; margin: 4px 0; }
+.mx-stack i, .mx-stack s, .mx-stack b { flex: none; display: flex; align-items: center; padding: 0 6px; white-space: nowrap; overflow: hidden; font-style: normal; text-decoration: none; font-weight: 600; box-sizing: border-box; }
+.mx-stack i { background: color-mix(in srgb, var(--part) 30%, var(--paper)); }
+.mx-stack s { background: repeating-linear-gradient(45deg, var(--paper-2) 0 6px, var(--paper) 6px 12px); }
+.mx-stack.atm { border-style: dashed; } .mx-stack b { background: var(--paper-2); }
+.mx-tab { border-collapse: collapse; font-size: 14.5px; margin-top: 6px; } .mx-tab th, .mx-tab td { padding: 3px 12px 3px 0; text-align: left; font-variant-numeric: tabular-nums; }
+/* 2.14: first ionization energies as the periodic table (period rows, group columns). Cells are separate boxes; the
+   gap before Group 13 stands for the missing Groups 3–12. The Period column stays in view when a narrow screen scrolls
+   the table sideways (the .scroll box becomes a tab stop then); print widens it to the page. */
+.ie-grid { border-collapse: collapse; }
+.scroll:has(> .ie-grid) { container-type: inline-size; }
+.ie-grid caption { text-align: left; font-style: italic; color: var(--ink-2); padding-bottom: 2px; position: sticky; left: 0; max-width: 100cqi; }
+.mx-tab.ie-grid th, .mx-tab.ie-grid td { padding: 1.5px; text-align: center; vertical-align: middle; }
+.ie-grid thead th { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.2; padding-bottom: 3px; }
+.ie-grid tbody th { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.2; padding-right: 5px; position: sticky; left: 0; background: var(--paper); z-index: 1; }
+.ie-grid .ie-corner { position: sticky; left: 0; background: var(--paper); z-index: 1; }
+.scroll[data-scrollable] > .ie-grid tbody th, .scroll[data-scrollable] > .ie-grid .ie-corner { box-shadow: inset -1px 0 0 var(--line); }
+.ie-grid .ie-word { display: block; font-weight: 500; font-size: 10.5px; letter-spacing: 0.01em; }
+.ie-grid .ie-box { display: block; background: var(--paper-2); border: 1px solid var(--line); border-radius: 3px; padding: 3px 2px; min-width: 2.2em; }
+.ie-grid .ie-sym { display: block; font-weight: 650; font-size: 14px; }
+.ie-grid .ie-val { display: block; font-size: 13px; }
+.mx-tab.ie-grid th.ie-gap, .mx-tab.ie-grid td.ie-gap { padding-left: 8px; }
+@media print { .ie-grid { width: 100%; break-inside: avoid; } .scroll:has(> .ie-grid) { overflow: visible; container-type: normal; } .ie-grid caption, .ie-grid tbody th, .ie-grid .ie-corner { position: static; box-shadow: none; } }
+.mx-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; box-sizing: border-box; } .mx-key.f { background: var(--part); } .mx-key.o { border: 1.6px solid currentColor; }
+/* 4.15 speed and energy distributions */
+.gb-key .ln.dash { background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 9px); }
+.sb-end.off { opacity: .55; }
+/* 4.16 real gases */
+.rg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; align-items: start; margin-top: 8px; }
+.rg-pic { max-width: 220px; justify-self: center; }
+.model .ctrl[hidden] { display: none; }
+.rg-pic { margin: 0 auto; } .rg-pic figcaption { font-size: 13.5px; color: var(--ink-2); font-style: italic; margin-top: 4px; }
+.rg-bars { display: grid; gap: 4px; font-size: 14px; }
+.rg-bars div { display: grid; grid-template-columns: 6.5em 1fr 4.2em; align-items: center; gap: 6px; }
+.rg-bars i, .rg-bars s { display: block; height: 12px; border-radius: 3px; text-decoration: none; }
+.rg-bars i { background: color-mix(in srgb, var(--bad) 55%, transparent); } .rg-bars s { background: var(--part); }
+.rg-bars b { font-variant-numeric: tabular-nums; font-weight: 600; }
+/* 1.12: the live pH readout, outside the drawing so it is visible at phone widths */
+.ph-readout { margin: 6px 0 2px; font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; } .ph-readout output { font: 650 19px/1.2 var(--serif); font-variant-numeric: tabular-nums; } .ph-readout span { color: var(--ink-2); font-size: 14.5px; }
+
+/* 4.9 mechanism steps */
+
+/* Content categories on in-depth blocks (docs/classification.md); AP Chemistry core is unmarked */
+.deep .lvl { font-size: 14px; color: var(--ink-2); margin: 0 0 6px; } .deep .lvl b { color: var(--part); font-weight: 640; }
+
+/* ---- Mathematics (src/math.js) ----
+   Native MathML in STIX Two Math. The browser sizes radical signs, fraction bars and \left…\right brackets to their
+   contents. An expression too wide for a narrow screen scrolls on its own (.mx), never the page. */
+math { font-family: "STIX Two Math", math; font-size: 1.08em; math-style: compact; }
+math.dm { math-style: normal; }
+
+math mtext { font-family: var(--serif); }
+.mx { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 8px 2px 8px 1px; margin: -8px 0; scrollbar-width: thin; }
+@supports (baseline-source: first) { .mx { vertical-align: baseline; baseline-source: first; } }   /* keeps the box on the text baseline */
+.mx.short { padding-inline: 0; }
+.mx:focus-visible { outline: 2px solid var(--part); outline-offset: 1px; }
+/* A table, ICE table or model frame that scrolls sideways is a tab stop (src/math.js, mark()); its focus ring is drawn just
+   inside the box, so a parent that also scrolls cannot clip it. */
+.scroll[data-scrollable]:focus-visible, section.model[data-scrollable]:focus-visible { outline: 3px solid var(--part); outline-offset: -3px; }
+.mfb { font-style: normal; }
+.eq .sym { white-space: normal; }
+.eq .sym .gap { display: inline-block; width: 1.6em; }
+.eqg { display: inline-block; max-width: 100%; }
+.eq .sym math { font-size: 1.1em; }
+@media print { .mx { overflow: visible; max-width: none; } math { color: #000; } }
+foreignObject .svgm { font-family: var(--serif); color: inherit; white-space: nowrap; overflow: visible; }
+
+/* Part 5 models (src/model-u5a.js) */
+.gb-chk { display: inline-flex; gap: 6px; align-items: center; }
+.m51-read { font-size: 15px; margin: 4px 0 8px; min-height: 2.6em; font-variant-numeric: tabular-nums; }
+.m52-rows { display: grid; gap: 6px; margin: 6px 0 4px; font-size: 15px; }
+.m52-row { display: grid; grid-template-columns: minmax(7em, auto) 1fr auto 4.2em; gap: 6px 10px; align-items: center; }
+.m52-row select, .m52-row input { font: inherit; font-size: 15px; padding: 3px 6px; border: 1.5px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); min-width: 0; }
+.m52-prev { font-size: 16px; margin: 8px 0; }
+.m52-ok b { color: var(--good); } .m52-no b { color: var(--bad); }
+.m52-list { margin: 4px 0 0; padding-left: 18px; font-size: 14.5px; } .m52-list li { margin-bottom: 4px; }
+.m52-h { font: 600 16px/1.2 var(--serif); margin: 16px 0 6px; }
+.m52-qrows { display: grid; gap: 6px; font-size: 15px; }
+.m52-qrow { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; } .m52-qrow span { flex: 1 1 12em; }
+.m52-qv, .m53-w p { font-size: 15.5px; margin: 8px 0; }
+.m81-steps { padding-left: 1.2em; font-size: 15.5px; } .m81-steps li { margin: 8px 0; } .m81-line { margin: 2px 0; overflow-wrap: anywhere; } .m81-line span { color: var(--ink-2); } .m81-why { margin: 4px 0; color: var(--ink-2); }
+.m53-u { font-size: 13.5px; color: var(--ink-2); }
+@media (max-width: 480px) { .m52-row { grid-template-columns: 1fr 1fr; } }
+
+/* ICE tables (src/ice-table.js) */
+.ice { margin: 10px 0 6px; overflow-y: hidden; padding-bottom: 2px; position: relative; }   /* contains the visually hidden labels of the entry table */
+.ice-table { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.ice-table caption { text-align: left; font-style: italic; color: var(--ink-2); padding-bottom: 4px; caption-side: top; }
+.ice-table th, .ice-table td { border: 1px solid var(--line); padding: 4px 10px; text-align: center; }
+.ice-table thead th { background: color-mix(in srgb, var(--part) 10%, var(--paper)); }
+.ice-table tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.ice-corner { border-top-color: transparent !important; border-left-color: transparent !important; }
+
+/* Aligned reaction, mechanism and derivation tables (src/rxn-table.js, Phase A8): every row stays whole and the table
+   scrolls sideways inside .scroll on a narrow screen, so an equation is never separated from its ΔH or its label. */
+.rx { margin: 10px 0 6px; overflow-y: hidden; padding-bottom: 2px; position: relative; container-type: inline-size; }
+.rx-table { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.rx-table caption { text-align: left; font-style: italic; color: var(--ink-2); padding-bottom: 4px; caption-side: top; }
+.rx-table th, .rx-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: baseline; }
+.rx-table thead th { font-size: 13px; font-weight: 600; color: var(--ink-2); text-align: left; border-bottom: 1.5px solid var(--line); }
+.rx-table tbody th { text-align: left; font-weight: 600; font-size: 14px; color: var(--ink-2); white-space: normal; min-width: 9em; max-width: 15em; }
+.rx-table .rx-l { text-align: right; } .rx-table .rx-r { text-align: left; }
+.rx-table .rx-op { text-align: center; padding: 4px 2px; }
+.rx-table .rx-val { text-align: right; padding-left: 18px; }
+.rx-table thead th.rx-val { text-align: right; }
+.rx-table .rx-note { color: var(--ink-2); font-size: 14px; } .rx-algebra td.rx-note { white-space: normal; min-width: 9em; }
+.rx-table tr.rx-sum th, .rx-table tr.rx-sum td { border-top: 2px solid var(--ink); font-weight: 600; }
+.rx-table s.rx-cancel { text-decoration-thickness: 1.5px; text-decoration-color: var(--part); }
+.rx-table tr.rx-roles td { border-bottom: 0; white-space: normal; font-size: 14px; padding-top: 6px; }
+/* a mechanism under its question: what would answer it (cancellations, the overall row, the roles) waits for the response */
+.rx-table.rx-unmarked s.rx-cancel { text-decoration: none; } .rx-table.rx-unmarked .rx-cancel + .sr, .rx-table.rx-unmarked tr.rx-sum, .rx-table.rx-unmarked tfoot { display: none; }
+/* narrow by the space the table actually has (a phone, or one page of the two-page spread) */
+@container (max-width: 560px) { .rx-table { font-size: 14px; } .rx-table caption { position: sticky; left: 0; max-width: 100cqi; }
+  .rx-table tbody th { min-width: 5.5em; max-width: 7em; font-size: 12.5px; } .rx-table th, .rx-table td { padding: 4px 3px; } .rx-table .rx-op { padding: 4px 1px; } .rx-table .rx-val { padding-left: 8px; }
+  .rx-algebra tbody th { min-width: 4.5em; } .rx-algebra td.rx-note { min-width: 6em; font-size: 13px; } }
+.rx-table tbody th:empty { min-width: 0 !important; padding: 0 !important; }
+/* A9.4: given data under a question (src/rxn-table.js dataTable): given reactions keep the working's columns with a short
+   label; a data table's row headers (a substance, a bond, a trial) take only the width they need. */
+.rx-table.rx-given tbody th, .rx-table.rx-data tbody th { min-width: 2.4em; }
+.rx-table.rx-data thead th { white-space: normal; vertical-align: bottom; } .rx-table.rx-data caption { min-width: 16em; }
+@container (max-width: 560px) { .rx-table.rx-given th, .rx-table.rx-given td { padding-left: 2px; padding-right: 2px; } .rx-table.rx-given tbody th { min-width: 0; } .rx-table.rx-given .rx-op { padding: 4px 0; } .rx-table.rx-given .rx-val { padding-left: 2px; } }
+.m33-fc { margin: 8px 0 4px; font-size: 14.5px; } .m33-fc summary { cursor: pointer; font-weight: 600; } .m33-fc .tally { margin: 6px 0; } .m33-fc p { margin: 6px 0 0; color: var(--ink-2); max-width: 44em; }
+@media print { .rx { overflow: visible; } .rx-table tr[hidden] { display: table-row !important; } .rx-table.rx-unmarked tr.rx-sum { display: table-row; } .rx-table.rx-unmarked tfoot { display: table-footer-group; } .rx-table.rx-unmarked s.rx-cancel { text-decoration: line-through; } .rx-table.rx-unmarked .rx-cancel + .sr { display: inline; } .rx-table { break-inside: avoid; } .rx-table tr.rx-sum th, .rx-table tr.rx-sum td { border-top-color: #000; } }
+
+/* Lesson 3.3 model: NO₂⁻ resonance contributors and hybrid (A8) */
+.m33-res { margin: 12px 0 4px; } .m33-res figcaption { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+
+/* Lessons 5.4–5.6 models (src/model-u5b.js) */
+.m54-state { font-size: 15px; margin: 4px 0 8px; }
+.m55-in { font-size: 15px; } .m55-row { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0; }
+.m55-row input { font: inherit; width: 7em; padding: 3px 6px; border: 1.5px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); }
+.m55-entry select, .m55-entry input { font: inherit; font-size: 14.5px; padding: 2px 4px; border: 1.5px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); max-width: 7em; }
+
+.m56-tog { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; margin: 6px 0; }
+
+/* Lessons 5.7–5.9 models (src/model-u5c.js) */
+.rc-row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 6px 0; font-size: 14.5px; }
+.rc-lab { font-weight: 600; flex: 1 1 100%; font-size: 14px; }
+.m43-meter { height: 14px; border: 1.5px solid var(--line); border-radius: 7px; overflow: hidden; margin: 8px 0; max-width: 30em; } .m43-meter div { height: 100%; width: 0; background: var(--part); }

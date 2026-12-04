@@ -1,26 +1,15 @@
-// Course-level information: the four parts and their exams by title and topic, assumed mathematics, and topics outside the course.
+// How the book is organized: a course is a list of semesters, and a semester is a list of parts (units).
+//
+// To add a semester, add its parts' data files and one entry below. Parts are numbered straight through the course,
+// so Semester 2 begins with Part 5 and existing lesson numbers (1.1 to 4.16) never change.
+// Nothing else counts parts or semesters: every page works them out from this list.
+import u1 from './u1.js'; import u2 from './u2.js'; import u3 from './u3.js'; import u4 from './u4.js';
+import u5 from './u5.js'; import u6 from './u6.js'; import u7 from './u7.js'; import u8 from './u8.js';
 
-export const PRIOR = {
-  ratio: 'Working with ratios and proportions',
-  algebra: 'Rearranging a one-line equation for any of its terms',
-  sciNotation: 'Reading, writing and calculating with numbers in scientific notation',
-  graph: 'Reading values and slopes from a graph, and recognising a straight line',
-  sine: 'Using sine and inverse sine on a calculator set to degrees',
+export const COURSE = {
+  title: 'My Chemistry',
+  semesters: [
+    { id: 's1', n: 1, title: 'Semester 1', units: [u1, u2, u3, u4] },
+    { id: 's2', n: 2, title: 'Semester 2', units: [u5, u6, u7, u8] },
+  ],
 };
-
-export const EXAMS = [
-  { id: 'E1', title: 'Exam 1', topic: 'Stoichiometry and reactions in solution', unit: 'u1' },
-  { id: 'E2', title: 'Exam 2', topic: 'Thermochemistry, atomic structure and periodicity', unit: 'u2' },
-  { id: 'E3', title: 'Exam 3', topic: 'Bonding, molecular shape, intermolecular forces and solids', unit: 'u3' },
-  { id: 'E4', title: 'Final', topic: 'Chemical kinetics', unit: 'u4' },
-];
-
-export const OUTSIDE = [
-  { topic: 'Composition: empirical and molecular formulas, percent composition, mass spectra of elements', ap: 'Unit 1' },
-  { topic: 'Gases: pressure, the ideal gas law, partial pressures, kinetic molecular theory', ap: 'Unit 3', note: 'Part 4 borrows two ideas from it (temperature as average kinetic energy, and the kelvin scale) and teaches them where they are needed.' },
-  { topic: 'Solutions and mixtures: chromatography, Beer’s law, colligative ideas', ap: 'Unit 3' },
-  { topic: 'Chemical equilibrium: K, Q, Le Châtelier’s principle', ap: 'Unit 7', note: 'Lesson 4.9 teaches the one piece this course uses: a fast reversible step with equal forward and reverse rates.' },
-  { topic: 'Acids and bases: pH, weak-acid equilibria, buffers, titration curves', ap: 'Unit 8', note: 'Lesson 1.12 covers neutralization and simple titration only.' },
-  { topic: 'Thermodynamics: entropy and Gibbs free energy', ap: 'Unit 9' },
-  { topic: 'Electrochemistry: balancing redox by half-reactions, cells, cell potential', ap: 'Unit 9', note: 'Lesson 1.13 covers oxidation numbers and agents only.' },
-];

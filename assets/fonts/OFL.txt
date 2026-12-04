@@ -1,25 +1,30 @@
 Fonts in this folder
 ====================
 
-The two typefaces below are served from this folder as web-font files. Both are
+The three typefaces below are served from this folder as web-font files. All are
 licensed under the SIL Open Font License, Version 1.1, whose full text follows.
+The Source Serif 4 and STIX Two Math files have not been changed after download.
+The origin of the Caveat file below is not recorded.
 
 Caveat
   File: caveat-latin-normal.woff2
   Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
-Source Serif 4 (version 4.004)
-  Files: source-serif-4-latin-normal.woff2, source-serif-4-latin-italic.woff2,
-         source-serif-4-greek-normal.woff2
-  These files are character-range subsets of Source Serif 4 as distributed by
-  Google Fonts. They have not been changed after download.
-  Copyright notice stored in the font files:
-    © 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
-  Copyright notice in the Google Fonts distribution:
-    Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
-  Copyright notice in Adobe's repository (https://github.com/adobe-fonts/source-serif):
-    Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
-    Source is a trademark of Adobe in the United States and/or other countries.
+Source Serif 4 (release 4.005, complete variable fonts)
+  Files: SourceSerif4Variable-Roman.ttf.woff2, SourceSerif4Variable-Italic.ttf.woff2
+  Adobe's official release files (https://github.com/adobe-fonts/source-serif,
+  release 4.005R), complete and unmodified.
+  Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+  All Rights Reserved. Source is a trademark of Adobe in the United States and/or
+  other countries.
+
+STIX Two Math (version 2.13)
+  File: STIXTwoMath-Regular.woff2
+  The STIX Fonts project's release file (https://github.com/stipub/stixfonts,
+  tag v2.13b171, fonts/static_otf_woff2), complete and unmodified.
+  Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts),
+  with Reserved Font Name "TM Math". STIX Fonts(TM) is a trademark of The Institute
+  of Electrical and Electronics Engineers, Inc.
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

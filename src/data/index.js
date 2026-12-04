@@ -1,7 +1,13 @@
-import u1 from './u1.js'; import u2 from './u2.js'; import u3 from './u3.js'; import u4 from './u4.js';
-import { EXAMS, PRIOR, OUTSIDE } from './course.js';
+import { COURSE } from './course.js';
+import { EXAMS, PRIOR, OUTSIDE } from './scope.js';
 
-export const UNITS = [u1, u2, u3, u4];
+/** The semesters of the course, in order. */
+export const SEMESTERS = COURSE.semesters;
+/** Every part (unit) in reading order, across all semesters. */
+export const UNITS = SEMESTERS.flatMap(s => s.units);
+/** The semester each part belongs to, by part id. */
+export const semesterOf = Object.fromEntries(SEMESTERS.flatMap(s => s.units.map(u => [u.id, s])));
+export { COURSE };
 export const LESSONS = UNITS.flatMap(u => u.lessons.map((l, i) => ({ ...l, unit: u.id, unitN: u.n, unitTitle: u.title, k: i + 1 })));
 LESSONS.forEach((l, i) => { l.index = i; });
 export const lessonById = Object.fromEntries(LESSONS.map(l => [l.id, l]));

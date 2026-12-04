@@ -1,11 +1,12 @@
 // Working models for Part 3, lessons 3.8 to 3.14: bonds as energy, forces between molecules, and crystals.
-import { esc, shell, chips, onChips, slider, sci, SVGT } from './model-kit.js';
+import { esc, shell, chips, onChips, slider, sci, SVGT, dataTable } from './model-kit.js';
 import { proj } from './model-u3a.js';
+import { rich, svgRich } from './math.js';
 
 const A = (el, x, y) => ({ el, x, y });
 
 /* 3.8 Sigma and pi bonds: the first bond in every link is σ; any extra ones are π. */
-const SP = [
+export const SP = [
   { f: 'ethane, C₂H₆', atoms: [A('C', -28, 0), A('C', 28, 0), A('H', -28, -44), A('H', -72, 0), A('H', -28, 44), A('H', 28, -44), A('H', 72, 0), A('H', 28, 44)], bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1], [1, 5, 1], [1, 6, 1], [1, 7, 1]], note: 'All single bonds: all σ. The two ends can spin about the C–C bond.' },
   { f: 'ethene, C₂H₄', atoms: [A('C', -28, 0), A('C', 28, 0), A('H', -62, -36), A('H', -62, 36), A('H', 62, -36), A('H', 62, 36)], bonds: [[0, 1, 2], [0, 2, 1], [0, 3, 1], [1, 4, 1], [1, 5, 1]], note: 'The double bond is one σ and one π. The π bond stops the two ends from spinning.' },
   { f: 'ethyne, C₂H₂', atoms: [A('C', -28, 0), A('C', 28, 0), A('H', -80, 0), A('H', 80, 0)], bonds: [[0, 1, 3], [0, 2, 1], [1, 3, 1]], note: 'The triple bond is one σ and two π.' },
@@ -13,16 +14,18 @@ const SP = [
   { f: 'CO₂', atoms: [A('C', 0, 0), A('O', -58, 0), A('O', 58, 0)], bonds: [[0, 1, 2], [0, 2, 2]], note: 'Two double bonds: each has its own σ and its own π.' },
   { f: 'ethanoic acid, CH₃COOH', atoms: [A('C', -30, 0), A('C', 26, 0), A('H', -30, -44), A('H', -76, 0), A('H', -30, 44), A('O', 52, -42), A('O', 62, 36), A('H', 106, 36)], bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1], [1, 5, 2], [1, 6, 1], [6, 7, 1]], note: 'Count every line, including the bonds to hydrogen. Only the C=O adds a π.' },
 ];
+/** Lesson 3.8: one σ bond in every link between two atoms; every extra line (bond order − 1) is a π bond. */
+export const sigmaPi = s => ({ sig: s.bonds.length, pi: s.bonds.reduce((t, b) => t + b[2] - 1, 0) });
 function m38(host) {
   let k = 1;
-  const $ = shell(host, { label: 'sigma and pi bonds', title: 'One σ in every link; the rest are π', sub: 'Black lines are σ bonds. Coloured lines are π bonds.',
+  const $ = shell(host, { label: 'sigma and pi bonds', title: 'One σ in every link; the rest are π', sub: 'Solid lines are σ bonds. Dashed, colored lines are π bonds.',
     body: `${chips('k', SP.map(x => x.f), k, 'Molecule')}
-      <svg viewBox="0 0 520 190" role="img" aria-labelledby="m38t"><title id="m38t">A structure with its sigma bonds in black and pi bonds in colour, beside sketches of the two kinds of overlap</title><g id="m38g" ${SVGT}></g></svg>
+      <svg viewBox="0 0 520 190" role="img" aria-labelledby="m38t"><title id="m38t">A structure with its sigma bonds as solid lines and its pi bonds as dashed colored lines, beside sketches of the two kinds of overlap</title><g id="m38g" ${SVGT}></g></svg>
       <p class="margin" id="m38e" aria-live="polite"></p>` });
   const draw = () => {
-    const s = SP[k], cx = 150, cy = 86; let g = '', sig = 0, pi = 0;
-    for (const [i, j, o] of s.bonds) { const a = s.atoms[i], b = s.atoms[j], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L; sig++; pi += o - 1;
-      for (let q = 0; q < o; q++) { const off = [0, 6, -6][q]; g += `<path d="M${cx + a.x + ux * 12 - uy * off} ${cy + a.y + uy * 12 + ux * off}L${cx + b.x - ux * 12 - uy * off} ${cy + b.y - uy * 12 + ux * off}" stroke="${q ? 'var(--part)' : 'currentColor'}" stroke-width="${q ? 2.6 : 2}"/>`; } }
+    const s = SP[k], cx = 150, cy = 86; let g = ''; const { sig, pi } = sigmaPi(s);
+    for (const [i, j, o] of s.bonds) { const a = s.atoms[i], b = s.atoms[j], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      for (let q = 0; q < o; q++) { const off = [0, 6, -6][q]; g += `<path d="M${cx + a.x + ux * 12 - uy * off} ${cy + a.y + uy * 12 + ux * off}L${cx + b.x - ux * 12 - uy * off} ${cy + b.y - uy * 12 + ux * off}" stroke="${q ? 'var(--part)' : 'currentColor'}" stroke-width="${q ? 2.6 : 2}"${q ? ' stroke-dasharray="6 3"' : ''}/>`; } }
     g += s.atoms.map(a => `<text x="${cx + a.x}" y="${cy + a.y + 5.5}" text-anchor="middle" font-size="16" font-weight="650">${a.el}</text>`).join('');
     // the two kinds of overlap
     g += `<text x="330" y="24" font-size="12.5">σ: end-to-end overlap</text>
@@ -38,14 +41,16 @@ function m38(host) {
 }
 
 /* 3.9 Bond enthalpy: a ledger of bonds broken and bonds formed, and the energy path they make. */
-const BE = { 'H–H': 436, 'F–F': 155, 'H–F': 567, 'N≡N': 941, 'N–H': 391, 'O=O': 495, 'O–H': 467, 'C=C': 614, 'C–C': 347, 'C–H': 413, 'Br–Br': 193, 'H–Br': 366 };
-const BR = [
+export const BE = { 'H–H': 436, 'F–F': 155, 'H–F': 567, 'N≡N': 941, 'N–H': 391, 'O=O': 495, 'O–H': 467, 'C=C': 614, 'C–C': 347, 'C–H': 413, 'Br–Br': 193, 'H–Br': 366 };
+export const BR = [
   { eq: 'H₂ + F₂ → 2 HF', br: [[1, 'H–H'], [1, 'F–F']], fo: [[2, 'H–F']] },
   { eq: 'N₂ + 3 H₂ → 2 NH₃', br: [[1, 'N≡N'], [3, 'H–H']], fo: [[6, 'N–H']], note: 'Two NH₃, each with three N–H bonds: six formed.' },
   { eq: '2 H₂ + O₂ → 2 H₂O', br: [[2, 'H–H'], [1, 'O=O']], fo: [[4, 'O–H']], note: 'Two H₂O, each with two O–H bonds: four formed.' },
   { eq: 'C₂H₄ + H₂ → C₂H₆', br: [[1, 'C=C'], [1, 'H–H']], fo: [[1, 'C–C'], [2, 'C–H']], note: 'The four C–H bonds already in ethene are untouched, so they are left out of both columns.' },
   { eq: '2 HBr → H₂ + Br₂', br: [[2, 'H–Br']], fo: [[1, 'H–H'], [1, 'Br–Br']] },
 ];
+/** Lesson 3.9: ΔH ≈ Σ(bonds broken) − Σ(bonds formed), from average bond enthalpies (kJ/mol). */
+export function bondDH(r) { const sum = l => l.reduce((t, [n, b]) => t + n * BE[b], 0), B = sum(r.br), F = sum(r.fo); return { B, F, dH: B - F }; }
 function m39(host) {
   let k = 0;
   const $ = shell(host, { label: 'bond enthalpy', title: 'Pay to break, get paid to form', sub: 'Every bond broken costs energy; every bond formed gives some back. ΔH is the difference.',
@@ -53,7 +58,7 @@ function m39(host) {
       <svg viewBox="0 0 520 190" role="img" aria-labelledby="m39t"><title id="m39t">Energy rises from the reactants to separate atoms as bonds break, then falls to the products as bonds form</title><g id="m39g" ${SVGT}></g></svg>
       <table class="tally" id="m39tb"></table><p class="margin" id="m39e" aria-live="polite"></p>` });
   const draw = () => {
-    const r = BR[k], sum = l => l.reduce((t, [n, b]) => t + n * BE[b], 0), B = sum(r.br), F = sum(r.fo), dH = B - F, top = 30, sc = 120 / Math.max(B, F), yR = top + B * sc, yP = top + F * sc;
+    const r = BR[k], { B, F, dH } = bondDH(r), top = 30, sc = 120 / Math.max(B, F), yR = top + B * sc, yP = top + F * sc;
     $('m39g').innerHTML = `<path d="M40 ${yR}h110M205 ${top}h110M360 ${yP}h105" stroke="currentColor" stroke-width="2.4"/>
       <text x="95" y="${yR + 17}" text-anchor="middle" font-size="12.5">reactants</text><text x="260" y="${top - 8}" text-anchor="middle" font-size="12.5">separate atoms</text><text x="412" y="${yP + 17}" text-anchor="middle" font-size="12.5">products</text>
       <path d="M160 ${yR - 4}L196 ${top + 6}m-9 3l9 -3l-2 9" fill="none" stroke="var(--bad)" stroke-width="2.2"/><text x="150" y="${(yR + top) / 2 - 4}" text-anchor="end" font-size="12.5" fill="var(--bad)">break: +${B} kJ</text>
@@ -68,8 +73,8 @@ function m39(host) {
 }
 
 /* 3.10 Forces between molecules: which of the three can this molecule have? */
-const IMF = [
-  { f: 'CH₄', polar: 0, hb: 0, why: 'Non-polar: the four C–H pulls cancel. Only dispersion forces.' },
+export const IMF = [
+  { f: 'CH₄', polar: 0, hb: 0, why: 'Non-polar: C–H bonds are treated as effectively non-polar, and the symmetric tetrahedron would cancel any small pulls anyway. Only dispersion forces.' },
   { f: 'I₂', polar: 0, hb: 0, why: 'Non-polar, but with 106 electrons its dispersion forces are strong enough to make it a solid.' },
   { f: 'HCl', polar: 1, hb: 0, why: 'Polar, so dipoles attract. But H is bonded to Cl, not N, O or F: no hydrogen bonding.' },
   { f: 'CH₃F', polar: 1, hb: 0, why: 'It has H and it has F, but the H atoms are bonded to carbon. No hydrogen bonding.' },
@@ -99,7 +104,7 @@ function m310(host) {
 }
 
 /* 3.11 Boiling points: the hydrides of four groups, period by period. */
-const BP = [['Group 14', ['CH₄', 'SiH₄', 'GeH₄', 'SnH₄'], [-162, -112, -88, -52], 'No hydrogen bonding anywhere in this family. Bigger molecules have more electrons and stronger dispersion forces, so the line climbs steadily: this is what the other families would do without hydrogen bonding.'],
+export const BP = [['Group 14', ['CH₄', 'SiH₄', 'GeH₄', 'SnH₄'], [-162, -112, -88, -52], 'No hydrogen bonding anywhere in this family. Bigger molecules have more electrons and stronger dispersion forces, so the line climbs steadily: this is what the other families would do without hydrogen bonding.'],
   ['Group 15', ['NH₃', 'PH₃', 'AsH₃', 'SbH₃'], [-33, -88, -62, -17], 'NH₃ is the smallest but boils well above PH₃: its molecules hydrogen-bond. From PH₃ on, size takes over again.'],
   ['Group 16', ['H₂O', 'H₂S', 'H₂Se', 'H₂Te'], [100, -60, -41, -2], 'By the trend of the other three, water “should” boil near −80 °C. Hydrogen bonding, with two H atoms and two lone pairs on every molecule, lifts it by about 180 °C.'],
   ['Group 17', ['HF', 'HCl', 'HBr', 'HI'], [20, -85, -67, -35], 'HF hydrogen-bonds; HCl, HBr and HI do not, and rise with size.']];
@@ -108,7 +113,8 @@ function m311(host) {
   const $ = shell(host, { label: 'boiling points', title: 'The ones that break the trend', sub: 'Boiling points of the hydrogen compounds of four groups. Pick a family.',
     body: `${chips('k', BP.map(x => x[0]), k, 'Family')}
       <svg viewBox="0 0 520 230" role="img" aria-labelledby="m311t"><title id="m311t">Boiling point against period for the hydrides of groups 14 to 17</title><g id="m311g" ${SVGT}></g></svg>
-      <p class="margin" id="m311e" aria-live="polite"></p>` });
+      <p class="margin" id="m311e" aria-live="polite"></p>
+      ${dataTable('Boiling points as a table (°C)', ['Group', 'Period 2', 'Period 3', 'Period 4', 'Period 5'], BP.map(([grp, names, t]) => [grp, ...t.map((v, i) => `${names[i]}: ${String(v).replace('-', '−')} °C`)]))}` });
   const X = i => 110 + i * 115, Y = t => 196 - (t + 180) / 300 * 176;
   const draw = () => {
     let g = [-150, -100, -50, 0, 50, 100].map(t => `<path d="M70 ${Y(t)}h420" stroke="currentColor" stroke-width="${t ? 0.5 : 1.2}" opacity="${t ? 0.35 : 0.8}"/><text x="62" y="${Y(t) + 4}" text-anchor="end" font-size="11.5">${String(t).replace('-', '−')}</text>`).join('') + `<text x="16" y="14" font-size="11.5">boiling point, °C</text>` + [2, 3, 4, 5].map((p, i) => `<text x="${X(i)}" y="218" text-anchor="middle" font-size="11.5">period ${p}</text>`).join('');
@@ -122,23 +128,27 @@ function m311(host) {
 
 /* 3.12 Solids: build a cubic unit cell and count how much of each atom is inside it. */
 const C8 = [0, 1].flatMap(x => [0, 1].flatMap(y => [0, 1].map(z => [x, y, z])));
-const SITES = [['corners', C8, 8, '⅛', 1 / 8, 'shared by 8 cells'], ['face centres', [[.5, .5, 0], [.5, .5, 1], [.5, 0, .5], [.5, 1, .5], [0, .5, .5], [1, .5, .5]], 6, '½', 1 / 2, 'shared by 2 cells'],
-  ['body centre', [[.5, .5, .5]], 1, '1', 1, 'wholly inside'], ['edge centres', [[.5, 0, 0], [.5, 1, 0], [.5, 0, 1], [.5, 1, 1], [0, .5, 0], [1, .5, 0], [0, .5, 1], [1, .5, 1], [0, 0, .5], [1, 0, .5], [0, 1, .5], [1, 1, .5]], 12, '¼', 1 / 4, 'shared by 4 cells']];
+export const SITES = [['corners', C8, 8, '⅛', 1 / 8, 'shared by 8 cells'], ['face centers', [[.5, .5, 0], [.5, .5, 1], [.5, 0, .5], [.5, 1, .5], [0, .5, .5], [1, .5, .5]], 6, '½', 1 / 2, 'shared by 2 cells'],
+  ['body center', [[.5, .5, .5]], 1, '1', 1, 'wholly inside'], ['edge centers', [[.5, 0, 0], [.5, 1, 0], [.5, 0, 1], [.5, 1, 1], [0, .5, 0], [1, .5, 0], [0, .5, 1], [1, .5, 1], [0, 0, .5], [1, 0, .5], [0, 1, .5], [1, 1, .5]], 12, '¼', 1 / 4, 'shared by 4 cells']];
 const EDGES = C8.flatMap((p, i) => C8.slice(i + 1).filter(q => p.reduce((t, v, n) => t + Math.abs(v - q[n]), 0) === 1).map(q => [p, q]));
 /** A cube with atoms at fractional positions, drawn back to front. */
 const cube = (atoms, a, cx, cy, s, r) => { const P = v => proj(v.map(c => c - 0.5), a, cx, cy, s);
   return EDGES.map(([p, q]) => { const u = P(p), v = P(q); return `<path d="M${u[0]} ${u[1]}L${v[0]} ${v[1]}" stroke="currentColor" stroke-width="1.1" opacity="0.55"/>`; }).join('')
     + atoms.map(([v, col]) => [P(v), col]).sort((p, q) => p[0][2] - q[0][2]).map(([p, col]) => `<circle cx="${p[0]}" cy="${p[1]}" r="${r + p[2] * 3}" fill="${col}" stroke="currentColor" stroke-width="1"/>`).join(''); };
+/** Lesson 3.12: atoms per cubic cell from the positions switched on (corner ⅛, face ½, body 1, edge ¼), and the cell's name. */
+export function cellCount(on) {
+  const total = SITES.reduce((t, s, i) => t + (on[i] ? s[2] * s[4] : 0), 0);
+  return { total, name: { 1000: 'simple cubic', 1010: 'body-centered cubic', 1100: 'face-centered cubic' }[on.map(Number).join('')] };
+}
 function m312(host) {
   const on = [true, false, false, false]; let ang = 0.5;
   const cols = ['var(--paper-2)', 'var(--part)', 'var(--bad)', 'var(--good)'];
-  const $ = shell(host, { label: 'unit cells', title: 'How much of each atom is inside?', sub: 'Switch positions on and off to build a cubic unit cell. An atom on a boundary is shared with the neighbouring cells.',
+  const $ = shell(host, { label: 'unit cells', title: 'How much of each atom is inside?', sub: 'Switch positions on and off to build a cubic unit cell. An atom on a boundary is shared with the neighboring cells.',
     body: `<div class="chips" role="group" aria-label="Atom positions">${SITES.map((s, i) => `<button type="button" data-s="${i}" aria-pressed="${on[i]}">${s[0]}</button>`).join('')}</div>
       <svg viewBox="0 0 520 200" role="img" aria-labelledby="m312t"><title id="m312t">A cube with atoms at the chosen positions, beside a count of the atoms that belong to it</title><g id="m312g" ${SVGT}></g></svg>
-      <div class="ctrl">${slider('m312a', 'Turn it', 0, 628, 1, 50)}</div><p class="margin" id="m312e" aria-live="polite"></p>` });
+      <div class="ctrl">${slider('m312a', 'Turn it', 0, 628, 1, 50, 'turn')}</div><p class="margin" id="m312e" aria-live="polite"></p>` });
   const draw = () => {
-    const atoms = SITES.flatMap((s, i) => (on[i] ? s[1].map(v => [v, cols[i]]) : [])), total = SITES.reduce((t, s, i) => t + (on[i] ? s[2] * s[4] : 0), 0), key = on.map(Number).join('');
-    const name = { 1000: 'simple cubic', 1010: 'body-centred cubic', 1100: 'face-centred cubic' }[key];
+    const atoms = SITES.flatMap((s, i) => (on[i] ? s[1].map(v => [v, cols[i]]) : [])), { total, name } = cellCount(on);
     let y = 34;
     $('m312g').innerHTML = cube(atoms, ang, 130, 100, 105, 11) + `<text x="280" y="16" font-size="12.5">atoms that belong to this one cell</text>` + SITES.map((s, i) => (on[i] ? `<circle cx="288" cy="${(y += 26) - 5}" r="7" fill="${cols[i]}" stroke="currentColor"/><text x="304" y="${y}">${s[2]} ${s[0]} × ${s[3]} = <tspan font-weight="650">${s[2] * s[4]}</tspan></text>` : '')).join('')
       + `<path d="M280 ${y + 14}h220" stroke="currentColor"/><text x="280" y="${y + 40}" font-size="20" font-weight="650">${total} atom${total === 1 ? '' : 's'} per cell</text>${name ? `<text x="280" y="${y + 60}" fill="var(--part)" font-weight="650">${name}</text>` : ''}`;
@@ -150,8 +160,8 @@ function m312(host) {
 }
 
 /* 3.13 Density of a crystal: radius → edge → volume; atoms per cell → mass; then density. */
-const XT = [['Al', 'face-centred', 143, 26.98], ['Ag', 'face-centred', 144, 107.87], ['W', 'body-centred', 137, 183.84], ['Na', 'body-centred', 186, 22.99], ['Po', 'simple', 167, 209]];
-const CELL = { simple: [1, 1 / 2, 'an edge', 'a = 2r', 'a'], 'body-centred': [2, Math.sqrt(3) / 4, 'the body diagonal', '√3 a = 4r', '√3 a'], 'face-centred': [4, Math.sqrt(2) / 4, 'a face diagonal', '√2 a = 4r', '√2 a'] };
+export const XT = [['Al', 'face-centered', 143, 26.98], ['Ag', 'face-centered', 144, 107.87], ['W', 'body-centered', 137, 183.84], ['Na', 'body-centered', 186, 22.99], ['Po', 'simple', 167, 209]];
+export const CELL = { simple: [1, 1 / 2, 'an edge', '$a = 2r$', '$a$'], 'body-centered': [2, Math.sqrt(3) / 4, 'the body diagonal', '$\\sqrt{3}\\,a = 4r$', '$\\sqrt{3}\\,a$'], 'face-centered': [4, Math.sqrt(2) / 4, 'a face diagonal', '$\\sqrt{2}\\,a = 4r$', '$\\sqrt{2}\\,a$'] };
 function m313(host) {
   let k = 0;
   const $ = shell(host, { label: 'crystal density', title: 'From one atom to a density', sub: 'The atoms touch along one line of the cell. That line links the radius to the edge; the rest is mass over volume.',
@@ -159,26 +169,36 @@ function m313(host) {
       <svg viewBox="0 0 520 190" role="img" aria-labelledby="m313t"><title id="m313t">A slice through the unit cell showing the line along which the atoms touch</title><g id="m313g" ${SVGT}></g></svg>
       <table class="tally" id="m313tb"></table><p class="margin" id="m313e" aria-live="polite"></p>` });
   const draw = () => {
-    const [el, type, r, M] = XT[k], [Z, rOverA, line, rel, lab] = CELL[type], a = r / rOverA, V = (a * 1e-10) ** 3, m = Z * M / 6.022e23, d = m / V;
-    // a slice: the cube face for simple and face-centred; the diagonal plane (a by √2 a) for body-centred
-    const w = type === 'body-centred' ? 150 * Math.SQRT2 : 150, h = 150, x0 = 130 - w / 2, y0 = 20, R = rOverA * 150, circ = (x, y) => `<circle cx="${x}" cy="${y}" r="${R}" fill="var(--part)" opacity="0.3" stroke="currentColor" stroke-width="1"/>`;
+    const [el, type, r, M] = XT[k], [Z, rOverA, line, rel, lab] = CELL[type], { a, V, m, d } = crystal(XT[k]);
+    // a slice: the cube face for simple and face-centered; the diagonal plane (a by √2 a) for body-centered
+    const w = type === 'body-centered' ? 150 * Math.SQRT2 : 150, h = 150, x0 = 130 - w / 2, y0 = 20, R = rOverA * 150, circ = (x, y) => `<circle cx="${x}" cy="${y}" r="${R}" fill="var(--part)" opacity="0.3" stroke="currentColor" stroke-width="1"/>`;
     const corners = [[x0, y0], [x0 + w, y0], [x0, y0 + h], [x0 + w, y0 + h]];
     let g = `<clipPath id="m313c"><rect x="${x0}" y="${y0}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#m313c)">${corners.map(c => circ(...c)).join('')}${type === 'simple' ? '' : circ(x0 + w / 2, y0 + h / 2)}</g><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
     g += type === 'simple' ? `<path d="M${x0} ${y0 + h}h${w}" stroke="var(--bad)" stroke-width="3.2"/>` : `<path d="M${x0} ${y0 + h}L${x0 + w} ${y0}" stroke="var(--bad)" stroke-width="3.2"/>`;
-    g += `<text x="${x0 + w / 2}" y="${y0 + h + 16}" text-anchor="middle" font-size="12">${type === 'body-centred' ? '√2 a (a face diagonal)' : 'a'}</text><text x="${x0 - 8}" y="${y0 + h / 2}" text-anchor="end" font-size="12">a</text>
-      <text x="290" y="34" font-size="12.5">${type === 'body-centred' ? 'slice through opposite edges' : 'one face of the cube'}</text><text x="290" y="62" font-weight="650">atoms touch along ${line}</text><text x="290" y="84" fill="var(--bad)">red line = ${lab} = ${type === 'simple' ? '2' : '4'} radii</text>
-      <text x="290" y="118" font-size="20" font-weight="650">${rel}</text><text x="290" y="146">${Z} atom${Z > 1 ? 's' : ''} per cell</text>`;
+    g += `<text x="${x0 + w / 2}" y="${y0 + h + 16}" text-anchor="middle" font-size="12">${type === 'body-centered' ? '' : 'a'}</text>${type === 'body-centered' ? svgRich('$\\sqrt{2}\\,a$ (a face diagonal)', x0 + w / 2, y0 + h + 16, { anchor: 'middle', size: 12 }) : ''}<text x="${x0 - 8}" y="${y0 + h / 2}" text-anchor="end" font-size="12">a</text>
+      <text x="290" y="34" font-size="12.5">${type === 'body-centered' ? 'slice through opposite edges' : 'one face of the cube'}</text><text x="290" y="62" font-weight="650">atoms touch along ${line}</text>${svgRich(`red line = ${lab} = ${type === 'simple' ? '2' : '4'} radii`, 290, 84, { color: 'var(--bad)' })}
+      ${svgRich(rel, 290, 118, { size: 20, weight: 650 })}<text x="290" y="146">${Z} atom${Z > 1 ? 's' : ''} per cell</text>`;
     $('m313g').innerHTML = g;
     $('m313tb').innerHTML = `<tr><th>Step</th><th>Working</th><th>Result</th></tr>
-      <tr><td>Edge</td><td>${type === 'simple' ? `2 × ${r} pm` : `4 × ${r} pm ÷ ${type === 'body-centred' ? '√3' : '√2'}`}</td><td>${a.toFixed(0)} pm = ${sci(a * 1e-10)} cm</td></tr>
+      <tr><td>Edge</td><td>${type === 'simple' ? `2 × ${r} pm` : `4 × ${r} pm ÷ ${rich(type === 'body-centered' ? '$\\sqrt{3}$' : '$\\sqrt{2}$')}`}</td><td>${a.toFixed(0)} pm = ${sci(a * 1e-10)} cm</td></tr>
       <tr><td>Volume</td><td>a³</td><td>${sci(V)} cm³</td></tr><tr><td>Mass</td><td>${Z} × ${M} g/mol ÷ 6.022 × 10²³</td><td>${sci(m)} g</td></tr>
       <tr><td><b>Density</b></td><td>mass ÷ volume</td><td><b>${d.toFixed(d < 10 ? 2 : 1)} g/cm³</b></td></tr>`;
-    $('m313e').innerHTML = `${el}: r = ${r} pm, ${type} cubic → ${d.toFixed(d < 10 ? 2 : 1)} g/cm³<small>The radius is in picometres but density needs centimetres. Convert the edge before cubing it (the Edge row), or the answer is wrong by thirty powers of ten.</small>`;
+    $('m313e').innerHTML = `${el}: r = ${r} pm, ${type} cubic → ${d.toFixed(d < 10 ? 2 : 1)} g/cm³<small>The radius is in picometers but density needs centimeters. Convert the edge before cubing it (the Edge row), or the answer is wrong by thirty powers of ten.</small>`;
   };
   onChips(host, 'k', i => { k = i; draw(); });
   draw();
 }
 
+/** Lesson 3.13: edge a (pm) from the radius and the cell type, cell volume (cm³), mass of the atoms in one cell (g) and density (g/cm³). */
+export function crystal([, type, r, M]) {
+  const [Z, rOverA] = CELL[type], a = r / rOverA, V = (a * 1e-10) ** 3, m = Z * M / 6.022e23;
+  return { Z, a, V, m, d: m / V };
+}
+/** Lesson 3.14: extra path 2d sin θ (pm), in wavelengths of 154 pm; a bright spot when it is within 0.02 of a whole number ≥ 1. */
+export function bragg(d, th, lam = 154) {
+  const extra = 2 * d * Math.sin(th * Math.PI / 180), n = extra / lam, near = Math.round(n);
+  return { extra, n, near, bright: Math.cos(Math.PI * n) ** 2, hit: near >= 1 && Math.abs(n - near) < 0.02 };
+}
 /* 3.14 X-ray diffraction: the lower ray travels 2d sin θ further. When that is a whole number of wavelengths, the rays reinforce. */
 function m314(host) {
   const lam = 154; let d = 250, th = 12;
@@ -187,7 +207,8 @@ function m314(host) {
       <svg viewBox="0 0 520 225" role="img" aria-labelledby="m314t"><title id="m314t">Two rays reflecting from two layers of atoms, with the extra path of the lower ray marked, and a detector</title><g id="m314g" ${SVGT}></g></svg>
       <div class="ctrl">${slider('m314a', 'Angle θ', 5, 60, 0.1, th)}</div><p class="margin" id="m314e" aria-live="polite"></p>` });
   const draw = () => {
-    const t = th * Math.PI / 180, extra = 2 * d * Math.sin(t), n = extra / lam, near = Math.round(n), bright = Math.cos(Math.PI * n) ** 2, hit = near >= 1 && Math.abs(n - near) < 0.02;
+    $('m314ao').textContent = `θ = ${th.toFixed(1)}°`;
+    const t = th * Math.PI / 180, { extra, n, near, bright, hit } = bragg(d, th, lam);
     const D = d / 250 * 78, y1 = 78, y2 = y1 + D, cx = 230, L = 150, dx = L * Math.cos(t), dy = L * Math.sin(t), ex = D * Math.sin(t) * Math.cos(t), ey = D * Math.sin(t) * Math.sin(t);
     // the extra path: from the foot of each perpendicular dropped from the upper reflection point, down to the lower one
     const ay = y2 - ey, ax = cx - ex, bx = cx + ex;
@@ -201,7 +222,7 @@ function m314(host) {
         <text x="462" y="124" text-anchor="middle" font-size="12.5" font-weight="650" fill="${hit ? 'var(--good)' : 'currentColor'}">${hit ? 'bright spot' : bright > 0.6 ? 'nearly' : 'dim'}</text>
         <text x="40" y="216" font-size="12.5">extra path = 2d sin θ = ${extra.toFixed(0)} pm = <tspan font-weight="650">${n.toFixed(2)}</tspan> wavelengths</text>`;
     const angs = [1, 2, 3].map(q => q * lam / (2 * d)).filter(s => s <= Math.sin(60 * Math.PI / 180)).length;
-    $('m314e').innerHTML = hit ? `2 × ${d} × sin ${th.toFixed(1)}° = ${near} × ${lam} pm: the rays are in step<small>n = ${near}. Crest meets crest and the two rays reinforce.</small>` : `${n.toFixed(2)} wavelengths: not a whole number, so the rays are out of step<small>Move the angle until the extra path is exactly 1, 2 or 3 wavelengths. There ${angs === 1 ? 'is 1 such angle' : `are ${angs} such angles`} below 60° for this spacing. Note that it is sin θ that doubles from n = 1 to n = 2, not θ.</small>`;
+    $('m314e').innerHTML = hit ? `2 × ${d} × sin ${th.toFixed(1)}° = ${near} × ${lam} pm: the rays are in step<small>n = ${near}. Crest meets crest and the two rays reinforce.</small>` : `At θ = ${th.toFixed(1)}°, the extra path is ${n.toFixed(2)} wavelengths: not a whole number, so the rays are out of step<small>Move the angle until the extra path is exactly 1, 2 or 3 wavelengths. There ${angs === 1 ? 'is 1 such angle' : `are ${angs} such angles`} below 60° for this spacing. Note that it is sin θ that doubles from n = 1 to n = 2, not θ.</small>`;
   };
   onChips(host, 'd', i => { d = [200, 250, 300][i]; draw(); });
   $('m314a').addEventListener('input', e => { th = Number(e.target.value); draw(); });

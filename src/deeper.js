@@ -9,6 +9,7 @@ import { iceTable, revealIce } from './ice-table.js';
 import { revealRxn, stemText, stemTable, workTable, dataTable } from './rxn-table.js';
 import { givenItems } from './given-data.js';
 import { SKETCH } from './sketches.js';
+import { getPilot } from './achievements-pilot.js';
 
 // Content categories (docs/classification.md): a block's own entry in classify.blocks, else the lesson's default.
 // AP Chemistry core is the unmarked default; the other two categories carry a short label. "Going further" is layout only.
@@ -80,6 +81,7 @@ export function wireDeeper(root, l) {
       if (!d.querySelector('li[hidden]')) { d.querySelectorAll('.ans, .meaning, .source, .sketch').forEach(e => { e.hidden = false; }); next.parentElement.remove(); keepFocus(null, d.querySelector('.ans')); }
     });
   });
+  const pilot = getPilot();
   (l.practice ?? []).forEach((x, i) => {
     const card = root.querySelector(`[data-p="${i}"]`), out = card.querySelector('.out');
     if (x.opts) card.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => {
@@ -87,6 +89,7 @@ export function wireDeeper(root, l) {
       b.classList.add(ok ? 'right-ans' : 'wrong-ans'); b.disabled = true;
       if (ok) { card.querySelectorAll('.opts button').forEach(o => { o.disabled = true; }); revealRxn(card, Infinity); }
       out.innerHTML = verdict(ok, `${rich(x.why[k])}${ok ? `<span class="explain">${rich(x.explain)}</span>` : ''}`);
+      pilot.recordAnswer(`${l.id}:p${i}`, ok ? 'right' : 'wrong');
       keepFocus(ok ? null : card.querySelectorAll('.opts button'), out.querySelector('.flap') ?? out);
     }));
     else {
@@ -95,13 +98,14 @@ export function wireDeeper(root, l) {
       card.querySelector('form').addEventListener('submit', e => {
         e.preventDefault();
         const mark = checkAnswer(card.querySelector('input').value, x);
-        if (mark === 'right' || mark === 'ambiguous') { out.innerHTML = `<div class="flap"><b class="verdict ok">Right: ${answer()}</b>${mark === 'ambiguous' ? `<span class="explain">${esc(ambiguousNote(card.querySelector('input').value, x.sf))}</span>` : ''}<span class="explain">${rich(x.explain)}</span></div>`; revealRxn(card, Infinity); }
+        if (mark === 'right' || mark === 'ambiguous') { out.innerHTML = `<div class="flap"><b class="verdict ok">Right: ${answer()}</b>${mark === 'ambiguous' ? `<span class="explain">${esc(ambiguousNote(card.querySelector('input').value, x.sf))}</span>` : ''}<span class="explain">${rich(x.explain)}</span></div>`; revealRxn(card, Infinity); pilot.recordAnswer(`${l.id}:p${i}`, mark); }
         else if (mark === 'figures') out.innerHTML = `<p class="hint"><b style="color:var(--bad);font-style:normal">Right value.</b> ${esc(figuresHint(x))}</p>`;
         else if (mark === 'unread') out.innerHTML = '<p class="hint"><b style="color:var(--bad);font-style:normal">Type a number.</b> For example 0.375, 1,250, 1/2 or 6.02 × 10^23, with or without its unit.</p>';
         else {
           misses++;
           out.innerHTML = `<p class="hint"><b style="color:var(--bad);font-style:normal">Not yet.</b> ${rich(x.hint ?? 'Look back at the worked examples.')}${misses > 1 ? ' <button class="btn2 ghost" type="button" data-show style="margin-left:6px;font-style:normal">Show the answer</button>' : ''}</p>`;
-          out.querySelector('[data-show]')?.addEventListener('click', () => { out.innerHTML = `<div class="flap"><b class="verdict ok">${answer()}</b><span class="explain">${rich(x.explain)}</span></div>`; revealRxn(card, Infinity); });
+          pilot.recordAnswer(`${l.id}:p${i}`, 'wrong');
+          out.querySelector('[data-show]')?.addEventListener('click', () => { pilot.recordWorkingOrAnswerReveal(`${l.id}:p${i}`, { isShowWorkingButton: false }); out.innerHTML = `<div class="flap"><b class="verdict ok">${answer()}</b><span class="explain">${rich(x.explain)}</span></div>`; revealRxn(card, Infinity); });
         }
       });
     }

@@ -8,6 +8,7 @@ import { SKETCH } from './sketches.js';
 import { deeper, wireDeeper } from './deeper.js';
 import { iceTable, revealIce } from './ice-table.js';
 import { revealRxn, stemText, stemTable, workTable, dataTable } from './rxn-table.js';
+import { getPilot, mountPilotPanel, mountProgressPage, pilotScopeFor } from './achievements-pilot.js';
 
 const book = document.getElementById('book');
 const done = () => store.get('done') ?? {};
@@ -37,8 +38,10 @@ function cover() {
     <p class="lede">${LESSONS.length} short lessons in ${inWords(UNITS.length)} parts, from weighing out atoms to finding how fast they react and how far they go. One idea to a page.</p>
     <p class="how">On every spread: tick a prediction, lift the flap to see why, follow a worked example, then try one yourself to earn the stamp.</p>
     ${SEMESTERS.length > 1 ? SEMESTERS.map(s => `<h2 class="semester">${esc(s.title)}</h2>${parts(s.units)}`).join('') : parts(UNITS)}
+    <div id="pilotHost"></div>
     <p class="legend">${LEGEND} A part with a review page has practice questions for its exam. Stamps are remembered on this device only.</p>
   </div></article>`;
+  mountPilotPanel(book.querySelector('#pilotHost'), { scope: 'all' });
 }
 
 function glossary() {
@@ -50,9 +53,15 @@ function glossary() {
   </div></article>`;
 }
 
+function progressPage() {
+  document.title = 'My progress · My Chemistry';
+  book.innerHTML = `<article class="spread single trophy-spread"><div class="page cover trophy-page"><div id="progressHost"></div></div></article>`;
+  mountProgressPage(book.querySelector('#progressHost'));
+}
+
 function lesson(l) {
   document.title = `${l.id} ${l.title} · My Chemistry`;
-  const practice = practiceFor(l.id), more = readMore(l.id);
+  const practice = practiceFor(l.id), more = readMore(l.id), pilotScope = pilotScopeFor(l.id), pilot = getPilot();
   const keys = Object.entries(l.teach);
   book.innerHTML = `<article class="spread" data-u="${l.unit}">
     <section class="page left">
@@ -83,8 +92,10 @@ function lesson(l) {
           : `<form class="tryrow"><label class="sr" for="ans">Your answer</label><input id="ans" inputmode="decimal" autocomplete="off" placeholder="your answer"><span class="unit">${esc(l.try.unit ?? '')}</span><button class="btn2" type="submit">Check</button></form>`}
         <div class="out" aria-live="polite"></div></div>
     </section></article>
+    ${pilotScope ? `<div id="pilotHost" class="pilot-shell" data-u="${l.unit}"></div>` : ''}
     ${deeper(l)}
     ${turn(l.id)}`;
+  if (pilotScope) mountPilotPanel(book.querySelector('#pilotHost'), { scope: pilotScope, pilot });
   wireDeeper(book.querySelector('.deep'), l);
 
   const stamp = () => { markDone(l.id); const t = book.querySelector('#try'); if (!t.querySelector('.stamp')) t.insertAdjacentHTML('beforeend', '<span class="stamp">DONE</span>'); };
@@ -122,26 +133,26 @@ function lesson(l) {
   // try it
   const tr = book.querySelector('#try'), out = tr.querySelector('.out');
   let misses = 0;
-  const wrong = () => { misses++; out.innerHTML = `<p class="hint"><b style="color:var(--bad);font-style:normal">Not yet.</b> ${rich(l.try.hint ?? 'Look back at the worked example.')}${misses > 1 && !l.try.opts ? ` <button class="btn2 ghost" type="button" id="show" style="margin-left:6px;font-style:normal">Show the answer</button>` : ''}</p>`; out.querySelector('#show')?.addEventListener('click', () => { out.innerHTML = `<p class="ans">${esc(formatAnswer(l.try.val, l.try.sf, l.try.log))} ${esc(l.try.unit ?? '')}</p>${workTable(l.try.layout)}`; revealRxn(tr, Infinity); }); };
+  const wrong = () => { misses++; out.innerHTML = `<p class="hint"><b style="color:var(--bad);font-style:normal">Not yet.</b> ${rich(l.try.hint ?? 'Look back at the worked example.')}${misses > 1 && !l.try.opts ? ` <button class="btn2 ghost" type="button" id="show" style="margin-left:6px;font-style:normal">Show the answer</button>` : ''}</p>`; out.querySelector('#show')?.addEventListener('click', () => { pilot.recordWorkingOrAnswerReveal(`${l.id}:try`, { isShowWorkingButton: false }); out.innerHTML = `<p class="ans">${esc(formatAnswer(l.try.val, l.try.sf, l.try.log))} ${esc(l.try.unit ?? '')}</p>${workTable(l.try.layout)}`; revealRxn(tr, Infinity); }); };
   if (l.try.opts) tr.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => {
     const i = Number(b.dataset.i);
-    if (i === l.try.a) { tr.querySelectorAll('.opts button').forEach(x => { x.disabled = true; }); b.classList.add('right-ans'); out.innerHTML = '<div class="flap"><b class="verdict ok">Right.</b></div>'; revealRxn(tr, Infinity); stamp(); keepFocus(null, out.querySelector('.flap')); }
-    else { b.classList.add('wrong-ans'); b.disabled = true; wrong(); keepFocus(tr.querySelectorAll('.opts button'), out); }
+    if (i === l.try.a) { tr.querySelectorAll('.opts button').forEach(x => { x.disabled = true; }); b.classList.add('right-ans'); out.innerHTML = '<div class="flap"><b class="verdict ok">Right.</b></div>'; revealRxn(tr, Infinity); stamp(); pilot.recordAnswer(`${l.id}:try`, 'right'); keepFocus(null, out.querySelector('.flap')); }
+    else { b.classList.add('wrong-ans'); b.disabled = true; wrong(); pilot.recordAnswer(`${l.id}:try`, 'wrong'); keepFocus(tr.querySelectorAll('.opts button'), out); }
   }));
   else tr.querySelector('form').addEventListener('submit', e => {
     e.preventDefault();
     const mark = checkAnswer(tr.querySelector('#ans').value, l.try);
-    if (mark === 'right' || mark === 'ambiguous') { out.innerHTML = `<div class="flap"><b class="verdict ok">Right: ${esc(formatAnswer(l.try.val, l.try.sf, l.try.log))} ${esc(l.try.unit ?? '')}</b>${mark === 'ambiguous' ? `<span class="explain">${esc(ambiguousNote(tr.querySelector('#ans').value, l.try.sf))}</span>` : ''}</div>${workTable(l.try.layout)}`; revealRxn(tr, Infinity); stamp(); }
+    if (mark === 'right' || mark === 'ambiguous') { out.innerHTML = `<div class="flap"><b class="verdict ok">Right: ${esc(formatAnswer(l.try.val, l.try.sf, l.try.log))} ${esc(l.try.unit ?? '')}</b>${mark === 'ambiguous' ? `<span class="explain">${esc(ambiguousNote(tr.querySelector('#ans').value, l.try.sf))}</span>` : ''}</div>${workTable(l.try.layout)}`; revealRxn(tr, Infinity); stamp(); pilot.recordAnswer(`${l.id}:try`, mark); }
     else if (mark === 'figures') out.innerHTML = `<p class="hint"><b style="color:var(--bad);font-style:normal">Right value.</b> ${esc(figuresHint(l.try))}</p>`;
     else if (mark === 'unread') out.innerHTML = '<p class="hint"><b style="color:var(--bad);font-style:normal">Type a number.</b> For example 0.375, 1,250, 1/2 or 6.02 × 10^23, with or without its unit.</p>';
-    else wrong();
+    else { wrong(); pilot.recordAnswer(`${l.id}:try`, 'wrong'); }
   });
 }
 
 const here = () => decodeURIComponent(location.hash.replace(/^#\/?/, ''));
 function route(e) {
   const [id, sub] = here().split('/');
-  if (lessonById[id]) lesson(lessonById[id]); else if (reviewById[id]) reviewPage(book, reviewById[id], sub, turn(id)); else if (id === 'glossary') glossary(); else cover();
+  if (lessonById[id]) lesson(lessonById[id]); else if (reviewById[id]) reviewPage(book, reviewById[id], sub, turn(id)); else if (id === 'glossary') glossary(); else if (id === 'progress') progressPage(); else cover();
   if (!reviewById[id] || !sub) window.scrollTo(0, 0);
   // after following a link inside the book, move focus to the new page's heading, so keyboard and screen-reader users
   // start at the top of the new page (and hear its name) instead of being left on the page body

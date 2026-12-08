@@ -1,0 +1,2231 @@
+// Local-first progress tracking, Part 2 and Part 3 achievements and the Trophy Case (#/progress) for My Chemistry.
+// Zero external dependencies, zero network calls, zero PII, zero raw student answers stored.
+// Storage key 'em:pilot-v1' stays wire-compatible with schemaVersion 1 (additive optional 'parts' block),
+// preserving progress across mixed-version tabs and staying independent of 'em:done' and 'em:rev4:*'.
+
+export const STORAGE_KEY = 'em:pilot-v1';
+export const SCHEMA_VERSION = 1;
+export const LEVELS = Object.freeze(['unassessed', 'beginner', 'developing', 'proficient', 'mastery']);
+export const ROLLING_METRIC_LABEL = 'Recent unassisted first-try rate';
+
+export const LEVEL_LABELS = Object.freeze({
+  unassessed: 'Unassessed',
+  beginner: 'Beginner',
+  developing: 'Developing',
+  proficient: 'Proficient',
+  mastery: 'Mastery',
+});
+
+export const SKILL_META = Object.freeze({
+  pes: Object.freeze({
+    id: 'pes',
+    title: 'Photoelectron Spectroscopy (PES)',
+    where: 'Lesson 2.12 & Part 2 Review (Q12, Q13, Q15)',
+    lessonHash: '#/2.12',
+    reviewHash: '#/review-2',
+  }),
+  gibbs: Object.freeze({
+    id: 'gibbs',
+    title: 'Gibbs Energy & Spontaneity',
+    where: 'Lesson 7.4 & Part 7 Review (Q8, Q9, Q10, Q22)',
+    lessonHash: '#/7.4',
+    reviewHash: '#/review-7',
+  }),
+});
+
+export const BADGE_META = Object.freeze({
+  'spectrum-detective': Object.freeze({
+    id: 'spectrum-detective',
+    name: 'Spectrum Detective',
+    skills: Object.freeze(['pes']),
+    hint: 'Inspect 3 elements across 3 periods in the Lesson 2.12 PES model and open Mystery Spectrum.',
+  }),
+  'two-route-checker': Object.freeze({
+    id: 'two-route-checker',
+    name: 'Two-Route Checker',
+    skills: Object.freeze(['gibbs']),
+    hint: 'Solve both SO₂ oxidation routes in Lesson 7.4 Practice (questions 1 and 2).',
+  }),
+  'second-look-scientist': Object.freeze({
+    id: 'second-look-scientist',
+    name: 'Second-Look Scientist',
+    skills: Object.freeze(['pes', 'gibbs']),
+    hint: 'Use “Show the working” after a missed review question, then solve a different question in the same skill on your first try.',
+  }),
+});
+
+export const PART2_RULES = Object.freeze({
+  minTryUnassisted: 10,     // out of 14 Part 2 lesson Try questions
+  totalTryItems: 14,
+  minReviewUnassisted: 12,  // out of 18 Part 2 Review questions
+  totalReviewItems: 18,
+  hessTargetsRequired: 3,   // HESS[0], HESS[1], HESS[2] in Lesson 2.5
+  energyBookkeeper: Object.freeze({ minTotal: 4, minNumeric: 2, minReview: 1 }),
+});
+
+export const PART2_ACHIEVEMENT_META = Object.freeze({
+  'u2-hess-architect': Object.freeze({
+    id: 'u2-hess-architect',
+    name: 'Hess Architect',
+    hash: '#/2.5',
+    where: 'Lesson 2.5',
+    hint: 'Build all three target reactions in Lesson 2.5’s Hess’s law model by reversing and scaling the steps.',
+  }),
+  'u2-energy-bookkeeper': Object.freeze({
+    id: 'u2-energy-bookkeeper',
+    name: 'Energy Bookkeeper',
+    hash: '#/2.1',
+    where: 'Lessons 2.1–2.6 & Part 2 Review',
+    hint: 'Solve 4 thermochemistry questions unassisted across Lessons 2.1–2.6 and Part 2 Review, including at least 2 calculations and 1 review question.',
+  }),
+  'u2-periodic-navigator': Object.freeze({
+    id: 'u2-periodic-navigator',
+    name: 'Periodic Navigator',
+    hash: '#/2.7',
+    where: 'Lessons 2.7–2.14 & Part 2 Review',
+    hint: 'Solve at least 1 unassisted question in each atomic-structure area: light & hydrogen (2.7–2.8), orbitals & nuclear pull (2.9–2.11), and size & ionization (2.13–2.14).',
+  }),
+});
+
+export const PART2_HIDDEN_META = Object.freeze({
+  'u2-exception-spotter': Object.freeze({
+    id: 'u2-exception-spotter',
+    part: 'u2',
+    name: 'Exception Spotter',
+    hash: '#/2.10',
+    where: 'Lesson 2.10',
+    revealedText: 'You inspected both chromium (Cr, Z = 24) and copper (Cu, Z = 29) in Lesson 2.10, where 4s and 3d sit close enough in energy that one 4s electron occupies 3d instead.',
+  }),
+});
+
+export const PART3_RULES = Object.freeze({
+  minTryUnassisted: 10,     // out of 14 Part 3 lesson Try questions (11 AP core 3.1–3.11; College ext 3.12, 3.13, 3.14)
+  totalTryItems: 14,
+  coreTryItems: 11,
+  minReviewUnassisted: 15,  // out of 24 Part 3 Review questions (19 AP core Q1–Q19; 5 College ext Q20–Q24)
+  totalReviewItems: 24,
+  coreReviewItems: 19,
+  shapeSymmetry: Object.freeze({ minLonePairDomains: 2, minItems: 2, minReview: 1 }),
+  forceOfAttraction: Object.freeze({ minReview: 1 }),
+  bondAccountant: Object.freeze({ minTotal: 4, minResonance: 1, minSigmaPi: 1, minBondEnergyNumeric: 1, minReview: 1 }),
+});
+
+export const PART3_ACHIEVEMENT_META = Object.freeze({
+  'u3-shape-symmetry': Object.freeze({
+    id: 'u3-shape-symmetry',
+    name: 'Shape & Symmetry',
+    hash: '#/3.5',
+    where: 'Lessons 3.5–3.6 & Part 3 Review',
+    hint: 'Explore lone-pair shapes across 2 domain counts in Lesson 3.5, compare cis- and trans-C₂H₂F₂ plus a separate canceling-dipole molecule (CO₂, CCl₄, or SO₃) in Lesson 3.6, and solve 2 shape or polarity questions unassisted (including 1 review question).',
+  }),
+  'u3-force-of-attraction': Object.freeze({
+    id: 'u3-force-of-attraction',
+    name: 'Force of Attraction',
+    hash: '#/3.10',
+    where: 'Lessons 3.10–3.11 & Part 3 Review',
+    hint: 'Solve unassisted intermolecular-force questions spanning dispersion, dipole or ion–dipole, and hydrogen bonding across Lessons 3.10–3.11 and Part 3 Review (including at least 1 review question).',
+  }),
+  'u3-bond-accountant': Object.freeze({
+    id: 'u3-bond-accountant',
+    name: 'Bond Accountant',
+    hash: '#/3.2',
+    where: 'Lessons 3.2–3.4, 3.8–3.9 & Part 3 Review',
+    hint: 'Solve 4 bonding questions unassisted spanning formal charge or resonance, σ and π bonds, a numeric bond-enthalpy calculation in Lesson 3.9, and at least 1 Part 3 Review question.',
+  }),
+});
+
+export const PART3_HIDDEN_META = Object.freeze({
+  'u3-scale-breaker': Object.freeze({
+    id: 'u3-scale-breaker',
+    part: 'u3',
+    name: 'Scale Breaker',
+    hash: '#/3.1',
+    where: 'Lesson 3.1',
+    revealedText: 'You caught the electronegativity cutoff failing in both directions in Lesson 3.1: a non-metal pair with ΔEN ≥ 1.8 that stays polar covalent (such as H–F), and a metal–nonmetal salt with ΔEN < 1.8 that is ionic (such as MgS or NaH).',
+  }),
+});
+
+export const M31_DIRECTIONS = Object.freeze(['covalent-over-1.8', 'ionic-under-1.8']);
+export const M36_CANCELING = Object.freeze(['CO₂', 'CCl₄', 'SO₃']);
+export const M36_ISOMERS = Object.freeze(['cis-C₂H₂F₂', 'trans-C₂H₂F₂']);
+export const M36_TRACKED = Object.freeze([...M36_CANCELING, ...M36_ISOMERS]);
+
+export const UNASSISTED_CREDIT_NOTE = 'Unassisted credit: a correct retry counts if you haven’t opened “Show the answer” or “Show the working” on that question yet. Opening that reveal before solving disqualifies that question from unassisted credit, even after “Clear my answers and start again.”';
+
+/** Period number for Z = 1..20 (Lesson 2.12 PES model range in src/model-u2b.js L200). */
+export function periodOf(z) {
+  if (!Number.isInteger(z) || z < 1 || z > 20) return null;
+  if (z <= 2) return 1;
+  if (z <= 10) return 2;
+  if (z <= 18) return 3;
+  return 4;
+}
+
+/** Returns the embedded panel scope for a page route id, or null for non-panel pages. */
+export function pilotScopeFor(pageId) {
+  if (pageId === 'cover') return 'all';
+  if (pageId === '2.12' || pageId === 'review-2') return 'pes';
+  if (pageId === '7.4' || pageId === 'review-7') return 'gibbs';
+  return null;
+}
+
+/**
+ * Verified v1.0 skill mastery item registry (e0769e9e1805d1f1d06bfb579e1b44db839a3841).
+ * Pre-instruction Predict items ('2.12:predict', '7.4:predict') are intentionally excluded.
+ * Gibbs items '7.4:p0' and '7.4:p1' share evidenceGroup '7.4:so2-two-route'.
+ */
+export const FIXED_ITEMS = Object.freeze({
+  // Skill 1: PES (Lesson 2.12 + Part 2 Review)
+  '2.12:try':      Object.freeze({ skill: 'pes',   context: 'lesson', itemType: 'mc',      evidenceGroup: '2.12:try' }),
+  'review-2:q12':  Object.freeze({ skill: 'pes',   context: 'review', itemType: 'mc',      evidenceGroup: 'review-2:q12' }),
+  'review-2:q13':  Object.freeze({ skill: 'pes',   context: 'review', itemType: 'mc',      evidenceGroup: 'review-2:q13' }),
+  'review-2:q15':  Object.freeze({ skill: 'pes',   context: 'review', itemType: 'mc',      evidenceGroup: 'review-2:q15' }),
+
+  // Skill 2: Gibbs energy & spontaneity (Lesson 7.4 + Part 7 Review 7.4 items)
+  '7.4:try':       Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'numeric', evidenceGroup: '7.4:try' }),
+  '7.4:p0':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'numeric', evidenceGroup: '7.4:so2-two-route' }),
+  '7.4:p1':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'numeric', evidenceGroup: '7.4:so2-two-route' }),
+  '7.4:p2':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'mc',      evidenceGroup: '7.4:p2' }),
+  '7.4:p3':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'numeric', evidenceGroup: '7.4:p3' }),
+  '7.4:p4':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'mc',      evidenceGroup: '7.4:p4' }),
+  '7.4:p5':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'mc',      evidenceGroup: '7.4:p5' }),
+  '7.4:p6':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'numeric', evidenceGroup: '7.4:p6' }),
+  '7.4:p7':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'mc',      evidenceGroup: '7.4:p7' }),
+  '7.4:p8':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'mc',      evidenceGroup: '7.4:p8' }),
+  '7.4:p9':        Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'mc',      evidenceGroup: '7.4:p9' }),
+  '7.4:p10':       Object.freeze({ skill: 'gibbs', context: 'lesson', itemType: 'mc',      evidenceGroup: '7.4:p10' }),
+  'review-7:q8':   Object.freeze({ skill: 'gibbs', context: 'review', itemType: 'mc',      evidenceGroup: 'review-7:q8' }),
+  'review-7:q9':   Object.freeze({ skill: 'gibbs', context: 'review', itemType: 'mc',      evidenceGroup: 'review-7:q9' }),
+  'review-7:q10':  Object.freeze({ skill: 'gibbs', context: 'review', itemType: 'mc',      evidenceGroup: 'review-7:q10' }),
+  'review-7:q22':  Object.freeze({ skill: 'gibbs', context: 'review', itemType: 'mc',      evidenceGroup: 'review-7:q22' }),
+});
+
+/**
+ * Verified v1.0 Part 2 item registry (src/data/u2.js & src/data/review.js at e0769e9).
+ * Pre-instruction #predict items are excluded.
+ */
+export const PART2_ITEMS = Object.freeze({
+  // Lesson Try questions (14 total: 10 numeric, 4 MC)
+  '2.1:try':  Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.2:try':  Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.3:try':  Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.4:try':  Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.5:try':  Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.6:try':  Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.7:try':  Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'light' }),
+  '2.8:try':  Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'light' }),
+  '2.9:try':  Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'mc',      group: 'config' }),
+  '2.10:try': Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'config' }),
+  '2.11:try': Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'numeric', group: 'config' }),
+  '2.12:try': Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'mc',      group: 'pes' }),
+  '2.13:try': Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.14:try': Object.freeze({ part: 'u2', kind: 'try', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+
+  // Lesson deeper.js practice items (34 total: verified itemTypes from u2.js)
+  '2.2:p0':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'thermo' }),
+  '2.2:p1':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.2:p2':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'thermo' }),
+  '2.4:p0':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.4:p1':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.4:p2':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.4:p3':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'thermo' }),
+  '2.4:p4':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'thermo' }),
+  '2.4:p5':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'thermo' }),
+  '2.4:p6':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'thermo' }),
+  '2.4:p7':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'thermo' }),
+  '2.4:p8':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'thermo' }),
+  '2.4:p9':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'thermo' }),
+  '2.7:p0':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'light' }),
+  '2.7:p1':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'light' }),
+  '2.7:p2':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'light' }),
+  '2.7:p3':   Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'light' }),
+  '2.10:p0':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'config' }),
+  '2.10:p1':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'config' }),
+  '2.10:p2':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'config' }),
+  '2.10:p3':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'config' }),
+  '2.13:p0':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.13:p1':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.13:p2':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.13:p3':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'trends' }),
+  '2.13:p4':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.14:p0':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.14:p1':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.14:p2':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.14:p3':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'numeric', group: 'trends' }),
+  '2.14:p4':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.14:p5':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.14:p6':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+  '2.14:p7':  Object.freeze({ part: 'u2', kind: 'practice', context: 'lesson', itemType: 'mc',      group: 'trends' }),
+
+  // Part 2 Review questions (18 total, all MC)
+  'review-2:q1':  Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'thermo' }),
+  'review-2:q2':  Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'thermo' }),
+  'review-2:q3':  Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'thermo' }),
+  'review-2:q4':  Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'thermo' }),
+  'review-2:q5':  Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'thermo' }),
+  'review-2:q6':  Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'config' }),
+  'review-2:q7':  Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'config' }),
+  'review-2:q8':  Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'trends' }),
+  'review-2:q9':  Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'config' }),
+  'review-2:q10': Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'thermo' }),
+  'review-2:q11': Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'thermo' }),
+  'review-2:q12': Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'pes' }),
+  'review-2:q13': Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'pes' }),
+  'review-2:q14': Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'trends' }),
+  'review-2:q15': Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'pes' }),
+  'review-2:q16': Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'light' }),
+  'review-2:q17': Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'light' }),
+  'review-2:q18': Object.freeze({ part: 'u2', kind: 'review', context: 'review', itemType: 'mc', group: 'config' }),
+});
+
+export const SKILL_RULES = Object.freeze({
+  pes: Object.freeze({
+    windowProficient: 4,
+    windowMastery: 5,
+    minNumericProficient: 0, // v1.0 has 0 numeric PES items
+    minNumericMastery: 0,
+    minLessonMastery: 1,
+    minReviewMastery: 2,     // at least 2 distinct fresh items from {q12, q13, q15}
+    maxMysteryVariants: 2,   // only first 2 distinct mystery Z variants enter mastery & rolling window
+  }),
+  gibbs: Object.freeze({
+    windowProficient: 4,
+    windowMastery: 5,
+    minNumericProficient: 1,
+    minNumericMastery: 2,    // requires 2 independent numeric evidence groups (p0+p1 count as 1)
+    minLessonMastery: 1,
+    minReviewMastery: 1,
+    maxMysteryVariants: 0,
+  }),
+});
+
+/** Resolves a canonical itemId to its verified skill-mastery metadata, or null if excluded/unknown. */
+export function resolveItem(itemId) {
+  if (typeof itemId !== 'string') return null;
+  if (Object.hasOwn(FIXED_ITEMS, itemId)) return { itemId, ...FIXED_ITEMS[itemId] };
+  const m = /^2\.12:mystery:(\d+)$/.exec(itemId);
+  if (m) {
+    const z = Number(m[1]);
+    if (z >= 3 && z <= 20) {
+      return { itemId, skill: 'pes', context: 'lesson', itemType: 'mystery', evidenceGroup: itemId, z };
+    }
+  }
+  return null;
+}
+
+/**
+ * Verified v1.0 Part 3 item registry (src/data/u3.js & src/data/review.js at e0769e9).
+ * 100 items: 14 Try (11 AP core 3.1–3.11 + 3 College ext 3.12–3.14; the 3.12 Try is a College-extension block), 62 Practice (all AP core),
+ * 24 Review (19 AP core Q1–Q19 + 5 College ext Q20–Q24). Pre-instruction #predict items are excluded.
+ */
+export const PART3_ITEMS = Object.freeze({
+  // Lesson Try questions (14 total: 7 MC, 7 numeric; 3.12, 3.13 & 3.14 Try are College extensions)
+  '3.1:try':  Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.2:try':  Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'lewis' }),
+  '3.3:try':  Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'resonance' }),
+  '3.4:try':  Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'lewis' }),
+  '3.5:try':  Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'shape' }),
+  '3.6:try':  Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'polarity' }),
+  '3.7:try':  Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'hybrid' }),
+  '3.8:try':  Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'sigmapi' }),
+  '3.9:try':  Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'bond-energy' }),
+  '3.10:try': Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-hbond' }),
+  '3.11:try': Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-hbond' }),
+  '3.12:try': Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'numeric', ext: true,  group: 'solids' }),
+  '3.13:try': Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'numeric', ext: true,  group: 'solids' }),
+  '3.14:try': Object.freeze({ part: 'u3', kind: 'try', context: 'lesson', itemType: 'numeric', ext: true,  group: 'solids' }),
+
+  // Lesson deeper.js practice items (62 total: verified itemTypes from src/data/u3.js)
+  '3.1:p0':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.1:p1':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.1:p2':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.1:p3':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.1:p4':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.1:p5':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.1:p6':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.1:p7':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.1:p8':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-type' }),
+  '3.3:p0':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'resonance' }),
+  '3.3:p1':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'resonance' }),
+  '3.3:p2':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'resonance' }),
+  '3.3:p3':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'resonance' }),
+  '3.4:p0':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'lewis' }),
+  '3.5:p0':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'shape' }),
+  '3.5:p1':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'shape' }),
+  '3.5:p2':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'shape' }),
+  '3.5:p3':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'shape' }),
+  '3.5:p4':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'shape' }),
+  '3.6:p0':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'polarity' }),
+  '3.6:p1':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'polarity' }),
+  '3.6:p2':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'polarity' }),
+  '3.6:p3':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'polarity' }),
+  '3.6:p4':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'polarity' }),
+  '3.7:p0':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'hybrid' }),
+  '3.7:p1':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'hybrid' }),
+  '3.7:p2':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'hybrid' }),
+  '3.7:p3':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'hybrid' }),
+  '3.8:p0':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'sigmapi' }),
+  '3.8:p1':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'sigmapi' }),
+  '3.8:p2':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'sigmapi' }),
+  '3.8:p3':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'sigmapi' }),
+  '3.8:p4':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'sigmapi' }),
+  '3.9:p0':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'bond-energy' }),
+  '3.9:p1':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'bond-energy' }),
+  '3.9:p2':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-energy' }),
+  '3.9:p3':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-energy' }),
+  '3.9:p4':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-energy' }),
+  '3.9:p5':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-energy' }),
+  '3.9:p6':   Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'bond-energy' }),
+  '3.10:p0':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-dipole' }),
+  '3.10:p1':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-dispersion' }),
+  '3.10:p2':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-dipole' }),
+  '3.10:p3':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-hbond' }),
+  '3.11:p0':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-other' }),
+  '3.11:p1':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-other' }),
+  '3.11:p2':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-hbond' }),
+  '3.11:p3':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-dispersion' }),
+  '3.11:p4':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-other' }),
+  '3.11:p5':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'imf-dispersion' }),
+  '3.12:p0':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p1':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p2':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p3':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p4':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p5':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p6':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p7':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p8':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p9':  Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p10': Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+  '3.12:p11': Object.freeze({ part: 'u3', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'solids' }),
+
+  // Part 3 Review questions (24 total, all MC: Q1–Q19 AP core, Q20–Q24 College ext)
+  'review-3:q1':  Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'bond-type' }),
+  'review-3:q2':  Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'bond-type' }),
+  'review-3:q3':  Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'lewis' }),
+  'review-3:q4':  Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'lewis' }),
+  'review-3:q5':  Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'resonance' }),
+  'review-3:q6':  Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'resonance' }),
+  'review-3:q7':  Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'lewis' }),
+  'review-3:q8':  Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'shape' }),
+  'review-3:q9':  Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'shape' }),
+  'review-3:q10': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'polarity' }),
+  'review-3:q11': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'polarity' }),
+  'review-3:q12': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'hybrid' }),
+  'review-3:q13': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'sigmapi' }),
+  'review-3:q14': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'bond-energy' }),
+  'review-3:q15': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'imf-dipole' }),
+  'review-3:q16': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'imf-dipole' }),
+  'review-3:q17': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'imf-hbond' }),
+  'review-3:q18': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'imf-dispersion' }),
+  'review-3:q19': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'solids' }),
+  'review-3:q20': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'solids' }),
+  'review-3:q21': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'solids' }),
+  'review-3:q22': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'solids' }),
+  'review-3:q23': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'solids' }),
+  'review-3:q24': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'solids' }),
+});
+
+/** Resolves a canonical itemId to its verified Part 2 or Part 3 metadata, or null if not tracked. */
+export function resolvePartItem(itemId) {
+  if (typeof itemId !== 'string') return null;
+  if (Object.hasOwn(PART2_ITEMS, itemId)) return { itemId, ...PART2_ITEMS[itemId] };
+  if (Object.hasOwn(PART3_ITEMS, itemId)) return { itemId, ...PART3_ITEMS[itemId] };
+  return null;
+}
+
+function emptySkill() {
+  return {
+    items: {},               // itemId -> per-item record
+    groups: {},              // evidenceGroup -> group mastery/rolling record
+    firstAttemptOrder: [],   // ordered evidenceGroup ids eligible for rolling window
+    mysteryCounted: [],      // up to maxMysteryVariants distinct mystery itemIds that entered mastery/window
+    earnedMastery: 'unassessed',
+  };
+}
+
+function emptyPart2() {
+  return {
+    items: {},               // itemId -> { attempts, assistedEver, everSolved, everUnassistedSolve }
+    hessSolved: [],          // distinct target indices in [0, 1, 2]
+    m210Exceptions: [],      // distinct Z in [24, 29]
+    achievements: [],        // visible achievements: 'u2-hess-architect' | 'u2-energy-bookkeeper' | 'u2-periodic-navigator'
+    hidden: [],              // hidden achievements: 'u2-exception-spotter' (excluded from completion totals)
+    complete: false,
+  };
+}
+
+function emptyPart3() {
+  return {
+    items: {},               // itemId -> { attempts, assistedEver, everSolved, everUnassistedSolve }
+    m31Exceptions: [],       // distinct directions in ['covalent-over-1.8', 'ionic-under-1.8']
+    m35LonePairDomains: [],  // distinct domain counts in [3, 4, 5, 6] visited with lp >= 1
+    m36Inspected: [],        // distinct molecules from M36_TRACKED
+    achievements: [],        // visible achievements: 'u3-shape-symmetry' | 'u3-force-of-attraction' | 'u3-bond-accountant'
+    hidden: [],              // hidden achievements: 'u3-scale-breaker' (excluded from completion totals)
+    complete: false,
+  };
+}
+
+function emptyState(optedIn = false, hideBadges = false, rev = 0) {
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    rev: Number.isInteger(rev) && rev >= 0 ? rev : 0,
+    optedIn: Boolean(optedIn),
+    hideBadges: Boolean(hideBadges),
+    skills: {
+      pes: emptySkill(),
+      gibbs: emptySkill(),
+    },
+    discovery: {
+      pesElements: [],          // distinct deliberately selected Z (1..20)
+      pesPeriods: [],           // distinct periods (1..4)
+      pesMysteryOpened: false,
+      postMissWorkingShown: [], // [{ skill, itemId, evidenceGroup }] from explicit 'Show the working' after miss
+      badges: [],
+    },
+    parts: {
+      u2: emptyPart2(),
+      u3: emptyPart3(),
+    },
+  };
+}
+
+function isPlainObject(v) {
+  return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+
+function isValidItemRecord(rec) {
+  if (!isPlainObject(rec)) return false;
+  if (rec.context !== 'lesson' && rec.context !== 'review') return false;
+  if (rec.itemType !== 'mc' && rec.itemType !== 'numeric' && rec.itemType !== 'mystery') return false;
+  if (typeof rec.evidenceGroup !== 'string' || !rec.evidenceGroup) return false;
+  if (!Number.isInteger(rec.attempts) || rec.attempts < 0) return false;
+  if (typeof rec.assistedBeforeFirst !== 'boolean' || typeof rec.assistedEver !== 'boolean') return false;
+  if (rec.firstAttemptCorrect !== null && typeof rec.firstAttemptCorrect !== 'boolean') return false;
+  if (typeof rec.everSolved !== 'boolean' || typeof rec.everUnassistedSolve !== 'boolean' || typeof rec.freshFirstTry !== 'boolean') return false;
+  return true;
+}
+
+function isValidGroupRecord(grp) {
+  if (!isPlainObject(grp)) return false;
+  if (grp.context !== 'lesson' && grp.context !== 'review') return false;
+  if (grp.itemType !== 'mc' && grp.itemType !== 'numeric' && grp.itemType !== 'mystery') return false;
+  if (typeof grp.countedForMastery !== 'boolean') return false;
+  if (grp.firstRecordedItemId !== null && typeof grp.firstRecordedItemId !== 'string') return false;
+  if (grp.outcome !== null && grp.outcome !== 'fresh' && grp.outcome !== 'assisted' && grp.outcome !== 'missed') return false;
+  if (typeof grp.everSolved !== 'boolean' || typeof grp.everUnassistedSolve !== 'boolean' || typeof grp.groupFreshFirstTry !== 'boolean') return false;
+  return true;
+}
+
+function isValidPartItemRecord(rec) {
+  if (!isPlainObject(rec)) return false;
+  if (!Number.isInteger(rec.attempts) || rec.attempts < 0) return false;
+  if (typeof rec.assistedEver !== 'boolean' || typeof rec.everSolved !== 'boolean' || typeof rec.everUnassistedSolve !== 'boolean') return false;
+  return true;
+}
+
+function isValidPart2State(u2) {
+  if (!isPlainObject(u2)) return false;
+  if (!isPlainObject(u2.items)) return false;
+  for (const [id, rec] of Object.entries(u2.items)) {
+    if (!Object.hasOwn(PART2_ITEMS, id) || !isValidPartItemRecord(rec)) return false;
+  }
+  if (!Array.isArray(u2.hessSolved) || !u2.hessSolved.every(i => Number.isInteger(i) && i >= 0 && i <= 2)) return false;
+  if (!Array.isArray(u2.m210Exceptions) || !u2.m210Exceptions.every(z => z === 24 || z === 29)) return false;
+  if (!Array.isArray(u2.achievements) || !u2.achievements.every(a => typeof a === 'string')) return false;
+  if (!Array.isArray(u2.hidden) || !u2.hidden.every(a => typeof a === 'string')) return false;
+  if (typeof u2.complete !== 'boolean') return false;
+  return true;
+}
+
+function isValidPart3State(u3) {
+  if (!isPlainObject(u3)) return false;
+  if (!isPlainObject(u3.items)) return false;
+  for (const [id, rec] of Object.entries(u3.items)) {
+    if (!Object.hasOwn(PART3_ITEMS, id) || !isValidPartItemRecord(rec)) return false;
+  }
+  if (!Array.isArray(u3.m31Exceptions) || !u3.m31Exceptions.every(d => M31_DIRECTIONS.includes(d))) return false;
+  if (!Array.isArray(u3.m35LonePairDomains) || !u3.m35LonePairDomains.every(d => Number.isInteger(d) && d >= 3 && d <= 6)) return false;
+  if (!Array.isArray(u3.m36Inspected) || !u3.m36Inspected.every(m => M36_TRACKED.includes(m))) return false;
+  if (!Array.isArray(u3.achievements) || !u3.achievements.every(a => typeof a === 'string')) return false;
+  if (!Array.isArray(u3.hidden) || !u3.hidden.every(a => typeof a === 'string')) return false;
+  if (typeof u3.complete !== 'boolean') return false;
+  return true;
+}
+
+function isValidBaseState(obj) {
+  if (!isPlainObject(obj)) return false;
+  if (obj.rev !== undefined && (!Number.isInteger(obj.rev) || obj.rev < 0)) return false;
+  if (typeof obj.optedIn !== 'boolean' || typeof obj.hideBadges !== 'boolean') return false;
+  if (!isPlainObject(obj.skills)) return false;
+  for (const sk of ['pes', 'gibbs']) {
+    const s = obj.skills[sk];
+    if (!isPlainObject(s)) return false;
+    if (!isPlainObject(s.items) || !isPlainObject(s.groups)) return false;
+    for (const rec of Object.values(s.items)) {
+      if (!isValidItemRecord(rec)) return false;
+    }
+    for (const grp of Object.values(s.groups)) {
+      if (!isValidGroupRecord(grp)) return false;
+    }
+    if (!Array.isArray(s.firstAttemptOrder) || !s.firstAttemptOrder.every(id => typeof id === 'string' && Object.hasOwn(s.groups, id))) return false;
+    if (!Array.isArray(s.mysteryCounted) || !s.mysteryCounted.every(id => typeof id === 'string')) return false;
+    if (!LEVELS.includes(s.earnedMastery)) return false;
+  }
+  const d = obj.discovery;
+  if (!isPlainObject(d)) return false;
+  if (!Array.isArray(d.pesElements) || !d.pesElements.every(z => periodOf(z) !== null)) return false;
+  if (!Array.isArray(d.pesPeriods) || !d.pesPeriods.every(p => Number.isInteger(p) && p >= 1 && p <= 4)) return false;
+  if (typeof d.pesMysteryOpened !== 'boolean') return false;
+  if (!Array.isArray(d.postMissWorkingShown) || !d.postMissWorkingShown.every(e =>
+    isPlainObject(e) && (e.skill === 'pes' || e.skill === 'gibbs') && typeof e.itemId === 'string' && typeof e.evidenceGroup === 'string'
+  )) return false;
+  if (!Array.isArray(d.badges) || !d.badges.every(b => typeof b === 'string')) return false;
+  return true;
+}
+
+function isValidState(obj) {
+  if (!isValidBaseState(obj)) return false;
+  if (obj.schemaVersion !== SCHEMA_VERSION) return false;
+  if (obj.parts === undefined) return true;
+  if (!isPlainObject(obj.parts)) return false;
+  if (obj.parts.u2 !== undefined && !isValidPart2State(obj.parts.u2)) return false;
+  if (obj.parts.u3 !== undefined && !isValidPart3State(obj.parts.u3)) return false;
+  return true;
+}
+
+/**
+ * Reconciles shared PES items (2.12:try, review-2:q12/q13/q15) from skills.pes into parts.u2.
+ * Handles both initial load of core v1 state and PES answers saved by an older open v1 tab.
+ */
+function syncPesIntoPart2(state) {
+  const u2 = state.parts.u2;
+  const pesItems = state.skills.pes.items;
+  for (const id of ['2.12:try', 'review-2:q12', 'review-2:q13', 'review-2:q15']) {
+    const rec = pesItems[id];
+    if (!rec) continue;
+    const prev = u2.items[id];
+    if (!prev) {
+      u2.items[id] = {
+        attempts: rec.attempts,
+        assistedEver: rec.assistedEver,
+        everSolved: rec.everSolved,
+        everUnassistedSolve: rec.everUnassistedSolve,
+      };
+    } else {
+      prev.attempts = Math.max(prev.attempts, rec.attempts);
+      prev.assistedEver = prev.assistedEver || rec.assistedEver;
+      prev.everSolved = prev.everSolved || rec.everSolved;
+      prev.everUnassistedSolve = prev.everUnassistedSolve || rec.everUnassistedSolve;
+    }
+  }
+}
+
+/**
+ * Losslessly hydrates a valid schemaVersion 1 payload in memory with parts.u2 and parts.u3 (zero writes on load).
+ * Preserves existing parts data, reconciles PES items, and re-evaluates Part 2 and Part 3 status.
+ */
+function hydrateState(parsed) {
+  const hadPart2 = Boolean(isPlainObject(parsed.parts) && isValidPart2State(parsed.parts.u2));
+  const hadPart3 = Boolean(isPlainObject(parsed.parts) && isValidPart3State(parsed.parts.u3));
+  const parts = isPlainObject(parsed.parts)
+    ? {
+      ...parsed.parts,
+      u2: hadPart2 ? parsed.parts.u2 : emptyPart2(),
+      u3: hadPart3 ? parsed.parts.u3 : emptyPart3(),
+    }
+    : { u2: emptyPart2(), u3: emptyPart3() };
+  const hydrated = {
+    ...parsed,
+    schemaVersion: SCHEMA_VERSION,
+    rev: Number.isInteger(parsed.rev) ? parsed.rev : 0,
+    parts,
+  };
+  syncPesIntoPart2(hydrated);
+  evaluatePart2(hydrated);
+  evaluatePart3(hydrated);
+  return { state: hydrated, upgradedInMemory: !hadPart2 || !hadPart3 };
+}
+
+function computePart2Summary(state) {
+  const u2 = state.parts.u2;
+  let tryUnassisted = 0;
+  let reviewUnassisted = 0;
+  let thermoTotal = 0;
+  let thermoNumeric = 0;
+  let thermoReview = 0;
+  let lightUnassisted = 0;
+  let configUnassisted = 0;
+  let trendsUnassisted = 0;
+
+  for (const [id, rec] of Object.entries(u2.items)) {
+    const meta = PART2_ITEMS[id];
+    if (!meta || !rec?.everUnassistedSolve) continue;
+    if (meta.kind === 'try') tryUnassisted++;
+    if (meta.kind === 'review') reviewUnassisted++;
+    if (meta.group === 'thermo') {
+      thermoTotal++;
+      if (meta.itemType === 'numeric') thermoNumeric++;
+      if (meta.kind === 'review') thermoReview++;
+    } else if (meta.group === 'light') {
+      lightUnassisted++;
+    } else if (meta.group === 'config') {
+      configUnassisted++;
+    } else if (meta.group === 'trends') {
+      trendsUnassisted++;
+    }
+  }
+
+  const hasHess = u2.hessSolved.includes(0) && u2.hessSolved.includes(1) && u2.hessSolved.includes(2);
+  const hasSpectrum = state.discovery.badges.includes('spectrum-detective');
+  const modelMilestoneMet = hasHess || hasSpectrum;
+
+  return {
+    tryUnassisted,
+    tryRequired: PART2_RULES.minTryUnassisted,
+    tryTotal: PART2_RULES.totalTryItems,
+    reviewUnassisted,
+    reviewRequired: PART2_RULES.minReviewUnassisted,
+    reviewTotal: PART2_RULES.totalReviewItems,
+    hessSolvedCount: u2.hessSolved.length,
+    hessTargetsRequired: PART2_RULES.hessTargetsRequired,
+    modelMilestoneMet,
+    modelMilestoneSource: hasHess && hasSpectrum
+      ? 'Hess Architect and Spectrum Detective'
+      : hasHess
+        ? 'Hess Architect'
+        : hasSpectrum
+          ? 'Spectrum Detective'
+          : null,
+    thermoTotal,
+    thermoNumeric,
+    thermoReview,
+    clusters: {
+      light: lightUnassisted > 0,
+      config: configUnassisted > 0,
+      trends: trendsUnassisted > 0,
+    },
+    hasHess,
+  };
+}
+
+function evaluatePart2(state) {
+  const u2 = state.parts.u2;
+  const s = computePart2Summary(state);
+  const addedAchievements = [];
+  const addedHidden = [];
+  let completedNow = false;
+
+  if (s.hasHess && !u2.achievements.includes('u2-hess-architect')) {
+    u2.achievements.push('u2-hess-architect');
+    addedAchievements.push('u2-hess-architect');
+  }
+  if (
+    s.thermoTotal >= PART2_RULES.energyBookkeeper.minTotal &&
+    s.thermoNumeric >= PART2_RULES.energyBookkeeper.minNumeric &&
+    s.thermoReview >= PART2_RULES.energyBookkeeper.minReview &&
+    !u2.achievements.includes('u2-energy-bookkeeper')
+  ) {
+    u2.achievements.push('u2-energy-bookkeeper');
+    addedAchievements.push('u2-energy-bookkeeper');
+  }
+  if (
+    s.clusters.light &&
+    s.clusters.config &&
+    s.clusters.trends &&
+    !u2.achievements.includes('u2-periodic-navigator')
+  ) {
+    u2.achievements.push('u2-periodic-navigator');
+    addedAchievements.push('u2-periodic-navigator');
+  }
+  if (
+    u2.m210Exceptions.includes(24) &&
+    u2.m210Exceptions.includes(29) &&
+    !u2.hidden.includes('u2-exception-spotter')
+  ) {
+    u2.hidden.push('u2-exception-spotter');
+    addedHidden.push('u2-exception-spotter');
+  }
+
+  // Part 2 completion draws on 3 activity types and NEVER counts hidden achievements.
+  const canComplete = (
+    s.tryUnassisted >= PART2_RULES.minTryUnassisted &&
+    s.reviewUnassisted >= PART2_RULES.minReviewUnassisted &&
+    (u2.achievements.includes('u2-hess-architect') || state.discovery.badges.includes('spectrum-detective'))
+  );
+  if (canComplete && !u2.complete) {
+    u2.complete = true;
+    completedNow = true;
+  }
+
+  return { addedAchievements, addedHidden, completedNow };
+}
+
+function computePart3Summary(state) {
+  const u3 = state.parts.u3;
+  let tryUnassisted = 0;
+  let reviewUnassisted = 0;
+  let shapePolarityTotal = 0;
+  let shapePolarityReview = 0;
+  let imfDispersion = 0;
+  let imfDipole = 0;
+  let imfHbond = 0;
+  let imfReview = 0;
+  let bondTotal = 0;
+  let bondResonance = 0;
+  let bondSigmaPi = 0;
+  let bondEnergyNumeric = 0;
+  let bondReview = 0;
+
+  for (const [id, rec] of Object.entries(u3.items)) {
+    const meta = PART3_ITEMS[id];
+    if (!meta || !rec?.everUnassistedSolve) continue;
+    if (meta.kind === 'try') tryUnassisted++;
+    if (meta.kind === 'review') reviewUnassisted++;
+
+    if (meta.group === 'shape' || meta.group === 'polarity') {
+      shapePolarityTotal++;
+      if (meta.kind === 'review') shapePolarityReview++;
+    } else if (meta.group === 'imf-dispersion') {
+      imfDispersion++;
+      if (meta.kind === 'review') imfReview++;
+    } else if (meta.group === 'imf-dipole') {
+      imfDipole++;
+      if (meta.kind === 'review') imfReview++;
+    } else if (meta.group === 'imf-hbond') {
+      imfHbond++;
+      if (meta.kind === 'review') imfReview++;
+    } else if (
+      meta.group === 'lewis' ||
+      meta.group === 'resonance' ||
+      meta.group === 'sigmapi' ||
+      meta.group === 'bond-energy'
+    ) {
+      bondTotal++;
+      if (meta.group === 'resonance') bondResonance++;
+      if (meta.group === 'sigmapi') bondSigmaPi++;
+      // Bond Accountant requires an ACTUAL numeric bond-enthalpy submission (3.9:try, 3.9:p0, or 3.9:p1),
+      // never MC review-3:q14 (which counts toward bondTotal & bondReview only).
+      if (meta.group === 'bond-energy' && meta.itemType === 'numeric') bondEnergyNumeric++;
+      if (meta.kind === 'review') bondReview++;
+    }
+  }
+
+  const m35DomainsCount = u3.m35LonePairDomains.length;
+  const hasCis = u3.m36Inspected.includes('cis-C₂H₂F₂');
+  const hasTrans = u3.m36Inspected.includes('trans-C₂H₂F₂');
+  const hasSeparateCanceling = M36_CANCELING.some(f => u3.m36Inspected.includes(f));
+  const m36Ready = hasCis && hasTrans && hasSeparateCanceling;
+
+  const shapeSymmetryMet = (
+    m35DomainsCount >= PART3_RULES.shapeSymmetry.minLonePairDomains &&
+    m36Ready &&
+    shapePolarityTotal >= PART3_RULES.shapeSymmetry.minItems &&
+    shapePolarityReview >= PART3_RULES.shapeSymmetry.minReview
+  );
+
+  return {
+    tryUnassisted,
+    tryRequired: PART3_RULES.minTryUnassisted,
+    tryTotal: PART3_RULES.totalTryItems,
+    tryCoreTotal: PART3_RULES.coreTryItems,
+    reviewUnassisted,
+    reviewRequired: PART3_RULES.minReviewUnassisted,
+    reviewTotal: PART3_RULES.totalReviewItems,
+    reviewCoreTotal: PART3_RULES.coreReviewItems,
+    m35DomainsCount,
+    hasCis,
+    hasTrans,
+    hasSeparateCanceling,
+    m36Ready,
+    shapePolarityTotal,
+    shapePolarityReview,
+    shapeSymmetryMet,
+    modelMilestoneMet: shapeSymmetryMet || u3.achievements.includes('u3-shape-symmetry'),
+    imfClusters: {
+      dispersion: imfDispersion > 0,
+      dipole: imfDipole > 0,
+      hbond: imfHbond > 0,
+    },
+    imfReview,
+    bondTotal,
+    bondResonance,
+    bondSigmaPi,
+    bondEnergyNumeric,
+    bondReview,
+  };
+}
+
+function evaluatePart3(state) {
+  const u3 = state.parts.u3;
+  const s = computePart3Summary(state);
+  const addedAchievements = [];
+  const addedHidden = [];
+  let completedNow = false;
+
+  if (s.shapeSymmetryMet && !u3.achievements.includes('u3-shape-symmetry')) {
+    u3.achievements.push('u3-shape-symmetry');
+    addedAchievements.push('u3-shape-symmetry');
+  }
+  if (
+    s.imfClusters.dispersion &&
+    s.imfClusters.dipole &&
+    s.imfClusters.hbond &&
+    s.imfReview >= PART3_RULES.forceOfAttraction.minReview &&
+    !u3.achievements.includes('u3-force-of-attraction')
+  ) {
+    u3.achievements.push('u3-force-of-attraction');
+    addedAchievements.push('u3-force-of-attraction');
+  }
+  if (
+    s.bondTotal >= PART3_RULES.bondAccountant.minTotal &&
+    s.bondResonance >= PART3_RULES.bondAccountant.minResonance &&
+    s.bondSigmaPi >= PART3_RULES.bondAccountant.minSigmaPi &&
+    s.bondEnergyNumeric >= PART3_RULES.bondAccountant.minBondEnergyNumeric &&
+    s.bondReview >= PART3_RULES.bondAccountant.minReview &&
+    !u3.achievements.includes('u3-bond-accountant')
+  ) {
+    u3.achievements.push('u3-bond-accountant');
+    addedAchievements.push('u3-bond-accountant');
+  }
+  if (
+    u3.m31Exceptions.includes('covalent-over-1.8') &&
+    u3.m31Exceptions.includes('ionic-under-1.8') &&
+    !u3.hidden.includes('u3-scale-breaker')
+  ) {
+    u3.hidden.push('u3-scale-breaker');
+    addedHidden.push('u3-scale-breaker');
+  }
+
+  // Part 3 completion draws on 3 activity types and NEVER counts hidden discoveries.
+  const canComplete = (
+    s.tryUnassisted >= PART3_RULES.minTryUnassisted &&
+    s.reviewUnassisted >= PART3_RULES.minReviewUnassisted &&
+    u3.achievements.includes('u3-shape-symmetry')
+  );
+  if (canComplete && !u3.complete) {
+    u3.complete = true;
+    completedNow = true;
+  }
+
+  return { addedAchievements, addedHidden, completedNow };
+}
+
+function safeStorage(getRaw) {
+  function resolve() {
+    try {
+      const raw = getRaw();
+      if (!raw) return { ok: false, raw: null, status: 'unavailable' };
+      return { ok: true, raw, status: 'ok' };
+    } catch {
+      return { ok: false, raw: null, status: 'error' };
+    }
+  }
+  return {
+    get() {
+      const r = resolve();
+      if (!r.ok || typeof r.raw.getItem !== 'function') {
+        return { ok: false, value: null, raw: null, upgradedInMemory: false, status: r.status === 'error' ? 'error' : 'unavailable' };
+      }
+      try {
+        const text = r.raw.getItem(STORAGE_KEY);
+        if (text === null || text === undefined) return { ok: true, value: null, raw: null, upgradedInMemory: false, status: 'empty' };
+        const parsed = JSON.parse(text);
+        if (!isValidState(parsed)) return { ok: false, value: null, raw: null, upgradedInMemory: false, status: 'malformed' };
+        const { state, upgradedInMemory } = hydrateState(parsed);
+        return { ok: true, value: state, raw: text, upgradedInMemory, status: 'loaded' };
+      } catch {
+        return { ok: false, value: null, raw: null, upgradedInMemory: false, status: 'error' };
+      }
+    },
+    set(val) {
+      const r = resolve();
+      if (!r.ok || typeof r.raw.setItem !== 'function') {
+        return { ok: false, raw: null, status: r.status === 'error' ? 'error' : 'unavailable' };
+      }
+      try {
+        const text = JSON.stringify(val);
+        r.raw.setItem(STORAGE_KEY, text);
+        return { ok: true, raw: text, status: 'ok' };
+      } catch {
+        return { ok: false, raw: null, status: 'error' };
+      }
+    },
+    remove() {
+      const r = resolve();
+      if (!r.ok || typeof r.raw.removeItem !== 'function') {
+        return { ok: false, status: r.status === 'error' ? 'error' : 'unavailable' };
+      }
+      try {
+        r.raw.removeItem(STORAGE_KEY);
+        return { ok: true, status: 'ok' };
+      } catch {
+        return { ok: false, status: 'error' };
+      }
+    },
+  };
+}
+
+/**
+ * Pure helper to distinguish a deliberately selected slider value (#m212z, #m210z) from
+ * intermediate values passed while dragging or holding an arrow key.
+ */
+export function createSliderCommitTracker({ dwellMs = 500, onCommit }) {
+  let pendingZ = null;
+  let lastEventAt = null;
+  return {
+    onChange(z, nowMs) {
+      pendingZ = z;
+      lastEventAt = nowMs;
+    },
+    tick(nowMs) {
+      if (pendingZ !== null && lastEventAt !== null && nowMs - lastEventAt >= dwellMs) {
+        const z = pendingZ;
+        pendingZ = null;
+        lastEventAt = null;
+        onCommit(z);
+        return z;
+      }
+      return null;
+    },
+    flush() {
+      if (pendingZ !== null) {
+        const z = pendingZ;
+        pendingZ = null;
+        lastEventAt = null;
+        onCommit(z);
+        return z;
+      }
+      return null;
+    },
+  };
+}
+
+const WARN_UNAVAILABLE_OFF = 'Browser storage is unavailable here. Turning on progress tracking will track this tab only and cannot save progress after reload.';
+const WARN_UNSAVED_ON = 'Browser storage is unavailable — progress is tracked in this tab only and will not be saved after reload.';
+const WARN_RESET_UNSAVED = 'Progress cleared in this tab, but browser storage could not be updated. Reloading may restore previously saved progress.';
+const WARN_REMOVE_FAILED = 'Progress tracking turned off in this tab, but saved progress on this device could not be removed from browser storage. Reloading may restore previously saved progress.';
+
+/** Creates a self-contained local-first progress tracking controller. */
+export function createPilot(opts = {}) {
+  const hasExplicitStorage = Boolean(opts && Object.hasOwn(opts, 'storage'));
+  const io = safeStorage(hasExplicitStorage ? () => opts.storage : () => globalThis.localStorage);
+  const loaded = io.get();
+  let state = loaded.ok && loaded.value ? loaded.value : emptyState(false, false);
+  const loadStatus = loaded.status;
+  let upgradedInMemory = Boolean(loaded.upgradedInMemory);
+  let persistedOnce = loaded.status === 'loaded';
+  let lastSyncedJson = loaded.status === 'loaded' ? loaded.raw : null;
+  let turnedOffLocally = false;
+  let storageStatus = (loadStatus === 'unavailable' || loadStatus === 'error')
+    ? 'unavailable'
+    : loadStatus === 'malformed'
+      ? 'malformed'
+      : 'ok';
+  let storageWarning = storageStatus === 'unavailable' ? WARN_UNAVAILABLE_OFF : '';
+  const listeners = new Set();
+
+  function notify(event = { type: 'update' }) {
+    const snap = getSnapshot();
+    for (const fn of [...listeners]) {
+      try { fn(snap, event); } catch { /* listener errors must never break lesson interactions */ }
+    }
+  }
+
+  function subscribe(fn) {
+    listeners.add(fn);
+    return () => { listeners.delete(fn); };
+  }
+
+  /**
+   * Synchronizes in-memory state with browser storage so stale tabs cannot recreate
+   * progress after another tab confirms turn-off or undo a confirmed reset,
+   * while preserving unsaved local accumulation when storage has not changed externally
+   * and never re-enabling a tab where local turn-off failed to delete storage.
+   */
+  function syncFromStorage({ notifyOnChange = false } = {}) {
+    const latest = io.get();
+    if (latest.status === 'loaded' && latest.value) {
+      if (turnedOffLocally) {
+        return false;
+      }
+      if (latest.raw === lastSyncedJson) {
+        return state.optedIn;
+      }
+      const prevJson = JSON.stringify(state);
+      state = latest.value;
+      upgradedInMemory = Boolean(latest.upgradedInMemory);
+      lastSyncedJson = latest.raw;
+      persistedOnce = true;
+      storageStatus = 'ok';
+      storageWarning = '';
+      if (notifyOnChange && prevJson !== JSON.stringify(state)) {
+        notify({ type: 'sync' });
+      }
+      return state.optedIn;
+    }
+    if (latest.status === 'empty') {
+      if (state.optedIn && persistedOnce) {
+        state = emptyState(false, false);
+        upgradedInMemory = false;
+        persistedOnce = false;
+        lastSyncedJson = null;
+        storageStatus = 'ok';
+        storageWarning = '';
+        if (notifyOnChange) notify({ type: 'sync-opt-out' });
+        return false;
+      }
+      if (turnedOffLocally) {
+        lastSyncedJson = null;
+        persistedOnce = false;
+        if (storageStatus === 'remove-failed') {
+          storageStatus = 'ok';
+          storageWarning = '';
+          if (notifyOnChange) notify({ type: 'sync' });
+        }
+        return false;
+      }
+      if (storageStatus === 'unavailable' || storageStatus === 'remove-failed') {
+        storageStatus = 'ok';
+        storageWarning = '';
+      }
+      return state.optedIn;
+    }
+    if (latest.status === 'malformed') {
+      if (state.optedIn && persistedOnce) {
+        state = emptyState(false, false);
+        upgradedInMemory = false;
+        persistedOnce = false;
+        lastSyncedJson = null;
+        storageStatus = 'malformed';
+        storageWarning = '';
+        if (notifyOnChange) notify({ type: 'sync' });
+        return false;
+      }
+      return state.optedIn;
+    }
+    if (storageStatus !== 'remove-failed') {
+      storageStatus = state.optedIn ? 'unsaved' : 'unavailable';
+      storageWarning = state.optedIn ? WARN_UNSAVED_ON : WARN_UNAVAILABLE_OFF;
+    }
+    return state.optedIn;
+  }
+
+  if (!hasExplicitStorage && opts?.listenStorage !== false && typeof globalThis.addEventListener === 'function') {
+    try {
+      globalThis.addEventListener('storage', e => {
+        if (e && (e.key === STORAGE_KEY || e.key === null)) {
+          syncFromStorage({ notifyOnChange: true });
+        }
+      });
+    } catch { /* ignore non-browser global */ }
+  }
+
+  function persist(failWarning = WARN_UNSAVED_ON) {
+    if (!state.optedIn) return false;
+    state.schemaVersion = SCHEMA_VERSION;
+    state.rev = (Number.isInteger(state.rev) ? state.rev : 0) + 1;
+    const res = io.set(state);
+    if (res.ok) {
+      persistedOnce = true;
+      upgradedInMemory = false;
+      lastSyncedJson = res.raw;
+      storageStatus = 'ok';
+      storageWarning = '';
+      return true;
+    }
+    storageStatus = 'unsaved';
+    storageWarning = failWarning;
+    return false;
+  }
+
+  function ensureItem(sk, meta) {
+    if (!sk.items[meta.itemId]) {
+      sk.items[meta.itemId] = {
+        context: meta.context,
+        itemType: meta.itemType,
+        evidenceGroup: meta.evidenceGroup,
+        attempts: 0,
+        assistedBeforeFirst: false,
+        assistedEver: false,
+        firstAttemptCorrect: null,
+        everSolved: false,
+        everUnassistedSolve: false,
+        freshFirstTry: false,
+      };
+    }
+    return sk.items[meta.itemId];
+  }
+
+  function ensurePartItem(part, itemId) {
+    const items = state.parts[part].items;
+    if (!items[itemId]) {
+      items[itemId] = {
+        attempts: 0,
+        assistedEver: false,
+        everSolved: false,
+        everUnassistedSolve: false,
+      };
+    }
+    return items[itemId];
+  }
+
+  function mysteryEligible(sk, meta) {
+    if (meta.itemType !== 'mystery') return true;
+    if (sk.mysteryCounted.includes(meta.itemId)) return true;
+    return sk.mysteryCounted.length < SKILL_RULES[meta.skill].maxMysteryVariants;
+  }
+
+  function ensureGroup(sk, meta) {
+    const gid = meta.evidenceGroup;
+    if (!sk.groups[gid]) {
+      const eligible = mysteryEligible(sk, meta);
+      if (meta.itemType === 'mystery' && eligible && !sk.mysteryCounted.includes(meta.itemId)) {
+        sk.mysteryCounted.push(meta.itemId);
+      }
+      sk.groups[gid] = {
+        context: meta.context,
+        itemType: meta.itemType,
+        countedForMastery: eligible,
+        firstRecordedItemId: null,
+        outcome: null,             // 'fresh' | 'assisted' | 'missed'
+        everSolved: false,
+        everUnassistedSolve: false,
+        groupFreshFirstTry: false,
+      };
+    }
+    return sk.groups[gid];
+  }
+
+  function recentPerformance(skill, windowSize = 5) {
+    const sk = state.skills[skill];
+    if (!sk) return null;
+    const recentIds = sk.firstAttemptOrder.slice(-windowSize);
+    let freshCorrect = 0;
+    let assistedCount = 0;
+    let missedCount = 0;
+    for (const gid of recentIds) {
+      const g = sk.groups[gid];
+      if (!g) continue;
+      if (g.outcome === 'fresh') freshCorrect++;
+      else if (g.outcome === 'assisted') assistedCount++;
+      else missedCount++;
+    }
+    const total = recentIds.length;
+    return {
+      label: ROLLING_METRIC_LABEL,
+      windowSize,
+      freshCorrect,
+      assistedCount,
+      missedCount,
+      total,
+      rate: total > 0 ? freshCorrect / total : null,
+    };
+  }
+
+  function updateMastery(skill) {
+    const sk = state.skills[skill];
+    const rules = SKILL_RULES[skill];
+    const countedGroups = Object.values(sk.groups).filter(g => g.countedForMastery);
+
+    let candidate = 'unassessed';
+    if (sk.firstAttemptOrder.length > 0) {
+      candidate = 'beginner';
+      const solved = countedGroups.filter(g => g.everSolved);
+      const unassistedSolved = countedGroups.filter(g => g.everUnassistedSolve);
+      const fresh = countedGroups.filter(g => g.groupFreshFirstTry);
+      const freshNumeric = fresh.filter(g => g.itemType === 'numeric');
+      const freshLesson = fresh.filter(g => g.context === 'lesson');
+      const freshReview = fresh.filter(g => g.context === 'review');
+
+      const rpProf = recentPerformance(skill, rules.windowProficient);
+      const rpMast = recentPerformance(skill, rules.windowMastery);
+
+      if (solved.length >= 2 && unassistedSolved.length >= 1) {
+        candidate = 'developing';
+      }
+      if (
+        fresh.length >= 3 &&
+        freshNumeric.length >= rules.minNumericProficient &&
+        rpProf.rate !== null &&
+        rpProf.rate >= 0.75
+      ) {
+        candidate = 'proficient';
+      }
+      if (
+        fresh.length >= 4 &&
+        freshLesson.length >= rules.minLessonMastery &&
+        freshReview.length >= rules.minReviewMastery &&
+        freshNumeric.length >= rules.minNumericMastery &&
+        rpMast.rate !== null &&
+        rpMast.rate >= 0.80
+      ) {
+        candidate = 'mastery';
+      }
+    }
+
+    if (LEVELS.indexOf(candidate) > LEVELS.indexOf(sk.earnedMastery)) {
+      sk.earnedMastery = candidate;
+      return candidate;
+    }
+    return null;
+  }
+
+  function updateBadges() {
+    const d = state.discovery;
+    const added = [];
+    if (
+      d.pesElements.length >= 3 &&
+      d.pesPeriods.length >= 3 &&
+      d.pesMysteryOpened &&
+      !d.badges.includes('spectrum-detective')
+    ) {
+      d.badges.push('spectrum-detective');
+      added.push('spectrum-detective');
+    }
+
+    const gItems = state.skills.gibbs.items;
+    if (
+      gItems['7.4:p0']?.everSolved &&
+      gItems['7.4:p1']?.everSolved &&
+      !d.badges.includes('two-route-checker')
+    ) {
+      d.badges.push('two-route-checker');
+      added.push('two-route-checker');
+    }
+    return added;
+  }
+
+  function setOptIn(enabled) {
+    const next = Boolean(enabled);
+    if (!next) {
+      const rem = io.remove();
+      state = emptyState(false, false);
+      upgradedInMemory = false;
+      if (rem.ok) {
+        turnedOffLocally = false;
+        persistedOnce = false;
+        lastSyncedJson = null;
+        storageStatus = 'ok';
+        storageWarning = '';
+        notify({ type: 'opt-out', removed: true });
+        return true;
+      }
+      if (rem.status === 'unavailable') {
+        turnedOffLocally = true;
+        persistedOnce = false;
+        lastSyncedJson = null;
+        storageStatus = 'unavailable';
+        storageWarning = WARN_UNAVAILABLE_OFF;
+        notify({ type: 'opt-out', removed: false, unavailable: true });
+        return false;
+      }
+      turnedOffLocally = true;
+      storageStatus = 'remove-failed';
+      storageWarning = WARN_REMOVE_FAILED;
+      notify({ type: 'opt-out', removed: false, removeFailed: true });
+      return false;
+    }
+
+    turnedOffLocally = false;
+    const latest = io.get();
+    if (latest.status === 'loaded' && latest.value && latest.value.optedIn) {
+      state = latest.value;
+      lastSyncedJson = latest.raw;
+      persistedOnce = true;
+      const saved = persist(WARN_UNSAVED_ON);
+      notify({ type: 'opt-in', saved });
+      return saved;
+    }
+    state = emptyState(true, state.hideBadges, state.rev);
+    const saved = persist(WARN_UNSAVED_ON);
+    notify({ type: 'opt-in', saved });
+    return saved;
+  }
+
+  function setHideBadges(hidden) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    state.hideBadges = Boolean(hidden);
+    const saved = persist(WARN_UNSAVED_ON);
+    notify({ type: 'badges-toggle', saved });
+    return true;
+  }
+
+  function reset() {
+    if (!turnedOffLocally) syncFromStorage({ notifyOnChange: false });
+    const opted = state.optedIn;
+    const hide = state.hideBadges;
+    const nextRev = (Number.isInteger(state.rev) ? state.rev : 0) + 1;
+    state = emptyState(opted, hide, nextRev);
+    upgradedInMemory = false;
+    let saved = false;
+    if (opted) {
+      saved = persist(WARN_RESET_UNSAVED);
+    } else {
+      const rem = io.remove();
+      saved = rem.ok;
+      if (rem.ok) {
+        turnedOffLocally = false;
+        persistedOnce = false;
+        lastSyncedJson = null;
+        storageStatus = 'ok';
+        storageWarning = '';
+      } else if (rem.status === 'error') {
+        turnedOffLocally = true;
+        storageStatus = 'remove-failed';
+        storageWarning = WARN_REMOVE_FAILED;
+      }
+    }
+    notify({ type: 'reset', saved });
+    return saved;
+  }
+
+  function recordWorkingOrAnswerReveal(itemId, { isShowWorkingButton = false } = {}) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    const meta = resolveItem(itemId);
+    const partMeta = resolvePartItem(itemId);
+    if (!meta && !partMeta) return false;
+
+    let promoted = null;
+    if (meta) {
+      const sk = state.skills[meta.skill];
+      const rec = ensureItem(sk, meta);
+      const grp = ensureGroup(sk, meta);
+
+      if (rec.attempts === 0) {
+        rec.assistedBeforeFirst = true;
+        rec.assistedEver = true;
+        if (grp.firstRecordedItemId === null) {
+          grp.firstRecordedItemId = meta.itemId;
+          grp.outcome = 'assisted';
+          if (grp.countedForMastery) sk.firstAttemptOrder.push(meta.evidenceGroup);
+          promoted = updateMastery(meta.skill);
+        }
+      } else {
+        rec.assistedEver = true;
+        if (
+          isShowWorkingButton &&
+          rec.firstAttemptCorrect === false &&
+          !rec.assistedBeforeFirst &&
+          !state.discovery.postMissWorkingShown.some(
+            e => e.skill === meta.skill && e.itemId === meta.itemId
+          )
+        ) {
+          state.discovery.postMissWorkingShown.push({
+            skill: meta.skill,
+            itemId: meta.itemId,
+            evidenceGroup: meta.evidenceGroup,
+          });
+        }
+      }
+    }
+
+    if (partMeta) {
+      const prec = ensurePartItem(partMeta.part, partMeta.itemId);
+      prec.assistedEver = true;
+    }
+
+    persist(WARN_UNSAVED_ON);
+    notify({ type: 'reveal', skill: meta?.skill ?? null, itemId, promoted });
+    return true;
+  }
+
+  function recordAnswer(itemId, mark) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    if (mark === 'unread' || mark === 'figures') return false;
+    const ok = mark === 'right' || mark === 'ambiguous';
+    if (!ok && mark !== 'wrong') return false;
+
+    const meta = resolveItem(itemId);
+    const partMeta = resolvePartItem(itemId);
+    if (!meta && !partMeta) return false;
+
+    let promoted = null;
+    const addedBadges = [];
+
+    if (meta) {
+      const sk = state.skills[meta.skill];
+      const rec = ensureItem(sk, meta);
+      const grp = ensureGroup(sk, meta);
+
+      const isFreshFirstAttemptOnNewGroup = (
+        rec.firstAttemptCorrect === null &&
+        grp.firstRecordedItemId === null &&
+        ok &&
+        !rec.assistedBeforeFirst
+      );
+
+      rec.attempts += 1;
+      if (rec.firstAttemptCorrect === null) {
+        rec.firstAttemptCorrect = ok;
+        if (ok && !rec.assistedBeforeFirst) {
+          rec.freshFirstTry = true;
+        }
+      }
+
+      if (grp.firstRecordedItemId === null) {
+        grp.firstRecordedItemId = meta.itemId;
+        grp.outcome = rec.freshFirstTry ? 'fresh' : rec.assistedBeforeFirst ? 'assisted' : 'missed';
+        grp.groupFreshFirstTry = rec.freshFirstTry;
+        if (grp.countedForMastery) sk.firstAttemptOrder.push(meta.evidenceGroup);
+      }
+
+      if (ok) {
+        rec.everSolved = true;
+        grp.everSolved = true;
+        if (!rec.assistedEver) {
+          rec.everUnassistedSolve = true;
+          grp.everUnassistedSolve = true;
+        }
+      }
+
+      if (isFreshFirstAttemptOnNewGroup) {
+        const recovered = state.discovery.postMissWorkingShown.some(
+          e => e.skill === meta.skill && e.itemId !== meta.itemId && e.evidenceGroup !== meta.evidenceGroup
+        );
+        if (recovered && !state.discovery.badges.includes('second-look-scientist')) {
+          state.discovery.badges.push('second-look-scientist');
+          addedBadges.push('second-look-scientist');
+        }
+      }
+
+      promoted = updateMastery(meta.skill);
+      addedBadges.push(...updateBadges());
+    }
+
+    let p2Delta = { addedAchievements: [], addedHidden: [], completedNow: false };
+    let p3Delta = { addedAchievements: [], addedHidden: [], completedNow: false };
+    if (partMeta) {
+      const prec = ensurePartItem(partMeta.part, partMeta.itemId);
+      prec.attempts += 1;
+      if (ok) {
+        prec.everSolved = true;
+        if (!prec.assistedEver) {
+          prec.everUnassistedSolve = true;
+        }
+      }
+      if (partMeta.part === 'u2') p2Delta = evaluatePart2(state);
+      else if (partMeta.part === 'u3') p3Delta = evaluatePart3(state);
+    }
+
+    persist(WARN_UNSAVED_ON);
+    notify({
+      type: 'answer',
+      skill: meta?.skill ?? null,
+      itemId,
+      promoted,
+      addedBadges,
+      addedAchievements: [...p2Delta.addedAchievements, ...p3Delta.addedAchievements],
+      addedHidden: [...p2Delta.addedHidden, ...p3Delta.addedHidden],
+      part2Completed: p2Delta.completedNow,
+      part3Completed: p3Delta.completedNow,
+    });
+    return true;
+  }
+
+  function recordPesElementSelected(z) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    const p = periodOf(z);
+    if (p === null) return false;
+    const d = state.discovery;
+    if (!d.pesElements.includes(z)) d.pesElements.push(z);
+    if (!d.pesPeriods.includes(p)) d.pesPeriods.push(p);
+    const addedBadges = updateBadges();
+    const p2Delta = evaluatePart2(state);
+    persist(WARN_UNSAVED_ON);
+    notify({ type: 'pes-element', z, addedBadges, part2Completed: p2Delta.completedNow });
+    return true;
+  }
+
+  function recordPesMysteryOpened() {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    state.discovery.pesMysteryOpened = true;
+    const addedBadges = updateBadges();
+    const p2Delta = evaluatePart2(state);
+    persist(WARN_UNSAVED_ON);
+    notify({ type: 'pes-mystery', addedBadges, part2Completed: p2Delta.completedNow });
+    return true;
+  }
+
+  /** Lesson 2.5 Hess's law model: record solved target index p in {0, 1, 2}. */
+  function recordHessTargetSolved(targetIndex) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    if (!Number.isInteger(targetIndex) || targetIndex < 0 || targetIndex > 2) return false;
+    const u2 = state.parts.u2;
+    if (u2.hessSolved.includes(targetIndex)) return false;
+    u2.hessSolved.push(targetIndex);
+    const p2Delta = evaluatePart2(state);
+    persist(WARN_UNSAVED_ON);
+    notify({
+      type: 'hess-target',
+      targetIndex,
+      addedAchievements: p2Delta.addedAchievements,
+      part2Completed: p2Delta.completedNow,
+    });
+    return true;
+  }
+
+  /** Lesson 2.10 electron configurations slider: record deliberate selection of Cr (24) or Cu (29). */
+  function recordM210ElementSelected(z) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    if (z !== 24 && z !== 29) return false;
+    const u2 = state.parts.u2;
+    if (u2.m210Exceptions.includes(z)) return false;
+    u2.m210Exceptions.push(z);
+    const p2Delta = evaluatePart2(state);
+    persist(WARN_UNSAVED_ON);
+    notify({
+      type: 'm210-exception',
+      z,
+      addedHidden: p2Delta.addedHidden,
+    });
+    return true;
+  }
+
+  /** Lesson 3.1 electronegativity model: record deliberate cutoff-disagreement direction. */
+  function recordM31ScaleException(direction) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    if (!M31_DIRECTIONS.includes(direction)) return false;
+    const u3 = state.parts.u3;
+    if (u3.m31Exceptions.includes(direction)) return false;
+    u3.m31Exceptions.push(direction);
+    const p3Delta = evaluatePart3(state);
+    persist(WARN_UNSAVED_ON);
+    notify({
+      type: 'm31-scale-exception',
+      direction,
+      addedHidden: p3Delta.addedHidden,
+    });
+    return true;
+  }
+
+  /** Lesson 3.5 molecular shape model: record deliberate lone-pair shape inspection (lp >= 1, dom in 3..6). */
+  function recordM35LonePairShape(dom, lp) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    if (!Number.isInteger(dom) || dom < 3 || dom > 6 || !Number.isInteger(lp) || lp < 1) return false;
+    const u3 = state.parts.u3;
+    if (u3.m35LonePairDomains.includes(dom)) return false;
+    u3.m35LonePairDomains.push(dom);
+    const p3Delta = evaluatePart3(state);
+    persist(WARN_UNSAVED_ON);
+    notify({
+      type: 'm35-lone-pair',
+      dom,
+      lp,
+      addedAchievements: p3Delta.addedAchievements,
+      part3Completed: p3Delta.completedNow,
+    });
+    return true;
+  }
+
+  /** Lesson 3.6 polar molecules model: record deliberate inspection of tracked isomers / canceling molecules. */
+  function recordM36MoleculeSelected(formula) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    if (typeof formula !== 'string' || !M36_TRACKED.includes(formula)) return false;
+    const u3 = state.parts.u3;
+    if (u3.m36Inspected.includes(formula)) return false;
+    u3.m36Inspected.push(formula);
+    const p3Delta = evaluatePart3(state);
+    persist(WARN_UNSAVED_ON);
+    notify({
+      type: 'm36-molecule',
+      formula,
+      addedAchievements: p3Delta.addedAchievements,
+      part3Completed: p3Delta.completedNow,
+    });
+    return true;
+  }
+
+  function getSnapshot() {
+    const u2 = state.parts.u2;
+    const p2 = computePart2Summary(state);
+    const u3 = state.parts.u3;
+    const p3 = computePart3Summary(state);
+    return {
+      schemaVersion: state.schemaVersion,
+      upgradedInMemory,
+      loadStatus,
+      storageStatus,
+      storageWarning,
+      optedIn: state.optedIn,
+      hideBadges: state.hideBadges,
+      skills: {
+        pes: {
+          earnedMastery: state.skills.pes.earnedMastery,
+          recentPerformance: recentPerformance('pes', 5),
+          countedGroups: state.skills.pes.firstAttemptOrder.length,
+          mysteryCounted: [...state.skills.pes.mysteryCounted],
+        },
+        gibbs: {
+          earnedMastery: state.skills.gibbs.earnedMastery,
+          recentPerformance: recentPerformance('gibbs', 5),
+          countedGroups: state.skills.gibbs.firstAttemptOrder.length,
+        },
+      },
+      discovery: {
+        pesElements: [...state.discovery.pesElements],
+        pesPeriods: [...state.discovery.pesPeriods],
+        pesMysteryOpened: state.discovery.pesMysteryOpened,
+        badges: [...state.discovery.badges],
+        visibleBadges: state.hideBadges ? [] : [...state.discovery.badges],
+      },
+      parts: {
+        u2: {
+          ...p2,
+          hessSolved: [...u2.hessSolved],
+          m210Exceptions: [...u2.m210Exceptions],
+          achievements: [...u2.achievements],
+          hidden: [...u2.hidden],
+          visibleHidden: state.hideBadges ? [] : [...u2.hidden],
+          complete: u2.complete,
+        },
+        u3: {
+          ...p3,
+          m31Exceptions: [...u3.m31Exceptions],
+          m35LonePairDomains: [...u3.m35LonePairDomains],
+          m36Inspected: [...u3.m36Inspected],
+          achievements: [...u3.achievements],
+          hidden: [...u3.hidden],
+          visibleHidden: state.hideBadges ? [] : [...u3.hidden],
+          complete: u3.complete,
+        },
+      },
+    };
+  }
+
+  return {
+    setOptIn,
+    setHideBadges,
+    reset,
+    syncFromStorage,
+    subscribe,
+    recordWorkingOrAnswerReveal,
+    recordAnswer,
+    recordPesElementSelected,
+    recordPesMysteryOpened,
+    recordHessTargetSolved,
+    recordM210ElementSelected,
+    recordM31ScaleException,
+    recordM35LonePairShape,
+    recordM36MoleculeSelected,
+    recentPerformance,
+    getSnapshot,
+  };
+}
+
+let sharedPilot = null;
+/** Shared browser singleton backed by localStorage (never throws; never writes until opted in). */
+export function getPilot() {
+  if (!sharedPilot) {
+    sharedPilot = createPilot();
+  }
+  return sharedPilot;
+}
+
+/* ---- Progress UI & #/progress Trophy Case (browser only) ---- */
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function formatRecent(rp) {
+  if (!rp || rp.total === 0) return 'No scored items yet';
+  const pct = Math.round(rp.rate * 100);
+  const parts = [];
+  if (rp.freshCorrect > 0) parts.push(`${rp.freshCorrect} unassisted`);
+  if (rp.assistedCount > 0) parts.push(`${rp.assistedCount} shown working first`);
+  if (rp.missedCount > 0) parts.push(`${rp.missedCount} missed`);
+  const detail = parts.length ? ` (${parts.join(', ')})` : '';
+  return `${pct}% — ${rp.freshCorrect} of ${rp.total} recent first ${rp.total === 1 ? 'try' : 'tries'}${detail}`;
+}
+
+function liveAnnouncement(event, snap) {
+  if (!event) return '';
+  if (event.type === 'opt-in') {
+    return event.saved
+      ? 'Progress tracking turned on. Progress is saved on this device only.'
+      : 'Progress tracking turned on in this tab only. Browser storage is unavailable, so progress cannot be saved after reload.';
+  }
+  if (event.type === 'opt-out') {
+    if (event.removed) return 'Progress tracking turned off and saved progress removed from this device.';
+    if (event.unavailable) return 'Progress tracking turned off in this tab. Browser storage is unavailable here.';
+    return 'Progress tracking turned off in this tab, but saved progress on this device could not be removed from browser storage.';
+  }
+  if (event.type === 'sync-opt-out') {
+    return 'Progress tracking was turned off in another tab.';
+  }
+  if (event.type === 'reset') {
+    return event.saved
+      ? 'Progress reset. Lesson stamps and review scores were not changed.'
+      : 'Progress cleared in this tab, but browser storage could not be updated.';
+  }
+  if (event.type === 'badges-toggle') return snap.hideBadges ? 'Discovery badges hidden.' : 'Discovery badges shown.';
+  const notes = [];
+  if (event.promoted) {
+    const title = SKILL_META[event.skill]?.title ?? event.skill;
+    notes.push(`${title} earned mastery reached ${LEVEL_LABELS[event.promoted]}.`);
+  }
+  if (event.addedAchievements?.length) {
+    for (const aid of event.addedAchievements) {
+      if (Object.hasOwn(PART2_ACHIEVEMENT_META, aid)) {
+        notes.push(`Part 2 achievement earned: ${PART2_ACHIEVEMENT_META[aid].name}.`);
+      } else if (Object.hasOwn(PART3_ACHIEVEMENT_META, aid)) {
+        notes.push(`Part 3 achievement earned: ${PART3_ACHIEVEMENT_META[aid].name}.`);
+      } else {
+        notes.push(`Achievement earned: ${aid}.`);
+      }
+    }
+  }
+  if (event.part2Completed) {
+    notes.push('Part 2 completion requirements met.');
+  }
+  if (event.part3Completed) {
+    notes.push('Part 3 completion requirements met.');
+  }
+  if (event.addedBadges?.length && !snap.hideBadges) {
+    for (const bid of event.addedBadges) {
+      const name = BADGE_META[bid]?.name ?? bid;
+      notes.push(`Discovery badge earned: ${name}.`);
+    }
+  }
+  if (event.addedHidden?.length && !snap.hideBadges) {
+    for (const hid of event.addedHidden) {
+      const name = PART2_HIDDEN_META[hid]?.name ?? PART3_HIDDEN_META[hid]?.name ?? hid;
+      notes.push(`Hidden discovery earned: ${name}.`);
+    }
+  }
+  return notes.join(' ');
+}
+
+function renderControlBar(snap, confirmingAction, { showProgressLink = false, showContentsLink = false } = {}) {
+  const resetControls = confirmingAction === 'reset'
+    ? `<span class="pilot-confirm"><span>Reset progress? This clears your mastery levels, achievements, and discovery badges on this device. Lesson stamps and review scores are kept.</span>
+        <button type="button" class="btn2 sm" data-pilot-action="reset-confirm">Confirm reset</button>
+        <button type="button" class="btn2 ghost sm" data-pilot-action="reset-cancel">Cancel</button></span>`
+    : `<button type="button" class="btn2 ghost sm" data-pilot-action="reset-ask">Reset progress</button>`;
+
+  const optOutControls = confirmingAction === 'opt-out'
+    ? `<span class="pilot-confirm"><span>Turn off progress tracking? This deletes your saved mastery levels, achievements, and discovery badges from this device. Lesson stamps and review scores are kept.</span>
+        <button type="button" class="btn2 sm" data-pilot-action="opt-out-confirm">Confirm turn off</button>
+        <button type="button" class="btn2 ghost sm" data-pilot-action="opt-out-cancel">Cancel</button></span>`
+    : `<button type="button" class="btn2 ghost sm" data-pilot-action="opt-out-ask">Turn off progress tracking</button>`;
+
+  return `<div class="pilot-acts">
+    ${showProgressLink ? '<a class="btn2 ghost sm" href="#/progress">Open Trophy Case</a>' : ''}
+    ${showContentsLink ? '<a class="btn2 ghost sm trophy-screen-only" href="#/">Contents</a>' : ''}
+    <button type="button" class="btn2 ghost sm" data-pilot-action="toggle-badges" aria-pressed="${snap.hideBadges ? 'true' : 'false'}">${snap.hideBadges ? 'Show badges' : 'Hide badges'}</button>
+    ${resetControls}
+    ${optOutControls}
+  </div>`;
+}
+
+function renderSkillCards(snap, skillKeys, { showLinks = true } = {}) {
+  return skillKeys.map(k => {
+    const meta = SKILL_META[k];
+    const sk = snap.skills[k];
+    const level = LEVEL_LABELS[sk.earnedMastery] ?? sk.earnedMastery;
+    const recent = formatRecent(sk.recentPerformance);
+    return `<div class="pilot-skill" data-pilot-skill="${k}">
+      <div class="pilot-skill-head">
+        <h3>${escHtml(meta.title)}</h3>
+        <span class="pilot-level" data-level="${escHtml(sk.earnedMastery)}">${escHtml(level)}</span>
+      </div>
+      ${showLinks ? `<p class="pilot-where"><a href="${meta.lessonHash}">Lesson ${k === 'pes' ? '2.12' : '7.4'}</a> · <a href="${meta.reviewHash}">Part ${k === 'pes' ? '2' : '7'} Review</a></p>` : ''}
+      <dl class="pilot-metrics">
+        <div><dt>Earned mastery</dt><dd><b>${escHtml(level)}</b> <span class="pilot-note">(stays earned until you reset progress)</span></dd></div>
+        <div><dt>${escHtml(ROLLING_METRIC_LABEL)}</dt><dd>${escHtml(recent)}</dd></div>
+      </dl>
+    </div>`;
+  }).join('');
+}
+
+function wireActionClicks(root, pilot, getConfirming, setConfirming, rerender) {
+  root.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-pilot-action]');
+    if (!btn) return;
+    const action = btn.dataset.pilotAction;
+    if (action === 'opt-in') {
+      setConfirming(null);
+      pilot.setOptIn(true);
+      root.querySelector('[data-pilot-action="toggle-badges"]')?.focus();
+    } else if (action === 'opt-out-ask') {
+      setConfirming('opt-out');
+      rerender(pilot.getSnapshot(), null, '[data-pilot-action="opt-out-confirm"]');
+    } else if (action === 'opt-out-cancel') {
+      setConfirming(null);
+      rerender(pilot.getSnapshot(), null, '[data-pilot-action="opt-out-ask"]');
+    } else if (action === 'opt-out-confirm') {
+      setConfirming(null);
+      pilot.setOptIn(false);
+      root.querySelector('[data-pilot-action="opt-in"]')?.focus();
+    } else if (action === 'toggle-badges') {
+      pilot.setHideBadges(!pilot.getSnapshot().hideBadges);
+      root.querySelector('[data-pilot-action="toggle-badges"]')?.focus();
+    } else if (action === 'reset-ask') {
+      setConfirming('reset');
+      rerender(pilot.getSnapshot(), null, '[data-pilot-action="reset-confirm"]');
+    } else if (action === 'reset-cancel') {
+      setConfirming(null);
+      rerender(pilot.getSnapshot(), null, '[data-pilot-action="reset-ask"]');
+    } else if (action === 'reset-confirm') {
+      setConfirming(null);
+      pilot.reset();
+      root.querySelector('[data-pilot-action="reset-ask"]')?.focus();
+    }
+  });
+}
+
+/**
+ * Mounts the embedded progress panel into `host` on Cover (scope='all'),
+ * Lesson 2.12 / review-2 (scope='pes'), and Lesson 7.4 / review-7 (scope='gibbs').
+ * Always hidden in @media print.
+ */
+export function mountPilotPanel(host, { scope = 'all', pilot = getPilot() } = {}) {
+  if (!host || !scope) return null;
+  let confirmingAction = null;
+
+  host.innerHTML = `<section class="pilot-ui" aria-label="Progress tracking" data-pilot-scope="${escHtml(scope)}">
+    <div class="pilot-body"></div>
+    <p class="sr" data-pilot-live aria-live="polite"></p>
+  </section>`;
+
+  const root = host.querySelector('.pilot-ui');
+  const body = root.querySelector('.pilot-body');
+  const live = root.querySelector('[data-pilot-live]');
+
+  const skillKeys = scope === 'all' ? ['pes', 'gibbs'] : [scope];
+  const badgeKeys = scope === 'all'
+    ? ['spectrum-detective', 'two-route-checker', 'second-look-scientist']
+    : scope === 'pes'
+      ? ['spectrum-detective', 'second-look-scientist']
+      : ['two-route-checker', 'second-look-scientist'];
+
+  function render(snap, event = null, focusSelector = null) {
+    if (!host.isConnected) {
+      unsub();
+      return;
+    }
+
+    const warningHtml = snap.storageWarning
+      ? `<p class="pilot-warn" data-pilot-warning role="status">${escHtml(snap.storageWarning)}</p>`
+      : '';
+
+    if (!snap.optedIn) {
+      confirmingAction = null;
+      body.innerHTML = `<div class="pilot-off">
+        <p class="pilot-lead"><b>Progress tracking is off.</b> Turn it on to track mastery for PES (2.12) and Gibbs energy (7.4), plus Part 2 and Part 3 achievements, on this device only. Leaving it off keeps every lesson and review unchanged.</p>
+        <div class="pilot-acts">
+          <button type="button" class="btn2 ghost sm" data-pilot-action="opt-in">Track my progress (optional)</button>
+          <a class="pilot-link" href="#/progress">About My progress</a>
+        </div>
+      </div>${warningHtml}`;
+    } else {
+      const skillCards = renderSkillCards(snap, skillKeys, { showLinks: scope === 'all' });
+      const u2 = snap.parts.u2;
+      const u3 = snap.parts.u3;
+      const partSummary = scope === 'all'
+        ? `<div class="pilot-parts-summary">
+            <p class="pilot-part-line" data-part2-summary><b>Part 2:</b> ${u2.complete ? '✓ Complete' : 'In progress'} · ${u2.tryUnassisted}/${u2.tryRequired} Try · ${u2.reviewUnassisted}/${u2.reviewRequired} Review · ${u2.achievements.length}/3 achievements</p>
+            <p class="pilot-part-line" data-part3-summary><b>Part 3:</b> ${u3.complete ? '✓ Complete' : 'In progress'} · ${u3.tryUnassisted}/${u3.tryRequired} Try · ${u3.reviewUnassisted}/${u3.reviewRequired} Review · ${u3.achievements.length}/3 achievements · <a href="#/progress">View Trophy Case</a></p>
+          </div>`
+        : scope === 'pes'
+          ? `<p class="pilot-part-line" data-part2-summary><b>Part 2:</b> ${u2.complete ? '✓ Complete' : 'In progress'} · ${u2.tryUnassisted}/${u2.tryRequired} Try · ${u2.reviewUnassisted}/${u2.reviewRequired} Review · ${u2.achievements.length}/3 achievements · <a href="#/progress">View Trophy Case</a></p>`
+          : `<p class="pilot-part-line"><a href="#/progress">View Trophy Case &amp; full progress</a></p>`;
+
+      const badgesHtml = snap.hideBadges ? '' : `<div class="pilot-badges" aria-label="Optional discovery badges">
+        <h4>Discovery badges <span class="pilot-note">(optional — separate from mastery)</span></h4>
+        <ul>${badgeKeys.map(bid => {
+          const b = BADGE_META[bid];
+          const earned = snap.discovery.badges.includes(bid);
+          return `<li class="${earned ? 'is-earned' : ''}" data-pilot-badge="${bid}">
+            <span class="pilot-bname">${earned ? '✓ ' : ''}${escHtml(b.name)}</span>
+            <span class="pilot-bstate">${earned ? 'Earned' : 'Not yet'}</span>
+            <small>${escHtml(b.hint)}</small>
+          </li>`;
+        }).join('')}</ul>
+      </div>`;
+
+      const kickerNote = (snap.storageStatus === 'unsaved' || snap.storageStatus === 'unavailable')
+        ? 'this tab only · browser storage unavailable'
+        : 'saved on this device only';
+
+      body.innerHTML = `<div class="pilot-on">
+        <div class="pilot-top">
+          <div class="pilot-kicker"><h2>My progress</h2> <span class="pilot-note">· ${escHtml(kickerNote)}</span></div>
+          ${renderControlBar(snap, confirmingAction, { showProgressLink: true })}
+        </div>
+        ${warningHtml}
+        <div class="pilot-grid">${skillCards}</div>
+        ${partSummary}
+        ${badgesHtml}
+      </div>`;
+    }
+
+    const msg = liveAnnouncement(event, snap);
+    if (msg) live.textContent = msg;
+
+    if (focusSelector) {
+      root.querySelector(focusSelector)?.focus();
+    }
+  }
+
+  wireActionClicks(root, pilot, () => confirmingAction, v => { confirmingAction = v; }, render);
+
+  const unsub = pilot.subscribe((snap, event) => {
+    render(snap, event);
+  });
+
+  pilot.syncFromStorage({ notifyOnChange: false });
+  render(pilot.getSnapshot());
+  return unsub;
+}
+
+/**
+ * Mounts the full Trophy Case page at #/progress.
+ * Printable as a clean personal progress summary (hiding action controls in @media print).
+ */
+export function mountProgressPage(host, { pilot = getPilot() } = {}) {
+  if (!host) return null;
+  let confirmingAction = null;
+
+  host.innerHTML = `<div class="trophy-root" data-trophy-page>
+    <div class="trophy-body"></div>
+    <p class="sr" data-pilot-live aria-live="polite"></p>
+  </div>`;
+
+  const root = host.querySelector('.trophy-root');
+  const body = root.querySelector('.trophy-body');
+  const live = root.querySelector('[data-pilot-live]');
+
+  function render(snap, event = null, focusSelector = null) {
+    if (!host.isConnected) {
+      unsub();
+      return;
+    }
+
+    const warningHtml = snap.storageWarning
+      ? `<p class="pilot-warn" data-pilot-warning role="status">${escHtml(snap.storageWarning)}</p>`
+      : '';
+
+    if (!snap.optedIn) {
+      confirmingAction = null;
+      body.innerHTML = `
+        <p class="lesson-no">Optional progress tracking</p>
+        <h1 class="title">My progress</h1>
+        <p class="trophy-intro">Progress tracking is optional and stored only in this browser on this device. No account is required. Leaving it off keeps every lesson and review unchanged.</p>
+        <section class="trophy-card trophy-off" aria-label="Progress tracking">
+          <p class="pilot-lead"><b>Progress tracking is off.</b> Turn it on to track skill mastery, Part 2 and Part 3 completion and achievements, and optional discovery badges on this device only.</p>
+          <div class="pilot-acts">
+            <button type="button" class="btn2" data-pilot-action="opt-in">Track my progress (optional)</button>
+            <a class="btn2 ghost sm trophy-screen-only" href="#/">Back to Contents</a>
+          </div>
+          ${warningHtml}
+        </section>
+        <section class="trophy-preview" aria-labelledby="tp-preview-h">
+          <h2 class="k" id="tp-preview-h">What tracking includes once turned on</h2>
+          <ul>
+            <li><b>Skill mastery:</b> Photoelectron Spectroscopy (Lesson 2.12 &amp; Part 2 Review) and Gibbs Energy &amp; Spontaneity (Lesson 7.4 &amp; Part 7 Review), tied strictly to independent chemistry performance.</li>
+            <li><b>Part 2 &amp; Part 3 completion and achievements:</b> Unassisted Lesson <i>Try</i> questions, Part Review questions, and hands-on model milestones (every Part 3 goal can be met on the AP core path; College extension items also count).</li>
+            <li><b>Optional discovery badges:</b> Exploratory milestones separate from skill mastery (Spectrum Detective can also satisfy the Part 2 model milestone). You can hide badges anytime without losing mastery or completion progress.</li>
+          </ul>
+        </section>`;
+    } else {
+      const u2 = snap.parts.u2;
+      const u3 = snap.parts.u3;
+      const kickerNote = (snap.storageStatus === 'unsaved' || snap.storageStatus === 'unavailable')
+        ? 'This tab only · browser storage unavailable'
+        : 'Saved on this device only · no account required';
+
+      const try2Pct = Math.min(100, Math.round((u2.tryUnassisted / u2.tryRequired) * 100));
+      const rev2Pct = Math.min(100, Math.round((u2.reviewUnassisted / u2.reviewRequired) * 100));
+      const model2Pct = u2.modelMilestoneMet ? 100 : 0;
+
+      const try3Pct = Math.min(100, Math.round((u3.tryUnassisted / u3.tryRequired) * 100));
+      const rev3Pct = Math.min(100, Math.round((u3.reviewUnassisted / u3.reviewRequired) * 100));
+      const model3Pct = u3.modelMilestoneMet ? 100 : 0;
+
+      const visibleU2Keys = ['u2-hess-architect', 'u2-energy-bookkeeper', 'u2-periodic-navigator'];
+      const visibleU2Cards = visibleU2Keys.map(aid => {
+        const meta = PART2_ACHIEVEMENT_META[aid];
+        const earned = u2.achievements.includes(aid);
+        let detail = meta.hint;
+        if (!earned && aid === 'u2-hess-architect') {
+          detail = `${meta.hint} (${u2.hessSolvedCount} of ${u2.hessTargetsRequired} targets solved)`;
+        } else if (!earned && aid === 'u2-energy-bookkeeper') {
+          detail = `${meta.hint} (${u2.thermoTotal}/4 total · ${u2.thermoNumeric}/2 calculations · ${u2.thermoReview}/1 review)`;
+        } else if (!earned && aid === 'u2-periodic-navigator') {
+          const doneC = [u2.clusters.light, u2.clusters.config, u2.clusters.trends].filter(Boolean).length;
+          detail = `${meta.hint} (${doneC} of 3 areas completed)`;
+        }
+        return `<li class="${earned ? 'is-earned' : ''}" data-part2-achievement="${aid}">
+          <span class="pilot-bname">${earned ? '✓ ' : ''}${escHtml(meta.name)}</span>
+          <span class="pilot-bstate">${earned ? 'Earned' : 'Not yet'} · <a href="${meta.hash}">${escHtml(meta.where)}</a></span>
+          <small>${escHtml(detail)}</small>
+        </li>`;
+      }).join('');
+
+      const visibleU3Keys = ['u3-shape-symmetry', 'u3-force-of-attraction', 'u3-bond-accountant'];
+      const visibleU3Cards = visibleU3Keys.map(aid => {
+        const meta = PART3_ACHIEVEMENT_META[aid];
+        const earned = u3.achievements.includes(aid);
+        let detail = meta.hint;
+        if (!earned && aid === 'u3-shape-symmetry') {
+          const isoDone = [u3.hasCis, u3.hasTrans].filter(Boolean).length;
+          const cancDone = u3.hasSeparateCanceling ? 1 : 0;
+          detail = `${meta.hint} (${u3.m35DomainsCount}/2 lone-pair domains · ${isoDone}/2 isomers · ${cancDone}/1 canceling dipole · ${u3.shapePolarityTotal}/2 questions · ${u3.shapePolarityReview}/1 review)`;
+        } else if (!earned && aid === 'u3-force-of-attraction') {
+          const doneImf = [u3.imfClusters.dispersion, u3.imfClusters.dipole, u3.imfClusters.hbond].filter(Boolean).length;
+          detail = `${meta.hint} (${doneImf}/3 force types · ${u3.imfReview}/1 review)`;
+        } else if (!earned && aid === 'u3-bond-accountant') {
+          detail = `${meta.hint} (${u3.bondTotal}/4 total · ${u3.bondResonance}/1 formal charge/resonance · ${u3.bondSigmaPi}/1 σ/π · ${u3.bondEnergyNumeric}/1 numeric ΔH · ${u3.bondReview}/1 review)`;
+        }
+        return `<li class="${earned ? 'is-earned' : ''}" data-part3-achievement="${aid}">
+          <span class="pilot-bname">${earned ? '✓ ' : ''}${escHtml(meta.name)}</span>
+          <span class="pilot-bstate">${earned ? 'Earned' : 'Not yet'} · <a href="${meta.hash}">${escHtml(meta.where)}</a></span>
+          <small>${escHtml(detail)}</small>
+        </li>`;
+      }).join('');
+
+      // Hidden discoveries stay completely invisible until earned, and outside completion totals.
+      const allEarnedHidden = [
+        ...u2.hidden.map(hid => PART2_HIDDEN_META[hid]).filter(Boolean),
+        ...u3.hidden.map(hid => PART3_HIDDEN_META[hid]).filter(Boolean),
+      ];
+      const earnedHiddenHtml = (!snap.hideBadges && allEarnedHidden.length > 0)
+        ? `<div class="trophy-hidden-wrap" data-hidden-section>
+            <h4>Bonus discoveries <span class="pilot-note">(hidden until earned · outside completion totals)</span></h4>
+            <ul>${allEarnedHidden.map(hm => `<li class="is-earned" data-hidden-achievement="${hm.id}">
+                <span class="pilot-bname">✓ ${escHtml(hm.name)}</span>
+                <span class="pilot-bstate">Hidden discovery · <a href="${hm.hash}">${escHtml(hm.where)}</a></span>
+                <small>${escHtml(hm.revealedText)}</small>
+              </li>`).join('')}</ul>
+          </div>`
+        : '';
+
+      const badgesSection = snap.hideBadges ? '' : `
+        <section class="trophy-section pilot-badges" aria-labelledby="tp-badges-h">
+          <h2 class="k" id="tp-badges-h">Optional discovery badges <span class="pilot-note">(separate from mastery · Spectrum Detective can satisfy the Part 2 model milestone)</span></h2>
+          <ul>${['spectrum-detective', 'two-route-checker', 'second-look-scientist'].map(bid => {
+            const b = BADGE_META[bid];
+            const earned = snap.discovery.badges.includes(bid);
+            return `<li class="${earned ? 'is-earned' : ''}" data-pilot-badge="${bid}">
+              <span class="pilot-bname">${earned ? '✓ ' : ''}${escHtml(b.name)}</span>
+              <span class="pilot-bstate">${earned ? 'Earned' : 'Not yet'}</span>
+              <small>${escHtml(b.hint)}</small>
+            </li>`;
+          }).join('')}</ul>
+          ${earnedHiddenHtml}
+        </section>`;
+
+      body.innerHTML = `
+        <div class="trophy-head">
+          <div>
+            <p class="lesson-no">Trophy Case</p>
+            <h1 class="title" style="margin-bottom:4px">My progress</h1>
+            <p class="pilot-note">${escHtml(kickerNote)}</p>
+          </div>
+          ${renderControlBar(snap, confirmingAction, { showContentsLink: true })}
+        </div>
+        ${warningHtml}
+
+        <section class="trophy-section" aria-labelledby="tp-skills-h">
+          <h2 class="k" id="tp-skills-h">Skill mastery <span class="pilot-note">(tied strictly to independent chemistry performance)</span></h2>
+          <div class="pilot-grid">${renderSkillCards(snap, ['pes', 'gibbs'], { showLinks: true })}</div>
+        </section>
+
+        <p class="trophy-rule" data-unassisted-rule>${escHtml(UNASSISTED_CREDIT_NOTE)}</p>
+
+        <section class="trophy-section trophy-part" data-u="u2" data-part2-section aria-labelledby="tp-u2-h">
+          <div class="pilot-skill-head">
+            <h2 class="k" id="tp-u2-h" style="margin:0">Part 2: Energy and the atom</h2>
+            <span class="pilot-level" data-part2-complete="${u2.complete ? 'true' : 'false'}" data-level="${u2.complete ? 'mastery' : 'unassessed'}">${u2.complete ? '✓ Part 2 Complete' : 'In progress'}</span>
+          </div>
+
+          <div class="trophy-pillars" aria-label="Part 2 completion requirements">
+            <div class="trophy-pillar ${u2.tryUnassisted >= u2.tryRequired ? 'is-met' : ''}" data-pillar="try">
+              <div class="trophy-pillar-row"><span>${u2.tryUnassisted >= u2.tryRequired ? '✓ ' : ''}Lesson <i>Try</i> questions (unassisted)</span><b>${u2.tryUnassisted} of ${u2.tryTotal} (goal: ${u2.tryRequired})</b></div>
+              <div class="trophy-bar" aria-hidden="true"><div style="width:${try2Pct}%"></div></div>
+              <small>Across the ${u2.tryTotal} lessons in Part 2 (<a href="#/2.1">Start at 2.1</a>).</small>
+            </div>
+            <div class="trophy-pillar ${u2.reviewUnassisted >= u2.reviewRequired ? 'is-met' : ''}" data-pillar="review">
+              <div class="trophy-pillar-row"><span>${u2.reviewUnassisted >= u2.reviewRequired ? '✓ ' : ''}Part 2 Review questions (unassisted)</span><b>${u2.reviewUnassisted} of ${u2.reviewTotal} (goal: ${u2.reviewRequired})</b></div>
+              <div class="trophy-bar" aria-hidden="true"><div style="width:${rev2Pct}%"></div></div>
+              <small>Across the ${u2.reviewTotal} questions on <a href="#/review-2">Part 2 Review</a>.</small>
+            </div>
+            <div class="trophy-pillar ${u2.modelMilestoneMet ? 'is-met' : ''}" data-pillar="model">
+              <div class="trophy-pillar-row"><span>${u2.modelMilestoneMet ? '✓ ' : ''}Hands-on Part 2 model milestone</span><b>${u2.modelMilestoneMet ? '1 of 1' : '0 of 1'}</b></div>
+              <div class="trophy-bar" aria-hidden="true"><div style="width:${model2Pct}%"></div></div>
+              <small>${u2.modelMilestoneMet ? `Met via ${escHtml(u2.modelMilestoneSource)}.` : 'Earn either Hess Architect (<a href="#/2.5">2.5</a>) or Spectrum Detective (<a href="#/2.12">2.12</a>).'}</small>
+            </div>
+          </div>
+
+          <div class="trophy-ach-list">
+            <h3>Part 2 achievements <span class="pilot-note">(${u2.achievements.length} of 3 earned)</span></h3>
+            <ul>${visibleU2Cards}</ul>
+          </div>
+        </section>
+
+        <section class="trophy-section trophy-part" data-u="u3" data-part3-section aria-labelledby="tp-u3-h">
+          <div class="pilot-skill-head">
+            <h2 class="k" id="tp-u3-h" style="margin:0">Part 3: Bonds, shapes and solids</h2>
+            <span class="pilot-level" data-part3-complete="${u3.complete ? 'true' : 'false'}" data-level="${u3.complete ? 'mastery' : 'unassessed'}">${u3.complete ? '✓ Part 3 Complete' : 'In progress'}</span>
+          </div>
+
+          <div class="trophy-pillars" aria-label="Part 3 completion requirements">
+            <div class="trophy-pillar ${u3.tryUnassisted >= u3.tryRequired ? 'is-met' : ''}" data-pillar="u3-try">
+              <div class="trophy-pillar-row"><span>${u3.tryUnassisted >= u3.tryRequired ? '✓ ' : ''}Lesson <i>Try</i> questions (unassisted)</span><b>${u3.tryUnassisted} of ${u3.tryTotal} (goal: ${u3.tryRequired})</b></div>
+              <div class="trophy-bar" aria-hidden="true"><div style="width:${try3Pct}%"></div></div>
+              <small>11 AP core questions (<a href="#/3.1">Lessons 3.1–3.11</a>); 3 College extensions (Lessons 3.12–3.14) also count.</small>
+            </div>
+            <div class="trophy-pillar ${u3.reviewUnassisted >= u3.reviewRequired ? 'is-met' : ''}" data-pillar="u3-review">
+              <div class="trophy-pillar-row"><span>${u3.reviewUnassisted >= u3.reviewRequired ? '✓ ' : ''}Part 3 Review questions (unassisted)</span><b>${u3.reviewUnassisted} of ${u3.reviewTotal} (goal: ${u3.reviewRequired})</b></div>
+              <div class="trophy-bar" aria-hidden="true"><div style="width:${rev3Pct}%"></div></div>
+              <small>19 AP core questions on <a href="#/review-3">Part 3 Review</a>; 5 College extensions (Q20–Q24) also count.</small>
+            </div>
+            <div class="trophy-pillar ${u3.modelMilestoneMet ? 'is-met' : ''}" data-pillar="u3-model">
+              <div class="trophy-pillar-row"><span>${u3.modelMilestoneMet ? '✓ ' : ''}Hands-on Part 3 model milestone</span><b>${u3.modelMilestoneMet ? '1 of 1' : '0 of 1'}</b></div>
+              <div class="trophy-bar" aria-hidden="true"><div style="width:${model3Pct}%"></div></div>
+              <small>${u3.modelMilestoneMet ? 'Met via Shape &amp; Symmetry.' : 'Earn Shape &amp; Symmetry (<a href="#/3.5">3.5</a>, <a href="#/3.6">3.6</a>, and <a href="#/review-3">Part 3 Review</a>).'}</small>
+            </div>
+          </div>
+
+          <p class="trophy-ap-note" data-part3-ap-note>AP path: Every Part 3 completion goal and achievement can be met using AP core <i>Try</i> questions (Lessons 3.1–3.11) and core review questions (Q1–Q19) alone. College extension items (the 3.12–3.14 <i>Try</i> questions and Q20–Q24) also count when solved.</p>
+
+          <div class="trophy-ach-list">
+            <h3>Part 3 achievements <span class="pilot-note">(${u3.achievements.length} of 3 earned)</span></h3>
+            <ul>${visibleU3Cards}</ul>
+          </div>
+        </section>
+
+        ${badgesSection}`;
+    }
+
+    const msg = liveAnnouncement(event, snap);
+    if (msg) live.textContent = msg;
+
+    if (focusSelector) {
+      root.querySelector(focusSelector)?.focus();
+    }
+  }
+
+  wireActionClicks(root, pilot, () => confirmingAction, v => { confirmingAction = v; }, render);
+
+  const unsub = pilot.subscribe((snap, event) => {
+    render(snap, event);
+  });
+
+  pilot.syncFromStorage({ notifyOnChange: false });
+  render(pilot.getSnapshot());
+  return unsub;
+}

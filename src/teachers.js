@@ -37,6 +37,7 @@ main.innerHTML = `
   <h1>Teachers’ notes</h1>
   <p>My Chemistry is a book of ${LESSONS.length} lessons in ${inWords(UNITS.length)} parts. Each lesson is one spread. The left page carries the idea, the key equation, any rules to keep, and the key words. The right page runs predict, explain, a worked example revealed a step at a time, and a question to try that earns a stamp.</p>
   <p>The order of the lessons was worked out from the concepts each topic depends on: every concept is taught in the lesson where it is first needed, and every lesson lists what it builds on. A script (<code>tools/check.mjs</code>) checks that nothing is used before it is taught.</p>
+  <p id="progress-note">Students can opt in to track their progress on supported activities. Progress is stored in the browser on that device. The feature requires no account.</p>
   <div class="stats"><div><b>${LESSONS.length}</b>lessons</div><div><b>${Object.keys(CONCEPTS).length}</b>key concepts</div></div>
   <nav class="toc" aria-label="On this page"><a href="#progression">Progression</a><a href="#prior">Assumed knowledge</a><a href="#outside">Not yet in this book</a>${UNITS.map(u => `<a href="#notes-${u.id}">Part ${u.n} notes</a>`).join('')}</nav>
 

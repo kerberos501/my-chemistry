@@ -2,6 +2,7 @@
 import { esc, sci, subn, supn, shell, chips, onChips, slider, SVGT, dataTable, putTable } from './model-kit.js';
 import { keepFocus } from './ui.js';
 import { colourOf } from './model-u2a.js';
+import { getPilot, createSliderCommitTracker } from './achievements-pilot.js';
 
 const SYM = ['', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr'];
 const stepper = (id, lab) => `<span class="stepper"><button type="button" data-st="${id}-" aria-label="Lower ${lab}">−</button><output id="${id}"></output><button type="button" data-st="${id}+" aria-label="Raise ${lab}">+</button></span>`;
@@ -146,7 +147,18 @@ function m210(host) {
     $('m210o').textContent = `Orbital boxes for ${SYM[Z]}: ${occupancyText(occ)}.`;
     $('m210e').innerHTML = `${SYM[Z]}: ${core ? `[${core[0]}] ${text(core[1])}`.trim() : text(0)}<small>${unpaired} unpaired electron${unpaired === 1 ? '' : 's'}; ${val} in the outermost shell.${Z === 24 || Z === 29 ? ` An exception: one 4s electron is in 3d instead, giving a ${Z === 24 ? 'half-filled' : 'filled'} d subshell. That is often explained by extra stability, a simplified picture: 4s and 3d are very close in energy here.` : Z > 20 && Z < 31 ? ' 4s filled first; the 3d subshell fills across the d block.' : ''}</small>`;
   };
+  const pilot = getPilot();
+  let m210Timer = null;
+  const m210Commit = createSliderCommitTracker({ dwellMs: 500, onCommit: z => pilot.recordM210ElementSelected(z) });
+  const flushM210 = () => { clearTimeout(m210Timer); m210Timer = null; if (host.isConnected) m210Commit.flush(); };
   $('m210z').addEventListener('input', e => { Z = Number(e.target.value); draw(); });
+  $('m210z').addEventListener('change', e => {
+    const z = Number(e.target.value);
+    clearTimeout(m210Timer);
+    m210Commit.onChange(z, Date.now());
+    m210Timer = setTimeout(() => { m210Timer = null; if (host.isConnected) m210Commit.tick(Date.now()); }, 500);
+  });
+  $('m210z').addEventListener('blur', flushM210);
   draw();
 }
 
@@ -217,13 +229,26 @@ function m212(host) {
     $('m212e').innerHTML = quiz ? 'which element is this?<small>Count the electrons peak by peak, starting from the left with 1s.</small>'
       : `${SYM[z]}: ${names.map((nm, i) => nm + supn(ns[i])).join(' ')}<small>${peaks.length} peak${peaks.length > 1 ? 's' : ''}, ${z} electron${z > 1 ? 's' : ''} in all. The 1s peak is furthest left: those electrons are closest to the nucleus and hardest to remove.</small>`;
   };
+  const pilot = getPilot();
+  let dwellTimer = null;
+  const sliderCommit = createSliderCommitTracker({ dwellMs: 500, onCommit: z => pilot.recordPesElementSelected(z) });
+  const flushSlider = () => { clearTimeout(dwellTimer); dwellTimer = null; if (host.isConnected) sliderCommit.flush(); };
   $('m212z').addEventListener('input', e => { Z = Number(e.target.value); quiz = null; $('m212o').innerHTML = ''; $('m212d').textContent = ''; draw(); });
+  $('m212z').addEventListener('change', e => {
+    const z = Number(e.target.value);
+    clearTimeout(dwellTimer);
+    sliderCommit.onChange(z, Date.now());
+    dwellTimer = setTimeout(() => { dwellTimer = null; if (host.isConnected) sliderCommit.tick(Date.now()); }, 500);
+  });
+  $('m212z').addEventListener('blur', flushSlider);
   $('m212q').addEventListener('click', () => {
+    flushSlider();
+    pilot.recordPesMysteryOpened();
     const z = 3 + Math.floor(Math.random() * 18), opts = [...new Set([z, Math.max(3, z - 2), Math.min(20, z + 1), Math.max(3, z - 1), Math.min(20, z + 3)])].slice(0, 4).sort((a, b) => a - b);
     quiz = { z }; $('m212d').textContent = '';
     $('m212o').innerHTML = opts.map(o => `<button type="button" data-g="${o}">${SYM[o]}</button>`).join('');
     $('m212o').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-      if (Number(b.dataset.g) === z) { $('m212d').textContent = `Right: ${SYM[z]}, with ${z} electrons.`; Z = z; $('m212z').value = z; quiz = null; $('m212o').innerHTML = ''; draw(); } else { b.disabled = true; $('m212d').textContent = 'Not that one. Add up the peak heights.'; }
+      if (Number(b.dataset.g) === z) { $('m212d').textContent = `Right: ${SYM[z]}, with ${z} electrons.`; Z = z; $('m212z').value = z; quiz = null; $('m212o').innerHTML = ''; draw(); pilot.recordAnswer(`2.12:mystery:${z}`, 'right'); } else { b.disabled = true; $('m212d').textContent = 'Not that one. Add up the peak heights.'; pilot.recordAnswer(`2.12:mystery:${z}`, 'wrong'); }
       keepFocus($('m212o').querySelectorAll('button'), $('m212d'));
     }));
     draw();

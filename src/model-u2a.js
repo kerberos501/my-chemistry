@@ -1,6 +1,7 @@
 // Working models for Part 2, lessons 2.1 to 2.7: heat, work, enthalpy and light.
 import { esc, sci, shell, chips, onChips, slider, dataTable, putTable, SVGT } from './model-kit.js';
 import { rxnTable } from './rxn-table.js';
+import { getPilot } from './achievements-pilot.js';
 
 /** A signed value to 0.1, rounding the size half up and then attaching the sign, so that reversing a reaction only
  *  flips the sign: +90.25 and −90.25 both show 90.3 (Math.round alone would give +90.3 but −90.2). */
@@ -214,6 +215,7 @@ function m25(host) {
       <p class="lab">Sum of the steps</p><div id="m25n"></div><p class="margin" id="m25e" aria-live="polite"></p>` });
   const draw = () => {
     const h = HESS[p], { L, R, gone, ok, total } = hessSum(h, st);
+    if (ok) getPilot().recordHessTargetSolved(p);
     $('m25t').textContent = eqn(h.target.L, h.target.R);
     $('m25s').innerHTML = h.steps.map((s, i) => {
       const { rev, m } = st[i], A = rev ? s.R : s.L, B = rev ? s.L : s.R, dH = scaledDH(s.dH, m, rev), sc = o => Object.fromEntries(Object.entries(o).map(([f, n]) => [f, n * m]));

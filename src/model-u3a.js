@@ -1,5 +1,6 @@
 // Working models for Part 3, lessons 3.1 to 3.7: bonds, Lewis structures and shapes.
 import { esc, shell, chips, onChips, slider, SVGT } from './model-kit.js';
+import { getPilot, createSliderCommitTracker } from './achievements-pilot.js';
 
 export const EN = { F: 4.0, O: 3.5, N: 3.0, Cl: 3.0, Br: 2.8, C: 2.5, S: 2.5, H: 2.1, P: 2.1, Si: 1.8, Al: 1.5, Mg: 1.2, Ca: 1.0, Li: 1.0, Na: 0.9, K: 0.8, B: 2.0, Be: 1.5, Xe: 2.6, I: 2.5 };
 export const VAL = { H: 1, B: 3, Be: 2, C: 4, N: 5, O: 6, F: 7, P: 5, S: 6, Cl: 7, Xe: 8, Br: 7, I: 7 };
@@ -95,8 +96,26 @@ function m31(host) {
     const head = bt.treated ? 'on the boundary of the scale; the bond is treated as effectively non-polar' : bt.actual === bt.predicted ? bt.actual : `the scale predicts ${bt.predicted}, but ${bt.compound ?? 'the bond'} is ${bt.actual}`;
     $('m31e').innerHTML = `ΔEN = |${EN[a].toFixed(1)} − ${EN[b].toFixed(1)}| = ${d.toFixed(1)}: ${head}<small>${bt.why ? bt.why : metal ? 'Two metals: neither holds its valence electrons tightly, so they are pooled and shared by all the atoms.' : ionic ? `${hi} pulls so much harder that it takes the electrons outright: ${lo} becomes a cation and ${hi} an anion.` : polar ? `The pair is shared but sits nearer ${hi}, which carries a partial negative charge.${bt.note ?? ''}` : 'The pull is equal, or nearly so: the pair sits in the middle.'}</small>`;
   };
-  $('m31a').addEventListener('change', e => { a = e.target.value; draw(); });
-  $('m31b').addEventListener('change', e => { b = e.target.value; draw(); });
+  let scaleTimer = null;
+  const scaleTracker = createSliderCommitTracker({ dwellMs: 500, onCommit: dir => getPilot().recordM31ScaleException(dir) });
+  const trackScale = () => {
+    const bt = bondType(a, b);
+    const dir = (!bt.treated && bt.actual !== bt.predicted)
+      ? (bt.predicted === 'ionic' && bt.actual === 'polar covalent' ? 'covalent-over-1.8'
+        : bt.predicted !== 'ionic' && bt.actual === 'ionic' ? 'ionic-under-1.8' : null)
+      : null;
+    clearTimeout(scaleTimer);
+    if (dir) {
+      scaleTracker.onChange(dir, Date.now());
+      scaleTimer = setTimeout(() => scaleTracker.tick(Date.now()), 520);
+    } else {
+      scaleTracker.onChange(null, Date.now());
+    }
+  };
+  $('m31a').addEventListener('change', e => { a = e.target.value; draw(); trackScale(); });
+  $('m31b').addEventListener('change', e => { b = e.target.value; draw(); trackScale(); });
+  $('m31a').addEventListener('blur', () => { clearTimeout(scaleTimer); scaleTracker.flush(); });
+  $('m31b').addEventListener('blur', () => { clearTimeout(scaleTimer); scaleTracker.flush(); });
   draw();
 }
 
@@ -278,9 +297,10 @@ function m35(host) {
     $('m35l').textContent = lp;
     $('m35e').innerHTML = `${nb} bonded atom${nb > 1 ? 's' : ''} + ${lp} lone pair${lp === 1 ? '' : 's'} = ${dom} domains → ${name}, ideal bond angles ${ideal}${measured ? `; measured in ${ex}: ${measured}` : ` (example: ${ex})`}<small>${lp ? 'The lone pairs (dashed) take up room and squeeze the bond angles below the ideal ones, but the shape is named from the atoms alone.' : 'With no lone pairs, the shape is the same as the electron-domain geometry.'} A double or triple bond counts as one domain.</small>`;
   };
-  onChips(host, 'd', i => { dom = i + 2; draw(); });
-  $('m35m').addEventListener('click', () => { lp = Math.max(0, lp - 1); draw(); });
-  $('m35p').addEventListener('click', () => { lp += 1; draw(); });
+  const reportShape = () => { if (lp >= 1) getPilot().recordM35LonePairShape(dom, lp); };
+  onChips(host, 'd', i => { dom = i + 2; draw(); reportShape(); });
+  $('m35m').addEventListener('click', () => { lp = Math.max(0, lp - 1); draw(); reportShape(); });
+  $('m35p').addEventListener('click', () => { lp += 1; draw(); reportShape(); });
   $('m35a').addEventListener('input', e => { ang = Number(e.target.value) / 100; draw(); });
   draw();
 }
@@ -336,7 +356,7 @@ function m36(host) {
     const bondNote = s.f === 'SO₃' ? ' SO₃’s bonds are drawn as single lines: its bonding is usually described with resonance structures (lesson 3.3), and the arrows depend only on the directions of the bonds.' : s.bonds.some(b => b[2] === 2) ? ' Double bonds are drawn as two lines; a bond’s polarity depends on the two atoms, not on how many electron pairs they share.' : '';
     $('m36e').innerHTML = `${s.f}: ${polarBonds} polar bond${polarBonds === 1 ? '' : 's'}, ${polar ? 'and they do not cancel' : polarBonds ? 'but they cancel exactly' : 'so nothing to add up'}<small>${polar ? `The shape is not symmetrical${s.lone ? ` (${s.lone} on the central atom)` : ''}, so the pulls add up to a net dipole.` : polarBonds ? 'Identical bonds arranged symmetrically pull equally in opposite directions: polar bonds, non-polar molecule.' : 'With no polar bonds there is no dipole.'} Turn the molecule to check from every side.${bondNote}</small>`;
   };
-  onChips(host, 'k', i => { k = i; draw(); });
+  onChips(host, 'k', i => { k = i; draw(); getPilot().recordM36MoleculeSelected(POL[k].f); });
   $('m36a').addEventListener('input', e => { ang = Number(e.target.value) / 100; draw(); });
   draw();
 }

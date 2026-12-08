@@ -3,6 +3,7 @@ import { lessonById } from './data/index.js';
 import { esc, rich, store, keepFocus } from './ui.js';
 import { lewis } from './model-u3a.js';
 import { revealRxn, stemText, stemTable, workTable, dataTable, givenText } from './rxn-table.js';   // already loaded with the book (through src/sketches.js)
+import { getPilot, mountPilotPanel, pilotScopeFor } from './achievements-pilot.js';
 
 const readSigned = text => { const s = String(text).trim().replace(/[−–]/g, '-').replace(/^\+/, ''); return /^-?\d+$/.test(s) ? Number(s) : NaN; };
 
@@ -80,15 +81,18 @@ export function reviewPage(book, r, focus, nav) {
       <ol class="steps" hidden>${q.steps.map(s => `<li hidden>${rich(s)}</li>`).join('')}</ol>${q.layout && q.layout.kind !== 'mech' ? `<div class="rx-wrap" hidden>${workTable(q.layout, { reveal: true })}</div>` : ''}<p class="key" hidden>Key idea: ${rich(q.key)}</p>
       <div class="acts"><button class="btn2 ghost" type="button" data-show>Show the working</button></div>
     </section>`;
+  const pilot = getPilot(), pilotScope = pilotScopeFor(r.id);
   book.innerHTML = `<article class="spread single" data-u="${r.unit}"><div class="page cover">
       <p class="lesson-no">Review · ${r.questions.length} questions</p>
       <div class="rev-head"><h1 class="title" style="margin-bottom:0">${esc(r.title)}</h1><span class="score" id="score" aria-live="polite"></span></div>
       <p style="max-width:44em">${esc(r.sub)}. Answer each question first, then show the working one step at a time. Every question links back to the lesson that teaches it. Your score is remembered on this device only.</p>
       <p style="margin-top:10px"><button class="btn2 ghost sm" type="button" id="again">Clear my answers and start again</button></p>
+      ${pilotScope ? '<div id="pilotHost"></div>' : ''}
       <div class="rev-list">${r.questions.map(q => card(q)).join('')}</div>
       ${r.extra ? `<section class="rev-extra" aria-labelledby="extra-h"><h2 class="k" id="extra-h">${esc(r.extra.title)}</h2><p style="max-width:44em">${esc(r.extra.note)}</p>
       <div class="rev-list">${r.extra.questions.map(q => card(q, true)).join('')}</div></section>` : ''}
     </div></article>${nav}`;
+  if (pilotScope) mountPilotPanel(book.querySelector('#pilotHost'), { scope: pilotScope, pilot });
 
   const score = () => { const v = Object.values(first); book.querySelector('#score').textContent = v.length ? `${v.filter(Boolean).length} right first time, ${v.length} of ${r.questions.length} tried` : ''; };
   const recordScored = (n, ok) => { if (first[n] === undefined) { first[n] = ok ? 1 : 0; store.set(key, first); score(); } };
@@ -103,6 +107,7 @@ export function reviewPage(book, r, focus, nav) {
       el.querySelector('.key').hidden = false; revealRxn(el, Infinity); show.parentElement.remove(); keepFocus(null, el.querySelector('.key'));
     };
     show.addEventListener('click', () => {
+      if (!opt) pilot.recordWorkingOrAnswerReveal(`${r.id}:q${q.n}`, { isShowWorkingButton: true });
       record(q.n, false);
       el.querySelector('.steps').hidden = false;
       const next = el.querySelector('.steps li[hidden]');
@@ -113,6 +118,7 @@ export function reviewPage(book, r, focus, nav) {
     });
     el.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => {
       const ok = Number(b.dataset.i) === q.a;
+      if (!opt) pilot.recordAnswer(`${r.id}:q${q.n}`, ok ? 'right' : 'wrong');
       record(q.n, ok);
       if (ok) { el.querySelectorAll('.opts button').forEach(x => { x.disabled = true; }); b.classList.add('right-ans'); revealRxn(el, Infinity); out.innerHTML = '<div class="flap"><b class="verdict ok">Right.</b>Show the working to check your method.</div>'; }
       else { b.classList.add('wrong-ans'); b.disabled = true; out.innerHTML = '<p class="hint"><b style="color:var(--bad);font-style:normal">Not yet.</b> Try another, or show the working.</p>'; }

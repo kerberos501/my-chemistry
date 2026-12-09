@@ -4,6 +4,7 @@ import { esc, shell, slider, chips, onChips, dataTable, putTable, SVGT } from '.
 import { rich } from './math.js';
 import { MECHS, SPEEDS, measure, overallOf } from './mechanism.js';
 import { rxnTable } from './rxn-table.js';
+import { getPilot, createSliderCommitTracker } from './achievements-pilot.js';
 
 /* 4.8 Energy profiles: four one-step reactions on one set of axes, or a two-step profile, with each Eₐ measured from the
    valley before its peak. Energies are illustrative values in kJ/mol, chosen for the comparison; similar frequency
@@ -107,7 +108,7 @@ export function mechLayout(m) {
 }
 
 function m49(host) {
-  let k = 0, sp = 3, timer = 0;
+  let k = 0, sp = 3, timer = 0, sliderTimer = 0, lastCheck = null;
   const conc = [0.6, 0.4];
   const $ = shell(host, { label: 'reaction mechanisms', title: 'Test a mechanism by running it',
     sub: 'A proposed mechanism is simulated step by step, with no shortcuts. Doubling each reactant in turn gives the order the mechanism predicts, as an initial-rate experiment would for the real reaction.',
@@ -137,6 +138,7 @@ function m49(host) {
       ${f.map((v, i) => `<rect x="${80 + i * 150}" y="${Y(v)}" width="90" height="${140 - Y(v)}" fill="var(--part)" opacity="${i ? 0.85 : 0.45}"/><text x="${125 + i * 150}" y="${Y(v) - 6}" text-anchor="middle" font-size="12.5" font-weight="650">×${v.toFixed(2)}</text><text x="${125 + i * 150}" y="158" text-anchor="middle" font-size="12">${esc(names[i])}</text>`).join('')}`;
     const o = res.orders, show = showOrder;
     const agree = m.reactants.every(x => Math.abs(o[x] - m.orders[x]) < 0.02);
+    lastCheck = { mechId: m.id, agree };
     const sup = t => esc(t).replace(/\^([\d.½−-]+)/g, '<sup>$1</sup>');
     $('m49e').innerHTML = `Simulated from the mechanism: rate ∝ [${r1}]<sup>${show(o[r1])}</sup>[${r2}]<sup>${show(o[r2])}</sup>${agree ? '' : ' (apparent orders at these concentrations)'}. Shortcut rate law: ${sup(m.law)}. ${agree ? 'They agree.' : 'They do not agree: the fast steps are not fast enough for the shortcut.'}<small>${sup(agree ? m.why : m.ss)}</small>`;
     putTable($('m49d'), dataTable('The simulated runs', ['Run', `[${r1}] (M)`, `[${r2}] (M)`, 'Rate (M/s)', 'Factor', 'Order (from doubling)'],
@@ -144,11 +146,31 @@ function m49(host) {
        [`[${r1}] doubled`, (2 * conc[0]).toFixed(2), conc[1].toFixed(2), res.runs[r1].rate.toExponential(3), f[1].toFixed(3), o[r1].toFixed(3)],
        [`[${r2}] doubled`, conc[0].toFixed(2), (2 * conc[1]).toFixed(2), res.runs[r2].rate.toExponential(3), f[2].toFixed(3), o[r2].toFixed(3)]]));
   };
-  const later = () => { clearTimeout(timer); timer = setTimeout(run, 60); };
-  $('m49a').addEventListener('input', e => { conc[0] = Number(e.target.value); later(); });
-  $('m49b').addEventListener('input', e => { conc[1] = Number(e.target.value); later(); });
-  onChips(host, 'k', i => { k = i; run(); });
-  onChips(host, 's', i => { sp = i; run(); });
+  const recordCurrent = () => {
+    if (lastCheck) getPilot().recordM49ShortcutCheck(lastCheck.mechId, lastCheck.agree);
+  };
+  const sliderTracker = createSliderCommitTracker({ dwellMs: 500, onCommit: v => { if (v) recordCurrent(); } });
+  const scheduleSliderCommit = () => {
+    clearTimeout(sliderTimer);
+    sliderTracker.onChange(true, Date.now());
+    sliderTimer = setTimeout(() => {
+      if (timer) { clearTimeout(timer); timer = 0; run(); }
+      sliderTracker.tick(Date.now());
+    }, 520);
+  };
+  const flushSlider = () => {
+    clearTimeout(sliderTimer);
+    sliderTimer = 0;
+    if (timer) { clearTimeout(timer); timer = 0; run(); }
+    sliderTracker.flush();
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { timer = 0; run(); }, 60); };
+  $('m49a').addEventListener('input', e => { conc[0] = Number(e.target.value); later(); scheduleSliderCommit(); });
+  $('m49b').addEventListener('input', e => { conc[1] = Number(e.target.value); later(); scheduleSliderCommit(); });
+  $('m49a').addEventListener('blur', flushSlider);
+  $('m49b').addEventListener('blur', flushSlider);
+  onChips(host, 'k', i => { clearTimeout(sliderTimer); sliderTimer = 0; clearTimeout(timer); timer = 0; sliderTracker.onChange(null, Date.now()); k = i; run(); recordCurrent(); });
+  onChips(host, 's', i => { clearTimeout(sliderTimer); sliderTimer = 0; clearTimeout(timer); timer = 0; sliderTracker.onChange(null, Date.now()); sp = i; run(); recordCurrent(); });
   run();
 }
 

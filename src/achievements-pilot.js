@@ -1,4 +1,4 @@
-// Local-first progress tracking, Part 2 and Part 3 achievements and the Trophy Case (#/progress) for My Chemistry.
+// Local-first progress tracking, Part 2, Part 3 and Part 4 achievements and the Trophy Case (#/progress) for My Chemistry.
 // Zero external dependencies, zero network calls, zero PII, zero raw student answers stored.
 // Storage key 'em:pilot-v1' stays wire-compatible with schemaVersion 1 (additive optional 'parts' block),
 // preserving progress across mixed-version tabs and staying independent of 'em:done' and 'em:rev4:*'.
@@ -149,6 +149,58 @@ export const M31_DIRECTIONS = Object.freeze(['covalent-over-1.8', 'ionic-under-1
 export const M36_CANCELING = Object.freeze(['CO₂', 'CCl₄', 'SO₃']);
 export const M36_ISOMERS = Object.freeze(['cis-C₂H₂F₂', 'trans-C₂H₂F₂']);
 export const M36_TRACKED = Object.freeze([...M36_CANCELING, ...M36_ISOMERS]);
+
+export const PART4_RULES = Object.freeze({
+  minTryUnassisted: 11,     // out of 16 Part 4 lesson Try questions (14 AP core 4.1–4.14; College ext 4.15, 4.16 in registry)
+  totalTryItems: 16,
+  coreTryItems: 14,
+  minReviewUnassisted: 15,  // out of 24 Part 4 Review questions (20 AP core Q1–Q20; 4 College ext Q21–Q24)
+  totalReviewItems: 24,
+  coreReviewItems: 20,
+  rateLawDetective: Object.freeze({ minSets: 1, minOrders: 3, minTotal: 3, minEarly: 1, minIntegrated: 1, minReview: 1 }),
+  reactionPathfinder: Object.freeze({ minReview: 1 }),
+  gasLawNavigator: Object.freeze({ minTotal: 4, minNumeric: 2, minReview: 1 }),
+});
+
+export const PART4_ACHIEVEMENT_META = Object.freeze({
+  'u4-rate-law-detective': Object.freeze({
+    id: 'u4-rate-law-detective',
+    name: 'Rate Law Detective',
+    hash: '#/4.4',
+    where: 'Lessons 4.2–4.6 & Part 4 Review',
+    hint: 'Find a complete rate law from initial-rate data in Lesson 4.4, predict and reveal the straight plot for a zero-, first- and second-order run in Lesson 4.6, and solve 3 rate-law questions unassisted — at least 1 on rates or rate laws (4.2–4.4), at least 1 on integrated rate laws (4.5–4.6), and at least 1 Part 4 Review question.',
+  }),
+  'u4-reaction-pathfinder': Object.freeze({
+    id: 'u4-reaction-pathfinder',
+    name: 'Reaction Pathfinder',
+    hash: '#/4.1',
+    where: 'Lessons 4.1, 4.7–4.10 & Part 4 Review',
+    hint: 'Solve unassisted questions in all three parts of the reaction-pathway story — collisions and temperature (4.1, 4.7), energy profiles (4.8), and mechanisms and catalysts (4.9–4.10) — including at least 1 Part 4 Review question.',
+  }),
+  'u4-gas-law-navigator': Object.freeze({
+    id: 'u4-gas-law-navigator',
+    name: 'Gas Law Navigator',
+    hash: '#/4.11',
+    where: 'Lessons 4.11–4.16 & Part 4 Review',
+    hint: 'Solve 4 gas questions unassisted spanning gas-law calculations (4.11–4.13), mixtures and partial pressures (4.14), and how molecules behave — kinetic molecular theory and real gases (4.15–4.16) — including at least 2 calculations and at least 1 Part 4 Review question.',
+  }),
+});
+
+export const PART4_HIDDEN_META = Object.freeze({
+  'u4-limit-finder': Object.freeze({
+    id: 'u4-limit-finder',
+    part: 'u4',
+    name: 'Limit Finder',
+    hash: '#/4.9',
+    where: 'Lesson 4.9',
+    revealedText: 'You found where the shortcut rate law stops working in Lesson 4.9: when the fast steps are only a few times faster than the slow one, the simulated orders drift away from the slow-step rate law; make them much faster and the two agree. The shortcut is a limit, not a law.',
+  }),
+});
+
+export const M44_SET_INDICES = Object.freeze([0, 1, 2]);
+export const M46_ORDERS = Object.freeze([0, 1, 2]);
+export const M49_ELIGIBLE_MECHS = Object.freeze(['fast-eq', 'half']);
+export const M49_CHECKS = Object.freeze(['fast-eq:agree', 'fast-eq:disagree', 'half:agree', 'half:disagree']);
 
 export const UNASSISTED_CREDIT_NOTE = 'Unassisted credit: a correct retry counts if you haven’t opened “Show the answer” or “Show the working” on that question yet. Opening that reveal before solving disqualifies that question from unassisted credit, even after “Clear my answers and start again.”';
 
@@ -426,11 +478,169 @@ export const PART3_ITEMS = Object.freeze({
   'review-3:q24': Object.freeze({ part: 'u3', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'solids' }),
 });
 
-/** Resolves a canonical itemId to its verified Part 2 or Part 3 metadata, or null if not tracked. */
+/**
+ * Verified Part 4 item registry (src/data/u4.js & src/data/review.js).
+ * 144 items: 16 Try (14 AP core 4.1–4.14 + 2 College ext 4.15–4.16 in registry), 104 Practice (85 AP core + 19 College ext,
+ * including 4.7:p1 in registry), 24 Review (20 AP core Q1–Q20 + 4 College ext Q21–Q24). Pre-instruction #predict items are excluded.
+ */
+export const PART4_ITEMS = Object.freeze({
+  // Lesson Try questions (16 total: 7 MC, 9 numeric; 4.15 & 4.16 Try classified College in registry)
+  '4.1:try':  Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'collision-temp' }),
+  '4.2:try':  Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'rate' }),
+  '4.3:try':  Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'rate-law' }),
+  '4.4:try':  Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'rate-law' }),
+  '4.5:try':  Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'integrated' }),
+  '4.6:try':  Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'integrated' }),
+  '4.7:try':  Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'collision-temp' }),
+  '4.8:try':  Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'profile' }),
+  '4.9:try':  Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.10:try': Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.11:try': Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.12:try': Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.13:try': Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.14:try': Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: false, group: 'mixture' }),
+  '4.15:try': Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: true,  group: 'gas-behavior' }),
+  '4.16:try': Object.freeze({ part: 'u4', kind: 'try', context: 'lesson', itemType: 'numeric', ext: true,  group: 'gas-behavior' }),
+
+  // Lesson deeper.js practice items (104 total: verified itemTypes from src/data/u4.js)
+  '4.3:p0':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'rate-law' }),
+  '4.3:p1':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'rate-law' }),
+  '4.3:p2':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'rate-law' }),
+  '4.3:p3':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'rate-law' }),
+  '4.3:p4':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'rate-law' }),
+  '4.3:p5':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'rate-law' }),
+  '4.4:p0':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'rate-law' }),
+  '4.4:p1':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'rate-law' }),
+  '4.4:p2':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'rate-law' }),
+  '4.4:p3':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'rate-law' }),
+  '4.4:p4':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'rate-law' }),
+  '4.4:p5':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'rate-law' }),
+  '4.4:p6':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'rate-law' }),
+  '4.5:p0':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'integrated' }),
+  '4.5:p1':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'integrated' }),
+  '4.5:p2':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'integrated' }),
+  '4.5:p3':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'integrated' }),
+  '4.5:p4':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'integrated' }),
+  '4.5:p5':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'integrated' }),
+  '4.5:p6':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'integrated' }),
+  '4.6:p0':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'integrated' }),
+  '4.6:p1':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'integrated' }),
+  '4.6:p2':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'integrated' }),
+  '4.6:p3':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'integrated' }),
+  '4.6:p4':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'integrated' }),
+  '4.6:p5':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'integrated' }),
+  '4.6:p6':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'integrated' }),
+  '4.7:p0':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'arrhenius' }),
+  '4.7:p1':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: true,  group: 'arrhenius' }),
+  '4.7:p2':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'collision-temp' }),
+  '4.7:p3':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'arrhenius' }),
+  '4.7:p4':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'arrhenius' }),
+  '4.8:p0':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'profile' }),
+  '4.8:p1':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'profile' }),
+  '4.8:p2':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'profile' }),
+  '4.8:p3':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'profile' }),
+  '4.9:p0':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.9:p1':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'mechanism' }),
+  '4.9:p2':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'mechanism' }),
+  '4.9:p3':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.9:p4':   Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.10:p0':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.10:p1':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.10:p2':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.10:p3':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'profile' }),
+  '4.10:p4':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'arrhenius' }),
+  '4.10:p5':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.10:p6':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.10:p7':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.10:p8':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.10:p9':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mechanism' }),
+  '4.11:p0':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.11:p1':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.11:p2':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.11:p3':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.11:p4':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.11:p5':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.11:p6':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.11:p7':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.12:p0':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.12:p1':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.12:p2':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.12:p3':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.12:p4':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.12:p5':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.12:p6':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.12:p7':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.13:p0':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.13:p1':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.13:p2':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.13:p3':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.13:p4':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.13:p5':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'gas-law' }),
+  '4.13:p6':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.13:p7':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-law' }),
+  '4.14:p0':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mixture' }),
+  '4.14:p1':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'mixture' }),
+  '4.14:p2':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'mixture' }),
+  '4.14:p3':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'mixture' }),
+  '4.14:p4':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: true,  group: 'mixture' }),
+  '4.14:p5':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: true,  group: 'mixture' }),
+  '4.14:p6':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: false, group: 'mixture' }),
+  '4.14:p7':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'mixture' }),
+  '4.14:p8':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: true,  group: 'mixture' }),
+  '4.15:p0':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.15:p1':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.15:p2':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'gas-behavior' }),
+  '4.15:p3':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.15:p4':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'gas-behavior' }),
+  '4.15:p5':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: true,  group: 'gas-behavior' }),
+  '4.15:p6':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'gas-behavior' }),
+  '4.15:p7':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: true,  group: 'gas-behavior' }),
+  '4.15:p8':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.15:p9':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.16:p0':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.16:p1':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: true,  group: 'gas-behavior' }),
+  '4.16:p2':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'gas-behavior' }),
+  '4.16:p3':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.16:p4':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.16:p5':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'gas-behavior' }),
+  '4.16:p6':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: true,  group: 'gas-behavior' }),
+  '4.16:p7':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.16:p8':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'mc',      ext: false, group: 'gas-behavior' }),
+  '4.16:p9':  Object.freeze({ part: 'u4', kind: 'practice', context: 'lesson', itemType: 'numeric', ext: true,  group: 'gas-behavior' }),
+
+  // Part 4 Review questions (24 total, all MC: Q1–Q20 AP core, Q21–Q24 College ext)
+  'review-4:q1':  Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'collision-temp' }),
+  'review-4:q2':  Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'rate' }),
+  'review-4:q3':  Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'rate-law' }),
+  'review-4:q4':  Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'rate-law' }),
+  'review-4:q5':  Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'rate-law' }),
+  'review-4:q6':  Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'integrated' }),
+  'review-4:q7':  Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'integrated' }),
+  'review-4:q8':  Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'integrated' }),
+  'review-4:q9':  Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'collision-temp' }),
+  'review-4:q10': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'profile' }),
+  'review-4:q11': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'mechanism' }),
+  'review-4:q12': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'mechanism' }),
+  'review-4:q13': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'mechanism' }),
+  'review-4:q14': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'mechanism' }),
+  'review-4:q15': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'gas-law' }),
+  'review-4:q16': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'gas-law' }),
+  'review-4:q17': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'gas-law' }),
+  'review-4:q18': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'mixture' }),
+  'review-4:q19': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'gas-behavior' }),
+  'review-4:q20': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: false, group: 'gas-behavior' }),
+  'review-4:q21': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'arrhenius' }),
+  'review-4:q22': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'mixture' }),
+  'review-4:q23': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'gas-behavior' }),
+  'review-4:q24': Object.freeze({ part: 'u4', kind: 'review', context: 'review', itemType: 'mc', ext: true,  group: 'gas-behavior' }),
+});
+
+/** Resolves a canonical itemId to its verified Part 2, Part 3 or Part 4 metadata, or null if not tracked. */
 export function resolvePartItem(itemId) {
   if (typeof itemId !== 'string') return null;
   if (Object.hasOwn(PART2_ITEMS, itemId)) return { itemId, ...PART2_ITEMS[itemId] };
   if (Object.hasOwn(PART3_ITEMS, itemId)) return { itemId, ...PART3_ITEMS[itemId] };
+  if (Object.hasOwn(PART4_ITEMS, itemId)) return { itemId, ...PART4_ITEMS[itemId] };
   return null;
 }
 
@@ -467,6 +677,18 @@ function emptyPart3() {
   };
 }
 
+function emptyPart4() {
+  return {
+    items: {},               // itemId -> { attempts, assistedEver, everSolved, everUnassistedSolve }
+    m44SetsCompleted: [],    // distinct set indices in [0, 1, 2] with every species order found
+    m46OrdersRevealed: [],   // distinct orders in [0, 1, 2] revealed after prediction
+    m49Checks: [],           // distinct 'mechId:agree|disagree' pairs from M49_CHECKS
+    achievements: [],        // visible achievements: 'u4-rate-law-detective' | 'u4-reaction-pathfinder' | 'u4-gas-law-navigator'
+    hidden: [],              // hidden achievements: 'u4-limit-finder' (excluded from completion totals)
+    complete: false,
+  };
+}
+
 function emptyState(optedIn = false, hideBadges = false, rev = 0) {
   return {
     schemaVersion: SCHEMA_VERSION,
@@ -487,6 +709,7 @@ function emptyState(optedIn = false, hideBadges = false, rev = 0) {
     parts: {
       u2: emptyPart2(),
       u3: emptyPart3(),
+      u4: emptyPart4(),
     },
   };
 }
@@ -554,6 +777,21 @@ function isValidPart3State(u3) {
   return true;
 }
 
+function isValidPart4State(u4) {
+  if (!isPlainObject(u4)) return false;
+  if (!isPlainObject(u4.items)) return false;
+  for (const [id, rec] of Object.entries(u4.items)) {
+    if (!Object.hasOwn(PART4_ITEMS, id) || !isValidPartItemRecord(rec)) return false;
+  }
+  if (!Array.isArray(u4.m44SetsCompleted) || !u4.m44SetsCompleted.every(i => M44_SET_INDICES.includes(i))) return false;
+  if (!Array.isArray(u4.m46OrdersRevealed) || !u4.m46OrdersRevealed.every(o => M46_ORDERS.includes(o))) return false;
+  if (!Array.isArray(u4.m49Checks) || !u4.m49Checks.every(c => M49_CHECKS.includes(c))) return false;
+  if (!Array.isArray(u4.achievements) || !u4.achievements.every(a => typeof a === 'string')) return false;
+  if (!Array.isArray(u4.hidden) || !u4.hidden.every(a => typeof a === 'string')) return false;
+  if (typeof u4.complete !== 'boolean') return false;
+  return true;
+}
+
 function isValidBaseState(obj) {
   if (!isPlainObject(obj)) return false;
   if (obj.rev !== undefined && (!Number.isInteger(obj.rev) || obj.rev < 0)) return false;
@@ -592,6 +830,7 @@ function isValidState(obj) {
   if (!isPlainObject(obj.parts)) return false;
   if (obj.parts.u2 !== undefined && !isValidPart2State(obj.parts.u2)) return false;
   if (obj.parts.u3 !== undefined && !isValidPart3State(obj.parts.u3)) return false;
+  if (obj.parts.u4 !== undefined && !isValidPart4State(obj.parts.u4)) return false;
   return true;
 }
 
@@ -623,19 +862,21 @@ function syncPesIntoPart2(state) {
 }
 
 /**
- * Losslessly hydrates a valid schemaVersion 1 payload in memory with parts.u2 and parts.u3 (zero writes on load).
- * Preserves existing parts data, reconciles PES items, and re-evaluates Part 2 and Part 3 status.
+ * Losslessly hydrates a valid schemaVersion 1 payload in memory with parts.u2, parts.u3 and parts.u4 (zero writes on load).
+ * Preserves existing parts data, reconciles PES items, and re-evaluates Part 2, Part 3 and Part 4 status.
  */
 function hydrateState(parsed) {
   const hadPart2 = Boolean(isPlainObject(parsed.parts) && isValidPart2State(parsed.parts.u2));
   const hadPart3 = Boolean(isPlainObject(parsed.parts) && isValidPart3State(parsed.parts.u3));
+  const hadPart4 = Boolean(isPlainObject(parsed.parts) && isValidPart4State(parsed.parts.u4));
   const parts = isPlainObject(parsed.parts)
     ? {
       ...parsed.parts,
       u2: hadPart2 ? parsed.parts.u2 : emptyPart2(),
       u3: hadPart3 ? parsed.parts.u3 : emptyPart3(),
+      u4: hadPart4 ? parsed.parts.u4 : emptyPart4(),
     }
-    : { u2: emptyPart2(), u3: emptyPart3() };
+    : { u2: emptyPart2(), u3: emptyPart3(), u4: emptyPart4() };
   const hydrated = {
     ...parsed,
     schemaVersion: SCHEMA_VERSION,
@@ -645,7 +886,8 @@ function hydrateState(parsed) {
   syncPesIntoPart2(hydrated);
   evaluatePart2(hydrated);
   evaluatePart3(hydrated);
-  return { state: hydrated, upgradedInMemory: !hadPart2 || !hadPart3 };
+  evaluatePart4(hydrated);
+  return { state: hydrated, upgradedInMemory: !hadPart2 || !hadPart3 || !hadPart4 };
 }
 
 function computePart2Summary(state) {
@@ -906,6 +1148,162 @@ function evaluatePart3(state) {
   );
   if (canComplete && !u3.complete) {
     u3.complete = true;
+    completedNow = true;
+  }
+
+  return { addedAchievements, addedHidden, completedNow };
+}
+
+function computePart4Summary(state) {
+  const u4 = state.parts.u4;
+  let tryUnassisted = 0;
+  let reviewUnassisted = 0;
+  let rateEarly = 0;
+  let rateIntegrated = 0;
+  let rateReview = 0;
+  let collisionTemp = 0;
+  let profile = 0;
+  let mechanism = 0;
+  let pathwayReview = 0;
+  let gasLaw = 0;
+  let mixture = 0;
+  let gasBehavior = 0;
+  let gasNumeric = 0;
+  let gasReview = 0;
+
+  for (const [id, rec] of Object.entries(u4.items)) {
+    const meta = PART4_ITEMS[id];
+    if (!meta || !rec?.everUnassistedSolve) continue;
+    if (meta.kind === 'try') tryUnassisted++;
+    if (meta.kind === 'review') reviewUnassisted++;
+
+    if (meta.group === 'rate' || meta.group === 'rate-law') {
+      rateEarly++;
+      if (meta.kind === 'review') rateReview++;
+    } else if (meta.group === 'integrated') {
+      rateIntegrated++;
+      if (meta.kind === 'review') rateReview++;
+    } else if (meta.group === 'collision-temp') {
+      collisionTemp++;
+      if (meta.kind === 'review') pathwayReview++;
+    } else if (meta.group === 'profile') {
+      profile++;
+      if (meta.kind === 'review') pathwayReview++;
+    } else if (meta.group === 'mechanism') {
+      mechanism++;
+      if (meta.kind === 'review') pathwayReview++;
+    } else if (meta.group === 'gas-law' || meta.group === 'mixture' || meta.group === 'gas-behavior') {
+      if (meta.group === 'gas-law') gasLaw++;
+      else if (meta.group === 'mixture') mixture++;
+      else gasBehavior++;
+      if (meta.itemType === 'numeric') gasNumeric++;
+      if (meta.kind === 'review') gasReview++;
+    }
+    // College-only 'arrhenius' group (4.7:p0/p1/p3/p4, 4.10:p4, review-4:q21) does not feed Reaction Pathfinder.
+  }
+
+  const rateTotal = rateEarly + rateIntegrated;
+  const gasTotal = gasLaw + mixture + gasBehavior;
+  const m44CompleteCount = u4.m44SetsCompleted.length;
+  const m46OrdersCount = u4.m46OrdersRevealed.length;
+  const m46AllThree = (
+    u4.m46OrdersRevealed.includes(0) &&
+    u4.m46OrdersRevealed.includes(1) &&
+    u4.m46OrdersRevealed.includes(2)
+  );
+  const rateLawDetectiveMet = (
+    m44CompleteCount >= PART4_RULES.rateLawDetective.minSets &&
+    m46AllThree &&
+    rateTotal >= PART4_RULES.rateLawDetective.minTotal &&
+    rateEarly >= PART4_RULES.rateLawDetective.minEarly &&
+    rateIntegrated >= PART4_RULES.rateLawDetective.minIntegrated &&
+    rateReview >= PART4_RULES.rateLawDetective.minReview
+  );
+  const hasFastEqBoth = u4.m49Checks.includes('fast-eq:agree') && u4.m49Checks.includes('fast-eq:disagree');
+  const hasHalfBoth = u4.m49Checks.includes('half:agree') && u4.m49Checks.includes('half:disagree');
+
+  return {
+    tryUnassisted,
+    tryRequired: PART4_RULES.minTryUnassisted,
+    tryTotal: PART4_RULES.totalTryItems,
+    tryCoreTotal: PART4_RULES.coreTryItems,
+    reviewUnassisted,
+    reviewRequired: PART4_RULES.minReviewUnassisted,
+    reviewTotal: PART4_RULES.totalReviewItems,
+    reviewCoreTotal: PART4_RULES.coreReviewItems,
+    m44CompleteCount,
+    m46OrdersCount,
+    m46AllThree,
+    rateTotal,
+    rateEarly,
+    rateIntegrated,
+    rateReview,
+    rateLawDetectiveMet,
+    modelMilestoneMet: rateLawDetectiveMet || u4.achievements.includes('u4-rate-law-detective'),
+    pathwayClusters: {
+      collisionTemp: collisionTemp > 0,
+      profile: profile > 0,
+      mechanism: mechanism > 0,
+    },
+    pathwayReview,
+    gasTotal,
+    gasClusters: {
+      gasLaw: gasLaw > 0,
+      mixture: mixture > 0,
+      gasBehavior: gasBehavior > 0,
+    },
+    gasNumeric,
+    gasReview,
+    limitFinderMet: hasFastEqBoth || hasHalfBoth,
+  };
+}
+
+function evaluatePart4(state) {
+  const u4 = state.parts.u4;
+  const s = computePart4Summary(state);
+  const addedAchievements = [];
+  const addedHidden = [];
+  let completedNow = false;
+
+  if (s.rateLawDetectiveMet && !u4.achievements.includes('u4-rate-law-detective')) {
+    u4.achievements.push('u4-rate-law-detective');
+    addedAchievements.push('u4-rate-law-detective');
+  }
+  if (
+    s.pathwayClusters.collisionTemp &&
+    s.pathwayClusters.profile &&
+    s.pathwayClusters.mechanism &&
+    s.pathwayReview >= PART4_RULES.reactionPathfinder.minReview &&
+    !u4.achievements.includes('u4-reaction-pathfinder')
+  ) {
+    u4.achievements.push('u4-reaction-pathfinder');
+    addedAchievements.push('u4-reaction-pathfinder');
+  }
+  if (
+    s.gasTotal >= PART4_RULES.gasLawNavigator.minTotal &&
+    s.gasClusters.gasLaw &&
+    s.gasClusters.mixture &&
+    s.gasClusters.gasBehavior &&
+    s.gasNumeric >= PART4_RULES.gasLawNavigator.minNumeric &&
+    s.gasReview >= PART4_RULES.gasLawNavigator.minReview &&
+    !u4.achievements.includes('u4-gas-law-navigator')
+  ) {
+    u4.achievements.push('u4-gas-law-navigator');
+    addedAchievements.push('u4-gas-law-navigator');
+  }
+  if (s.limitFinderMet && !u4.hidden.includes('u4-limit-finder')) {
+    u4.hidden.push('u4-limit-finder');
+    addedHidden.push('u4-limit-finder');
+  }
+
+  // Part 4 completion draws on 3 activity types and NEVER counts hidden discoveries.
+  const canComplete = (
+    s.tryUnassisted >= PART4_RULES.minTryUnassisted &&
+    s.reviewUnassisted >= PART4_RULES.minReviewUnassisted &&
+    u4.achievements.includes('u4-rate-law-detective')
+  );
+  if (canComplete && !u4.complete) {
+    u4.complete = true;
     completedNow = true;
   }
 
@@ -1499,6 +1897,7 @@ export function createPilot(opts = {}) {
 
     let p2Delta = { addedAchievements: [], addedHidden: [], completedNow: false };
     let p3Delta = { addedAchievements: [], addedHidden: [], completedNow: false };
+    let p4Delta = { addedAchievements: [], addedHidden: [], completedNow: false };
     if (partMeta) {
       const prec = ensurePartItem(partMeta.part, partMeta.itemId);
       prec.attempts += 1;
@@ -1510,6 +1909,7 @@ export function createPilot(opts = {}) {
       }
       if (partMeta.part === 'u2') p2Delta = evaluatePart2(state);
       else if (partMeta.part === 'u3') p3Delta = evaluatePart3(state);
+      else if (partMeta.part === 'u4') p4Delta = evaluatePart4(state);
     }
 
     persist(WARN_UNSAVED_ON);
@@ -1519,10 +1919,11 @@ export function createPilot(opts = {}) {
       itemId,
       promoted,
       addedBadges,
-      addedAchievements: [...p2Delta.addedAchievements, ...p3Delta.addedAchievements],
-      addedHidden: [...p2Delta.addedHidden, ...p3Delta.addedHidden],
+      addedAchievements: [...p2Delta.addedAchievements, ...p3Delta.addedAchievements, ...p4Delta.addedAchievements],
+      addedHidden: [...p2Delta.addedHidden, ...p3Delta.addedHidden, ...p4Delta.addedHidden],
       part2Completed: p2Delta.completedNow,
       part3Completed: p3Delta.completedNow,
+      part4Completed: p4Delta.completedNow,
     });
     return true;
   }
@@ -1647,11 +2048,71 @@ export function createPilot(opts = {}) {
     return true;
   }
 
+  /** Lesson 4.4 method of initial rates: record completion of every species' order for data set index in {0, 1, 2}. */
+  function recordM44RateLawComplete(setIndex) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    if (!M44_SET_INDICES.includes(setIndex)) return false;
+    const u4 = state.parts.u4;
+    if (u4.m44SetsCompleted.includes(setIndex)) return false;
+    u4.m44SetsCompleted.push(setIndex);
+    const p4Delta = evaluatePart4(state);
+    persist(WARN_UNSAVED_ON);
+    notify({
+      type: 'm44-rate-law',
+      setIndex,
+      addedAchievements: p4Delta.addedAchievements,
+      part4Completed: p4Delta.completedNow,
+    });
+    return true;
+  }
+
+  /** Lesson 4.6 integrated rate-law plots: record plot reveal for an order in {0, 1, 2}. */
+  function recordM46RunRevealed(order) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    if (!M46_ORDERS.includes(order)) return false;
+    const u4 = state.parts.u4;
+    if (u4.m46OrdersRevealed.includes(order)) return false;
+    u4.m46OrdersRevealed.push(order);
+    const p4Delta = evaluatePart4(state);
+    persist(WARN_UNSAVED_ON);
+    notify({
+      type: 'm46-run-revealed',
+      order,
+      addedAchievements: p4Delta.addedAchievements,
+      part4Completed: p4Delta.completedNow,
+    });
+    return true;
+  }
+
+  /** Lesson 4.9 mechanism simulation: record deliberate observation of shortcut agreement/disagreement for an eligible mechanism. */
+  function recordM49ShortcutCheck(mechId, agree) {
+    if (!state.optedIn || turnedOffLocally) return false;
+    if (!syncFromStorage({ notifyOnChange: true })) return false;
+    if (!M49_ELIGIBLE_MECHS.includes(mechId) || typeof agree !== 'boolean') return false;
+    const key = `${mechId}:${agree ? 'agree' : 'disagree'}`;
+    const u4 = state.parts.u4;
+    if (u4.m49Checks.includes(key)) return false;
+    u4.m49Checks.push(key);
+    const p4Delta = evaluatePart4(state);
+    persist(WARN_UNSAVED_ON);
+    notify({
+      type: 'm49-shortcut-check',
+      mechId,
+      agree,
+      addedHidden: p4Delta.addedHidden,
+    });
+    return true;
+  }
+
   function getSnapshot() {
     const u2 = state.parts.u2;
     const p2 = computePart2Summary(state);
     const u3 = state.parts.u3;
     const p3 = computePart3Summary(state);
+    const u4 = state.parts.u4;
+    const p4 = computePart4Summary(state);
     return {
       schemaVersion: state.schemaVersion,
       upgradedInMemory,
@@ -1700,6 +2161,16 @@ export function createPilot(opts = {}) {
           visibleHidden: state.hideBadges ? [] : [...u3.hidden],
           complete: u3.complete,
         },
+        u4: {
+          ...p4,
+          m44SetsCompleted: [...u4.m44SetsCompleted],
+          m46OrdersRevealed: [...u4.m46OrdersRevealed],
+          m49Checks: [...u4.m49Checks],
+          achievements: [...u4.achievements],
+          hidden: [...u4.hidden],
+          visibleHidden: state.hideBadges ? [] : [...u4.hidden],
+          complete: u4.complete,
+        },
       },
     };
   }
@@ -1719,6 +2190,9 @@ export function createPilot(opts = {}) {
     recordM31ScaleException,
     recordM35LonePairShape,
     recordM36MoleculeSelected,
+    recordM44RateLawComplete,
+    recordM46RunRevealed,
+    recordM49ShortcutCheck,
     recentPerformance,
     getSnapshot,
   };
@@ -1782,6 +2256,8 @@ function liveAnnouncement(event, snap) {
         notes.push(`Part 2 achievement earned: ${PART2_ACHIEVEMENT_META[aid].name}.`);
       } else if (Object.hasOwn(PART3_ACHIEVEMENT_META, aid)) {
         notes.push(`Part 3 achievement earned: ${PART3_ACHIEVEMENT_META[aid].name}.`);
+      } else if (Object.hasOwn(PART4_ACHIEVEMENT_META, aid)) {
+        notes.push(`Part 4 achievement earned: ${PART4_ACHIEVEMENT_META[aid].name}.`);
       } else {
         notes.push(`Achievement earned: ${aid}.`);
       }
@@ -1793,6 +2269,9 @@ function liveAnnouncement(event, snap) {
   if (event.part3Completed) {
     notes.push('Part 3 completion requirements met.');
   }
+  if (event.part4Completed) {
+    notes.push('Part 4 completion requirements met.');
+  }
   if (event.addedBadges?.length && !snap.hideBadges) {
     for (const bid of event.addedBadges) {
       const name = BADGE_META[bid]?.name ?? bid;
@@ -1801,7 +2280,7 @@ function liveAnnouncement(event, snap) {
   }
   if (event.addedHidden?.length && !snap.hideBadges) {
     for (const hid of event.addedHidden) {
-      const name = PART2_HIDDEN_META[hid]?.name ?? PART3_HIDDEN_META[hid]?.name ?? hid;
+      const name = PART2_HIDDEN_META[hid]?.name ?? PART3_HIDDEN_META[hid]?.name ?? PART4_HIDDEN_META[hid]?.name ?? hid;
       notes.push(`Hidden discovery earned: ${name}.`);
     }
   }
@@ -1924,7 +2403,7 @@ export function mountPilotPanel(host, { scope = 'all', pilot = getPilot() } = {}
     if (!snap.optedIn) {
       confirmingAction = null;
       body.innerHTML = `<div class="pilot-off">
-        <p class="pilot-lead"><b>Progress tracking is off.</b> Turn it on to track mastery for PES (2.12) and Gibbs energy (7.4), plus Part 2 and Part 3 achievements, on this device only. Leaving it off keeps every lesson and review unchanged.</p>
+        <p class="pilot-lead"><b>Progress tracking is off.</b> Turn it on to track mastery for PES (2.12) and Gibbs energy (7.4), plus Part 2, Part 3, and Part 4 achievements, on this device only. Leaving it off keeps every lesson and review unchanged.</p>
         <div class="pilot-acts">
           <button type="button" class="btn2 ghost sm" data-pilot-action="opt-in">Track my progress (optional)</button>
           <a class="pilot-link" href="#/progress">About My progress</a>
@@ -1934,10 +2413,12 @@ export function mountPilotPanel(host, { scope = 'all', pilot = getPilot() } = {}
       const skillCards = renderSkillCards(snap, skillKeys, { showLinks: scope === 'all' });
       const u2 = snap.parts.u2;
       const u3 = snap.parts.u3;
+      const u4 = snap.parts.u4;
       const partSummary = scope === 'all'
         ? `<div class="pilot-parts-summary">
             <p class="pilot-part-line" data-part2-summary><b>Part 2:</b> ${u2.complete ? '✓ Complete' : 'In progress'} · ${u2.tryUnassisted}/${u2.tryRequired} Try · ${u2.reviewUnassisted}/${u2.reviewRequired} Review · ${u2.achievements.length}/3 achievements</p>
-            <p class="pilot-part-line" data-part3-summary><b>Part 3:</b> ${u3.complete ? '✓ Complete' : 'In progress'} · ${u3.tryUnassisted}/${u3.tryRequired} Try · ${u3.reviewUnassisted}/${u3.reviewRequired} Review · ${u3.achievements.length}/3 achievements · <a href="#/progress">View Trophy Case</a></p>
+            <p class="pilot-part-line" data-part3-summary><b>Part 3:</b> ${u3.complete ? '✓ Complete' : 'In progress'} · ${u3.tryUnassisted}/${u3.tryRequired} Try · ${u3.reviewUnassisted}/${u3.reviewRequired} Review · ${u3.achievements.length}/3 achievements</p>
+            <p class="pilot-part-line" data-part4-summary><b>Part 4:</b> ${u4.complete ? '✓ Complete' : 'In progress'} · ${u4.tryUnassisted}/${u4.tryRequired} Try · ${u4.reviewUnassisted}/${u4.reviewRequired} Review · ${u4.achievements.length}/3 achievements · <a href="#/progress">View Trophy Case</a></p>
           </div>`
         : scope === 'pes'
           ? `<p class="pilot-part-line" data-part2-summary><b>Part 2:</b> ${u2.complete ? '✓ Complete' : 'In progress'} · ${u2.tryUnassisted}/${u2.tryRequired} Try · ${u2.reviewUnassisted}/${u2.reviewRequired} Review · ${u2.achievements.length}/3 achievements · <a href="#/progress">View Trophy Case</a></p>`
@@ -2025,7 +2506,7 @@ export function mountProgressPage(host, { pilot = getPilot() } = {}) {
         <h1 class="title">My progress</h1>
         <p class="trophy-intro">Progress tracking is optional and stored only in this browser on this device. No account is required. Leaving it off keeps every lesson and review unchanged.</p>
         <section class="trophy-card trophy-off" aria-label="Progress tracking">
-          <p class="pilot-lead"><b>Progress tracking is off.</b> Turn it on to track skill mastery, Part 2 and Part 3 completion and achievements, and optional discovery badges on this device only.</p>
+          <p class="pilot-lead"><b>Progress tracking is off.</b> Turn it on to track skill mastery, Part 2, Part 3, and Part 4 completion and achievements, and optional discovery badges on this device only.</p>
           <div class="pilot-acts">
             <button type="button" class="btn2" data-pilot-action="opt-in">Track my progress (optional)</button>
             <a class="btn2 ghost sm trophy-screen-only" href="#/">Back to Contents</a>
@@ -2036,13 +2517,14 @@ export function mountProgressPage(host, { pilot = getPilot() } = {}) {
           <h2 class="k" id="tp-preview-h">What tracking includes once turned on</h2>
           <ul>
             <li><b>Skill mastery:</b> Photoelectron Spectroscopy (Lesson 2.12 &amp; Part 2 Review) and Gibbs Energy &amp; Spontaneity (Lesson 7.4 &amp; Part 7 Review), tied strictly to independent chemistry performance.</li>
-            <li><b>Part 2 &amp; Part 3 completion and achievements:</b> Unassisted Lesson <i>Try</i> questions, Part Review questions, and hands-on model milestones (every Part 3 goal can be met on the AP core path; College extension items also count).</li>
+            <li><b>Part 2, Part 3 &amp; Part 4 completion and achievements:</b> Unassisted Lesson <i>Try</i> questions, Part Review questions, and hands-on model milestones (every Part 3 and Part 4 goal can be met on the AP core path; College extension items also count).</li>
             <li><b>Optional discovery badges:</b> Exploratory milestones separate from skill mastery (Spectrum Detective can also satisfy the Part 2 model milestone). You can hide badges anytime without losing mastery or completion progress.</li>
           </ul>
         </section>`;
     } else {
       const u2 = snap.parts.u2;
       const u3 = snap.parts.u3;
+      const u4 = snap.parts.u4;
       const kickerNote = (snap.storageStatus === 'unsaved' || snap.storageStatus === 'unavailable')
         ? 'This tab only · browser storage unavailable'
         : 'Saved on this device only · no account required';
@@ -2054,6 +2536,10 @@ export function mountProgressPage(host, { pilot = getPilot() } = {}) {
       const try3Pct = Math.min(100, Math.round((u3.tryUnassisted / u3.tryRequired) * 100));
       const rev3Pct = Math.min(100, Math.round((u3.reviewUnassisted / u3.reviewRequired) * 100));
       const model3Pct = u3.modelMilestoneMet ? 100 : 0;
+
+      const try4Pct = Math.min(100, Math.round((u4.tryUnassisted / u4.tryRequired) * 100));
+      const rev4Pct = Math.min(100, Math.round((u4.reviewUnassisted / u4.reviewRequired) * 100));
+      const model4Pct = u4.modelMilestoneMet ? 100 : 0;
 
       const visibleU2Keys = ['u2-hess-architect', 'u2-energy-bookkeeper', 'u2-periodic-navigator'];
       const visibleU2Cards = visibleU2Keys.map(aid => {
@@ -2097,10 +2583,35 @@ export function mountProgressPage(host, { pilot = getPilot() } = {}) {
         </li>`;
       }).join('');
 
+      const visibleU4Keys = ['u4-rate-law-detective', 'u4-reaction-pathfinder', 'u4-gas-law-navigator'];
+      const visibleU4Cards = visibleU4Keys.map(aid => {
+        const meta = PART4_ACHIEVEMENT_META[aid];
+        const earned = u4.achievements.includes(aid);
+        let detail = meta.hint;
+        if (!earned && aid === 'u4-rate-law-detective') {
+          const m44Done = u4.m44CompleteCount > 0 ? 1 : 0;
+          const earlyDone = u4.rateEarly > 0 ? 1 : 0;
+          const intDone = u4.rateIntegrated > 0 ? 1 : 0;
+          detail = `${meta.hint} (${m44Done}/1 complete 4.4 rate law · ${u4.m46OrdersCount}/3 4.6 runs revealed · ${u4.rateTotal}/3 questions · ${earlyDone}/1 rate/rate-law · ${intDone}/1 integrated · ${u4.rateReview}/1 review)`;
+        } else if (!earned && aid === 'u4-reaction-pathfinder') {
+          const donePath = [u4.pathwayClusters.collisionTemp, u4.pathwayClusters.profile, u4.pathwayClusters.mechanism].filter(Boolean).length;
+          detail = `${meta.hint} (${donePath}/3 areas · ${u4.pathwayReview}/1 review)`;
+        } else if (!earned && aid === 'u4-gas-law-navigator') {
+          const doneGas = [u4.gasClusters.gasLaw, u4.gasClusters.mixture, u4.gasClusters.gasBehavior].filter(Boolean).length;
+          detail = `${meta.hint} (${u4.gasTotal}/4 total · ${doneGas}/3 areas · ${u4.gasNumeric}/2 calculations · ${u4.gasReview}/1 review)`;
+        }
+        return `<li class="${earned ? 'is-earned' : ''}" data-part4-achievement="${aid}">
+          <span class="pilot-bname">${earned ? '✓ ' : ''}${escHtml(meta.name)}</span>
+          <span class="pilot-bstate">${earned ? 'Earned' : 'Not yet'} · <a href="${meta.hash}">${escHtml(meta.where)}</a></span>
+          <small>${escHtml(detail)}</small>
+        </li>`;
+      }).join('');
+
       // Hidden discoveries stay completely invisible until earned, and outside completion totals.
       const allEarnedHidden = [
         ...u2.hidden.map(hid => PART2_HIDDEN_META[hid]).filter(Boolean),
         ...u3.hidden.map(hid => PART3_HIDDEN_META[hid]).filter(Boolean),
+        ...u4.hidden.map(hid => PART4_HIDDEN_META[hid]).filter(Boolean),
       ];
       const earnedHiddenHtml = (!snap.hideBadges && allEarnedHidden.length > 0)
         ? `<div class="trophy-hidden-wrap" data-hidden-section>
@@ -2205,6 +2716,38 @@ export function mountProgressPage(host, { pilot = getPilot() } = {}) {
           <div class="trophy-ach-list">
             <h3>Part 3 achievements <span class="pilot-note">(${u3.achievements.length} of 3 earned)</span></h3>
             <ul>${visibleU3Cards}</ul>
+          </div>
+        </section>
+
+        <section class="trophy-section trophy-part" data-u="u4" data-part4-section aria-labelledby="tp-u4-h">
+          <div class="pilot-skill-head">
+            <h2 class="k" id="tp-u4-h" style="margin:0">Part 4: Chemical Kinetics and Gases</h2>
+            <span class="pilot-level" data-part4-complete="${u4.complete ? 'true' : 'false'}" data-level="${u4.complete ? 'mastery' : 'unassessed'}">${u4.complete ? '✓ Part 4 Complete' : 'In progress'}</span>
+          </div>
+
+          <div class="trophy-pillars" aria-label="Part 4 completion requirements">
+            <div class="trophy-pillar ${u4.tryUnassisted >= u4.tryRequired ? 'is-met' : ''}" data-pillar="u4-try">
+              <div class="trophy-pillar-row"><span>${u4.tryUnassisted >= u4.tryRequired ? '✓ ' : ''}Lesson <i>Try</i> questions (unassisted)</span><b>${u4.tryUnassisted} of ${u4.tryTotal} (goal: ${u4.tryRequired})</b></div>
+              <div class="trophy-bar" aria-hidden="true"><div style="width:${try4Pct}%"></div></div>
+              <small>14 AP core questions (<a href="#/4.1">Lessons 4.1–4.14</a>); 2 College extensions (Lessons 4.15–4.16) also count.</small>
+            </div>
+            <div class="trophy-pillar ${u4.reviewUnassisted >= u4.reviewRequired ? 'is-met' : ''}" data-pillar="u4-review">
+              <div class="trophy-pillar-row"><span>${u4.reviewUnassisted >= u4.reviewRequired ? '✓ ' : ''}Part 4 Review questions (unassisted)</span><b>${u4.reviewUnassisted} of ${u4.reviewTotal} (goal: ${u4.reviewRequired})</b></div>
+              <div class="trophy-bar" aria-hidden="true"><div style="width:${rev4Pct}%"></div></div>
+              <small>20 AP core questions on <a href="#/review-4">Part 4 Review</a>; 4 College extensions (Q21–Q24) also count.</small>
+            </div>
+            <div class="trophy-pillar ${u4.modelMilestoneMet ? 'is-met' : ''}" data-pillar="u4-model">
+              <div class="trophy-pillar-row"><span>${u4.modelMilestoneMet ? '✓ ' : ''}Hands-on Part 4 model milestone</span><b>${u4.modelMilestoneMet ? '1 of 1' : '0 of 1'}</b></div>
+              <div class="trophy-bar" aria-hidden="true"><div style="width:${model4Pct}%"></div></div>
+              <small>${u4.modelMilestoneMet ? 'Met via Rate Law Detective.' : 'Earn Rate Law Detective (<a href="#/4.4">4.4</a>, <a href="#/4.6">4.6</a>, and <a href="#/review-4">Part 4 Review</a>).'}</small>
+            </div>
+          </div>
+
+          <p class="trophy-ap-note" data-part4-ap-note>AP path: Every Part 4 completion goal and achievement can be met using AP core <i>Try</i> questions (Lessons 4.1–4.14) and core review questions (Q1–Q20) alone. College extension items (the 4.15–4.16 <i>Try</i> questions and Q21–Q24) also count when solved.</p>
+
+          <div class="trophy-ach-list">
+            <h3>Part 4 achievements <span class="pilot-note">(${u4.achievements.length} of 3 earned)</span></h3>
+            <ul>${visibleU4Cards}</ul>
           </div>
         </section>
 

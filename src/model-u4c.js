@@ -3,6 +3,7 @@
 // function here is also used by src/model-u4d.js (lessons 4.5 and 4.6).
 import { esc, shell, chips, onChips, slider, dataTable, putTable, SVGT, sci, sfNum } from './model-kit.js';
 import * as K from './kinetics.js';
+import { getPilot } from './achievements-pilot.js';
 
 /** A number with a typographic minus, to sf significant figures (scientific notation for very small or large values). */
 export const num = (x, sf = 3) => (x === 0 ? '0' : sci(x, sf));
@@ -221,6 +222,7 @@ function m44(host) {
       <li>Ratio of rates: ${sciAlways(d[j].rate, s.sf)} ÷ ${sciAlways(d[i].rate, s.sf)} = ${num(r.rRatio)}.</li>
       <li>${num(r.rRatio)} = (${num(r.cRatio)})ᵐ, so m = ln ${num(r.rRatio)} ÷ ln ${num(r.cRatio)} = ${num(m, 3)}${nice === null ? '' : `, so the order in ${sp} is ${nice === 1.5 ? '3/2' : nice}`}.</li></ol><p class="m81-why">${esc(g)}</p>`;
     law();
+    if (s.species.every(x => x in found[si])) getPilot().recordM44RateLawComplete(si);
   };
   const law = () => {
     const s = set(), d = data(), f = found[si], missing = s.species.filter(x => !(x in f));

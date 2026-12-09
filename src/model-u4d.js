@@ -3,6 +3,7 @@
 import { esc, shell, chips, onChips, slider, dataTable, putTable, sfNum } from './model-kit.js';
 import * as K from './kinetics.js';
 import { graph, num } from './model-u4c.js';
+import { getPilot } from './achievements-pilot.js';
 
 const svgBox = (id, title) => `<svg id="${id}" viewBox="0 0 520 280" role="img" aria-labelledby="${id}t ${id}d"><title id="${id}t">${esc(title)}</title><desc id="${id}d"></desc><g id="${id}g" font-family="Source Serif 4, Georgia, serif" font-size="13.5" fill="currentColor"></g></svg>`;
 const ticks = (lo, hi, step) => { const out = []; for (let v = lo; v <= hi + 1e-9; v += step) out.push(Math.round(v * 1e6) / 1e6); return out; };
@@ -137,6 +138,7 @@ function m46(host) {
         'First order: equal times remove equal fractions, so [A] curves, but ln[A] falls by the same amount in each equal time. 1/[A] curves upward.',
         'Second order: the rate falls with [A]², faster than for first order, so the curve flattens more; 1/[A] rises in a straight line of slope +k. ln[A] still curves.'][b.order]}${a.excluded ? ` In the extended run, [A] reaches 0 at ${num(K.depletionTime(0, run.A0, run.k))} s; the ${a.excluded} later points are left out of all three plots: the reaction has stopped, so they follow none of the laws, and neither ln 0 nor 1/0 exists.` : ''}</p>`;
     $('m46plots').hidden = false;
+    getPilot().recordM46RunRevealed(b.order);
   };
   onChips(host, 'm46r', i => { ri = i; reset(); });
   onChips(host, 'm46p', i => { guess = i; $('m46go').disabled = false; $('m46pf').textContent = `Prediction noted: ${PLOT[i]} against t. Now reveal the plots.`; if (shown) reveal(); });

@@ -9,6 +9,7 @@ import { rich } from './math.js';
 import { solve, bufferCapacity, hendersonHasselbalch } from './acidbase.js';
 import { iceTable } from './ice-table.js';
 import { WATER, acidById } from './data/constants.js';
+import { getPilot } from './achievements-pilot.js';
 
 const KW = WATER.intro.Kw;
 export const V0 = 100;            // starting volume, mL
@@ -208,11 +209,24 @@ function mountBuffer(host, lesson) {
     host.querySelectorAll('[data-pr]').forEach(b => b.addEventListener('click', () => reveal(Number(b.dataset.pr))));
     host.querySelector('[data-pr]')?.focus();
   };
+  const pilot = getPilot();
   const reveal = choice => {
     const { spec, right } = pending; pending = null;
     const before = snapshot(state), r = bcaStep(state, spec);
     commit(r.state, `+${mm(spec.n)} mmol ${spec.reagent}`, { bca: { before: r.before, change: r.change, after: r.after, dV: r.dV }, reagent: spec.reagent, n: spec.n });
     const sn = draw(), d = sn.pH - before.pH;
+    // Progress pilot (opt-in): only a revealed addition counts; loading, sliders, Dilute ×10, Undo and Reset never do.
+    if (before.regime === 'buffer' && sn.regime === 'buffer' && Math.abs(d) < 0.1) {
+      if (choice >= 0 && choice === right) pilot.recordM678BufferResist();
+      if (lesson === '6.8') pilot.recordM68BufferRegime('resisted');
+    } else if (
+      lesson === '6.8' &&
+      (before.regime === 'buffer' || before.regime === 'outside' || before.regime === 'dilute') &&
+      (sn.regime === 'acidGone' || sn.regime === 'baseGone' || sn.regime === 'excessH' || sn.regime === 'excessOH') &&
+      Math.abs(d) >= 0.1
+    ) {
+      pilot.recordM68BufferRegime('broken');
+    }
     const verdict = choice < 0 ? '' : choice === right ? '<b>Right.</b> ' : '<b>Not quite.</b> ';
     $('m64p').innerHTML = `<p>${verdict}pH ${d >= 0 ? 'rose' : 'fell'} by ${Math.abs(d).toFixed(2)} to ${pv(sn.pH)}${water ? `; water with the same additions is at ${pv(sn.water)}` : ''}. Now: ${esc(sn.label)}.</p>`;
     $('m64live').textContent = '';

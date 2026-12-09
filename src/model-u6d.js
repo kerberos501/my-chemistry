@@ -7,6 +7,7 @@ import { esc, shell, slider, chips, onChips, sci, SVGT } from './model-kit.js';
 import { rich } from './math.js';
 import { solve, titrationSegments, titrationPoint, titrationCurve } from './acidbase.js';
 import { acidById, INDICATORS, illustrative } from './data/constants.js';
+import { getPilot } from './achievements-pilot.js';
 
 export const LOG_C = [-3, Math.log10(0.5)];   // analyte concentration, mol/L (log₁₀)
 export const V_RANGE = [10, 50];               // analyte volume, mL
@@ -161,6 +162,10 @@ function mountTitration(host) {
     host.querySelectorAll('[data-pq]').forEach(b => b.addEventListener('click', () => {
       const { p, right } = equivalenceVerdict(S), c = b.dataset.pq;
       revealed = true; draw(false);
+      // Progress pilot (opt-in): only a correct prediction counts; "Show me without predicting" never does.
+      if (c !== 'skip' && c === right && (right === 'below' || right === 'at' || right === 'above')) {
+        getPilot().recordM69EquivalencePrediction(right);
+      }
       $('m65p').innerHTML = `<p>${c === 'skip' ? '' : c === right ? '<b>Right.</b> ' : '<b>Not quite.</b> '}At ${S.eq[0].toFixed(2)} mL the pH is ${pv(p)}: ${right === 'at' ? 'only water and spectator ions remain' : right === 'above' ? 'the conjugate base left behind is a weak base' : 'the conjugate acid left behind is a weak acid'}.</p>`;
       $('m65v').focus();
     }));

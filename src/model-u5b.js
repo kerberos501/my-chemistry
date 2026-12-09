@@ -11,6 +11,7 @@ import { REACTIONS54, TEMPERATURE, deltaN, extentView, asMap, reverse, scale, ln
 import { fromMeasured, fromTotal, kFrom, toIce, mark, inK } from './ice.js';
 import { iceTable } from './ice-table.js';
 import { CASES56, analyse } from './direction.js';
+import { getPilot } from './achievements-pilot.js';
 
 const m = tex => rich(`$${tex}$`);
 /** A power of ten as TeX: 10^{3.5} shown as 3.16 \times 10^{3}. */
@@ -214,9 +215,13 @@ function m56(host) {
     else $('m56d').innerHTML = '';
   };
   onChips(host, 'pr', i => { guess = DIRS[i][0]; draw(); });
+  const pilot = getPilot();
   $('m56go').addEventListener('click', () => {
     const a = analyse(c(), vals); clearTimeout(timer);
     if (a.blocked || !a.path) { draw(); return; }
+    if (guess !== null && guess === a.dir && (a.dir === 'forward' || a.dir === 'reverse')) {
+      pilot.recordM56DirectionRun(a.dir);
+    }
     if (still()) { draw(1, a); return; }
     let step = 0; const n = a.path.length - 1;
     const run = () => { draw(step / n, a); if (step++ < n && host.isConnected) timer = setTimeout(run, 70); };

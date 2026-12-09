@@ -10,6 +10,7 @@ import { rich } from './math.js';
 import { iceTable } from './ice-table.js';
 import { quadraticMethod, perfectSquare, smallXMethod, successive, completeAndBack, exact, amountsAt, relError, limits } from './methods.js';
 import { reactor, settle, disturb, relax, validateReactor, stageView, kBarFromAtm, kAtmFromBar } from './lechatelier.js';
+import { getPilot } from './achievements-pilot.js';
 
 const m = tex => rich(`$${tex}$`);
 const sub = t => t.replace(/(\d)/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
@@ -239,6 +240,7 @@ function mountReactor(host, lesson) {
     if (host.querySelector('#rcT')) $('rcTo').textContent = `${host.querySelector('#rcT').value} K`;
     $('rcc').querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => act(b.dataset.act)));
   };
+  const pilot = getPilot();
   const act = a => {
     const [kind, id, amt] = a.split(':');
     let action;
@@ -250,6 +252,24 @@ function mountReactor(host, lesson) {
     else if (kind === 'cat') { cat = !cat; action = { type: 'catalyst', on: cat }; }
     try { last = disturb(st, action); last.action = action; history.push(last); st = last.after; }
     catch (e) { $('rce').innerHTML = `<b>Not possible.</b><small>${esc(e.message)}</small>`; return; }
+    if (lesson === '5.8') {
+      if (!last.kChanged && last.direction !== 'none') pilot.recordM58QShift();
+      const afterView = stageView(last.after);
+      if (
+        R().id === 'caco3' &&
+        last.status === 'exhausted' &&
+        afterView.phases.length > 0 &&
+        Number.isFinite(afterView.Q) &&
+        Number.isFinite(afterView.K) &&
+        afterView.Q > 0 &&
+        afterView.K > 0 &&
+        Math.abs(Math.log(afterView.Q / afterView.K)) > 1e-9
+      ) {
+        pilot.recordM58SolidExhausted();
+      }
+    } else if (lesson === '5.9') {
+      if (last.kChanged && last.direction !== 'none') pilot.recordM59KShift();
+    }
     controls(); draw();
   };
   const numberLine = () => {

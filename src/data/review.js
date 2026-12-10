@@ -950,7 +950,127 @@ const part8 = {
   ],
 };
 
-export const REVIEWS = [exam1, exam2, part3, part4, part5, part6, part7, part8];
+// Part 9 Review — Molecular Orbital Theory (College Chemistry I pilot, original to this book).
+const part9 = {
+  id: 'review-9', unit: 'u9', title: 'Part 9 Review',
+  sub: '8 questions · about 20 minutes. Orbital phase and nodes (9.1), filling MO diagrams and s–p mixing (9.2), and magnetism, ions, and heteronuclear frontier orbitals (9.3). All questions are College Chemistry I material.',
+  questions: [
+    { n: 1, min: 2, lesson: '9.1', ext: true,
+      q: 'Two parallel $2p_x$ atomic orbitals overlap side-on out of phase (opposite wave-function signs facing each other). Which molecular orbital forms, and how many nodal planes does it have?',
+      opts: [
+        'π*2p (antibonding), with 2 nodal planes: one along the bond axis and one internuclear node between the nuclei',
+        'π2p (bonding), with 1 nodal plane along the bond axis',
+        'σ*2p (antibonding), with 3 nodal planes perpendicular to the bond axis',
+        'π*2p (antibonding), with 0 nodal planes because opposite phases attract',
+      ], a: 0,
+      steps: [
+        'Side-on overlap of parallel $2p_x$ orbitals creates π symmetry, which always retains the nodal plane containing the internuclear axis.',
+        'Because the facing lobes have opposite phase signs (+ and −), they interfere destructively midway between the nuclei, adding a perpendicular internuclear node and forming antibonding π*2p (2 nodal planes total).',
+        'Why not the others: π2p is the in-phase bonding combination; σ*2p comes from head-on $2p_z$ overlap; opposite phases are wave signs that cancel rather than charges that attract.',
+      ],
+      key: 'Out-of-phase side-on 2p overlap forms π*2p with both an axial node and an internuclear node.' },
+    { n: 2, min: 2, lesson: '9.1', ext: true,
+      q: 'Why does flipping the wave-function phase signs on BOTH atoms in a bonding σ2s orbital from (+ / +) to (− / −) leave the bond unchanged?',
+      opts: [
+        'Electron density depends on ψ², and two matching negative phases still interfere constructively between the nuclei',
+        'Negative phase turns the orbital into a doubly charged anion',
+        'A bonding orbital has no phase sign anywhere in space',
+        'Only 2p orbitals have wave-function phase; 2s orbitals have electric charge instead',
+      ], a: 0,
+      steps: [
+        'Orbital phase (+ or −) is the algebraic sign of the wave function ψ, not electric charge.',
+        'Both (+ / +) and (− / −) have matching signs in the overlap region, so their amplitudes add constructively and yield the identical electron probability density ψ².',
+        'Why not the others: phase never changes electric charge; every orbital (including 2s) has a wave-function phase.',
+      ],
+      key: 'Relative phase governs interference; an overall sign flip leaves ψ² unchanged.' },
+    { n: 3, min: 3, lesson: '9.2', ext: true,
+      q: 'Diboron, B₂ (6 valence electrons), is experimentally paramagnetic with 2 unpaired electrons. How does the MO diagram account for this result?',
+      opts: [
+        's–p mixing puts the degenerate π2p pair below σ2p, so the 5th and 6th valence electrons enter separate π2p orbitals with parallel spins',
+        'σ2p sits below π2p, and Hund’s rule splits the 5th and 6th electrons across σ2p and π2p',
+        'B₂ has 2 electrons in antibonding π*2p orbitals, just like O₂',
+        'Both σ2s and σ*2s remain half-filled with one electron each',
+      ], a: 0,
+      steps: [
+        'Count valence electrons: 3 + 3 = 6. The first 4 fill (σ2s)² (σ*2s)².',
+        'In the B₂–N₂ group, strong 2s–2p mixing pushes σ2p above the degenerate π2p level. The remaining 2 electrons half-fill the two π2p orbitals with parallel spins (↑, ↑ or ↓, ↓), giving bond order (4 − 2) / 2 = 1 and 2 unpaired electrons.',
+        'Why not the others: putting σ2p below π2p would pair both electrons in σ2p (0 unpaired, contradicting experiment); B₂ has only 6 valence electrons so π*2p is empty; σ2s and σ*2s fill completely before 2p levels.',
+      ],
+      key: 'B₂ (6 val e⁻, s–p mixed): (σ2s)² (σ*2s)² (π2p)² → BO = 1, 2 unpaired.' },
+    { n: 4, min: 2, lesson: '9.2', ext: true,
+      q: 'In the MO diagram of N₂ (10 valence electrons, B₂–N₂ ordering), what are the bond order and number of unpaired electrons?',
+      opts: ['Bond order 3; 0 unpaired electrons', 'Bond order 2; 2 unpaired electrons', 'Bond order 2.5; 1 unpaired electron', 'Bond order 3; 2 unpaired electrons'], a: 0,
+      val: 3, calc: () => (8 - 2) / 2,
+      steps: [
+        'N₂ has 5 + 5 = 10 valence electrons: (σ2s)² (σ*2s)² (π2p)⁴ (σ2p)².',
+        'Bonding electrons = 2 + 4 + 2 = 8; antibonding electrons = 2. Bond order = (8 − 2) / 2 = 3.',
+        'Every occupied orbital holds a spin-paired set of 2 electrons, leaving 0 unpaired electrons (diamagnetic).',
+        'Why not the others: BO 2 with 2 unpaired describes O₂; BO 2.5 with 1 unpaired describes N₂⁺ or N₂⁻; a 10-electron closed-shell configuration has no unpaired electrons.',
+      ],
+      key: 'N₂ fills all bonding valence MOs and only σ*2s: BO = 3, 0 unpaired.' },
+    { n: 5, min: 3, lesson: '9.3', also: ['9.2'], ext: true,
+      q: 'Using the valence MO diagram of O₂ (12 valence electrons, O₂–F₂ ordering), explain why dioxygen is paramagnetic even though its Lewis structure shows all electrons paired.',
+      opts: [
+        'After 10 electrons fill σ2s, σ*2s, σ2p, and π2p, the last 2 electrons enter the two degenerate antibonding π*2p orbitals singly with parallel spins (BO = 2, 2 unpaired)',
+        'O₂ has 11 valence electrons, so one electron cannot be paired in its MO diagram',
+        'The bonding π2p pair holds only 2 electrons because σ*2p lies lower in energy than π2p',
+        's–p mixing leaves one electron in σ2p and one electron in σ*2p with opposite spins',
+      ], a: 0,
+      steps: [
+        'Count O₂ valence electrons: 6 + 6 = 12. In the O₂–F₂ ordering, σ2p lies below π2p because the larger 2s–2p energy gap weakens s–p mixing.',
+        'Fill bottom-up: (σ2s)² (σ*2s)² (σ2p)² (π2p)⁴ uses 10 electrons. The remaining 2 electrons enter the degenerate antibonding π*2p pair.',
+        'By Hund’s rule, those 2 electrons occupy the two separate π*2p orbitals with parallel spins (↑, ↑ or ↓, ↓), giving 2 unpaired electrons (paramagnetic) and BO = (8 − 4) / 2 = 2.',
+        'Why not the others: O₂ has 12 (not 11) valence electrons; π2p is completely filled with 4 electrons below π*2p and σ*2p; opposite spins in separate orbitals would not produce a net paramagnetic triplet state.',
+      ],
+      key: 'O₂ places its last two valence electrons unpaired in degenerate π*2p: BO = 2, paramagnetic.' },
+    { n: 6, min: 3, lesson: '9.3', ext: true,
+      q: 'Which list correctly orders O₂⁺, O₂, O₂⁻, and O₂²⁻ by bond order and states the unpaired-electron count of each?',
+      opts: [
+        'O₂⁺ (BO 2.5, 1 unpaired) > O₂ (BO 2, 2 unpaired) > O₂⁻ (BO 1.5, 1 unpaired) > O₂²⁻ (BO 1, 0 unpaired)',
+        'O₂²⁻ (BO 3, 0 unpaired) > O₂⁻ (BO 2.5, 1 unpaired) > O₂ (BO 2, 2 unpaired) > O₂⁺ (BO 1.5, 1 unpaired)',
+        'O₂⁺ (BO 2.5, 1 unpaired) > O₂ (BO 2, 0 unpaired) > O₂⁻ (BO 1.5, 1 unpaired) > O₂²⁻ (BO 1, 2 unpaired)',
+        'O₂ (BO 2, 2 unpaired) > O₂⁺ (BO 1.5, 1 unpaired) = O₂⁻ (BO 1.5, 1 unpaired) > O₂²⁻ (BO 1, 0 unpaired)',
+      ], a: 0,
+      steps: [
+        'Every electron added across O₂⁺ (11 e⁻) → O₂ (12 e⁻) → O₂⁻ (13 e⁻) → O₂²⁻ (14 e⁻) enters the antibonding π*2p level.',
+        'Bond order drops by 0.5 at each step: O₂⁺ = (8 − 3)/2 = 2.5; O₂ = (8 − 4)/2 = 2; O₂⁻ = (8 − 5)/2 = 1.5; O₂²⁻ = (8 − 6)/2 = 1.',
+        'Occupancy of the two degenerate π*2p slots gives unpaired counts 1 (π*¹) → 2 (π*²) → 1 (π*³) → 0 (π*⁴).',
+        'Why not the others: adding electrons to antibonding π*2p weakens rather than strengthens the bond; O₂ has 2 unpaired electrons while O₂²⁻ has 0; removing an antibonding electron raises O₂⁺’s BO to 2.5 rather than lowering it to 1.5.',
+      ],
+      key: 'Each electron added to π*2p lowers O–O bond order by 0.5 and steps unpaired electrons 1 → 2 → 1 → 0.' },
+    { n: 7, min: 3, lesson: '9.3', ext: true,
+      q: 'In the qualitative heteronuclear MO diagram of carbon monoxide, CO (10 valence electrons), which description of its bonding and frontier orbitals is correct?',
+      opts: [
+        'Bond order 3 and diamagnetic; bonding 1π is weighted toward O, while the 3σ HOMO and 2π* LUMO are weighted toward C',
+        'Bond order 2 and paramagnetic; both HOMO and LUMO are weighted toward O',
+        'Bond order 3 and diamagnetic; because O is more electronegative, O’s atomic orbitals start higher in energy than C’s',
+        'Bond order 2.5 and paramagnetic because C and O have unequal numbers of valence electrons',
+      ], a: 0,
+      steps: [
+        'CO has 4 + 6 = 10 valence electrons (isoelectronic with N₂), giving BO = (8 − 2) / 2 = 3 and 0 unpaired electrons (diamagnetic).',
+        'Higher nuclear charge puts oxygen’s 2s and 2p AOs lower in energy than carbon’s, so lower-energy bonding MOs (1σ, 1π) carry greater O character while higher-energy antibonding MOs (2π* LUMO) carry greater C character.',
+        'Because of s–p mixing on carbon, the 3σ HOMO is largely carbon-localized, which explains why CO donates through carbon to metal centers.',
+        'Why not the others: 10 valence electrons form a closed-shell triple bond (not BO 2 or 2.5); more electronegative O has lower-energy AOs, not higher.',
+      ],
+      key: 'CO is BO = 3, diamagnetic, with O-weighted bonding MOs and C-weighted 3σ HOMO and 2π* LUMO.' },
+    { n: 8, min: 2, lesson: '9.3', also: ['9.2'], ext: true,
+      q: 'Which statement correctly separates what the simplified valence MO diagram can predict from where its assumptions matter?',
+      opts: [
+        'It reliably predicts second-period bond-order trends and magnetism, but its energy axis is qualitative and omits electron correlation and crystal/solvent stabilization',
+        'It gives exact measured ionization energies for every orbital directly from the vertical bar height',
+        'It predicts that isolated gas-phase O₂²⁻ is more stable than O₂ because it has a filled shell',
+        'It replaces the Pauli exclusion principle so degenerate orbitals can hold four electrons each',
+      ], a: 0,
+      steps: [
+        'The simplified diagram accurately tracks bond order, relative bond-length trends across ion series, ground-state magnetism, and frontier orbital symmetry.',
+        'However, vertical spacing is qualitative (not measured energies), multi-configuration electron correlation is omitted (important for C₂), and environmental stabilization is excluded (free O₂²⁻ detaches an electron in vacuum but is stabilized in ionic peroxides).',
+        'Why not the others: qualitative bar heights are not measured energies; gas-phase O₂²⁻ is unbound despite a filled π*2p shell; every individual orbital still obeys Pauli exclusion (2 electrons max per slot, 4 across a 2-orbital degenerate pair).',
+      ],
+      key: 'Know the model’s scope: qualitative energy order, strong bond-order/spin predictions, no correlation or lattice energy.' },
+  ],
+};
+
+export const REVIEWS = [exam1, exam2, part3, part4, part5, part6, part7, part8, part9];
 export const reviewById = Object.fromEntries(REVIEWS.map(r => [r.id, r]));
 export const reviewForUnit = Object.fromEntries(REVIEWS.map(r => [r.unit, r]));
 /** The review questions that practise one lesson. */

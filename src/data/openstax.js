@@ -12,7 +12,7 @@ const S = {
   '6.4': ['6.4 Electronic Structure of Atoms (Electron Configurations)', '6-4-electronic-structure-of-atoms-electron-configurations'], '6.5': ['6.5 Periodic Variations in Element Properties', '6-5-periodic-variations-in-element-properties'],
   '7.2': ['7.2 Covalent Bonding', '7-2-covalent-bonding'], '7.3': ['7.3 Lewis Symbols and Structures', '7-3-lewis-symbols-and-structures'], '7.4': ['7.4 Formal Charges and Resonance', '7-4-formal-charges-and-resonance'],
   '7.5': ['7.5 Strengths of Ionic and Covalent Bonds', '7-5-strengths-of-ionic-and-covalent-bonds'], '7.6': ['7.6 Molecular Structure and Polarity', '7-6-molecular-structure-and-polarity'],
-  '8.2': ['8.2 Hybrid Atomic Orbitals', '8-2-hybrid-atomic-orbitals'], '8.3': ['8.3 Multiple Bonds', '8-3-multiple-bonds'],
+  '8.2': ['8.2 Hybrid Atomic Orbitals', '8-2-hybrid-atomic-orbitals'], '8.3': ['8.3 Multiple Bonds', '8-3-multiple-bonds'], '8.4': ['8.4 Molecular Orbital Theory', '8-4-molecular-orbital-theory'],
   '10.1': ['10.1 Intermolecular Forces', '10-1-intermolecular-forces'], '10.6': ['10.6 Lattice Structures in Crystalline Solids', '10-6-lattice-structures-in-crystalline-solids'],
   '12.1': ['12.1 Chemical Reaction Rates', '12-1-chemical-reaction-rates'], '12.2': ['12.2 Factors Affecting Reaction Rates', '12-2-factors-affecting-reaction-rates'], '12.3': ['12.3 Rate Laws', '12-3-rate-laws'],
   '12.4': ['12.4 Integrated Rate Laws', '12-4-integrated-rate-laws'], '12.5': ['12.5 Collision Theory', '12-5-collision-theory'], '12.6': ['12.6 Reaction Mechanisms', '12-6-reaction-mechanisms'], '12.7': ['12.7 Catalysis', '12-7-catalysis'],
@@ -36,6 +36,7 @@ const MAP = {
   '6.1': '14.2', '6.2': '14.3', '6.3': '14.3', '6.4': '14.3', '6.5': '14.4', '6.6': '14.3', '6.7': '14.6', '6.8': '14.6', '6.9': '14.7', '6.10': '15.1', '6.11': '15.1', '6.12': '15.1',
   '7.1': '16.2', '7.2': '16.3', '7.3': '16.3', '7.4': '16.4', '7.5': '12.7', '7.6': '16.4', '7.7': '16.4',
   '8.1': '17.1', '8.2': '17.2', '8.3': '17.3', '8.4': '17.4', '8.5': '17.4', '8.6': '17.7',
+  '9.1': '8.4', '9.2': '8.4', '9.3': '8.4',
 };
 /** The OpenStax section to read alongside a lesson: { title, url }, or undefined. */
 export const readMore = id => (MAP[id] ? { title: S[MAP[id]][0], url: BASE + S[MAP[id]][1] } : undefined);

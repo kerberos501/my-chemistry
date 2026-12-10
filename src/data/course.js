@@ -5,11 +5,13 @@
 // Nothing else counts parts or semesters: every page works them out from this list.
 import u1 from './u1.js'; import u2 from './u2.js'; import u3 from './u3.js'; import u4 from './u4.js';
 import u5 from './u5.js'; import u6 from './u6.js'; import u7 from './u7.js'; import u8 from './u8.js';
+import u9 from './u9.js';
 
 export const COURSE = {
   title: 'My Chemistry',
   semesters: [
     { id: 's1', n: 1, title: 'Semester 1', units: [u1, u2, u3, u4] },
     { id: 's2', n: 2, title: 'Semester 2', units: [u5, u6, u7, u8] },
+    { id: 's3', n: 3, title: 'College Chemistry I', units: [u9] },
   ],
 };

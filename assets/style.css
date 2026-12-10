@@ -12,7 +12,7 @@
 :root {
   --bench: #27312f; --paper: #f8f4e9; --paper-2: #efe8d6; --rule: rgba(46, 92, 110, 0.13);
   --ink: #1c2433; --ink-2: #4c5566; --line: rgba(28, 36, 51, 0.16);
-  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --part: var(--u1);
+  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --u9: #2e5b78; --part: var(--u1);
   --good: #23794c; --bad: #a8321f; --hi: #f2d24b;
   --serif: "Book Superscripts", "Source Serif 4", "STIX Two Math", Georgia, "Times New Roman", serif; --hand: "Book Superscripts", "Caveat", "Segoe Script", cursive;
   color-scheme: light;
@@ -20,19 +20,19 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bench: #141a19; --paper: #23272b; --paper-2: #2b3035; --rule: rgba(150, 190, 205, 0.09);
     --ink: #ece7da; --ink-2: #b3b0a6; --line: rgba(236, 231, 218, 0.18);
-    --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
+    --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --u9: #7db4d8; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
 }
 :root[data-theme="dark"] { --bench: #141a19; --paper: #23272b; --paper-2: #2b3035; --rule: rgba(150, 190, 205, 0.09);
   --ink: #ece7da; --ink-2: #b3b0a6; --line: rgba(236, 231, 218, 0.18);
-  --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
+  --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --u9: #7db4d8; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
 /* Printing always uses the light colours, whatever the screen theme, so text and equations print dark on white paper. */
 @media print { :root:root, :root:root[data-theme="dark"] { --bench: #fff; --paper: #fff; --paper-2: #f3efe4; --rule: rgba(46, 92, 110, 0.13); --ink: #1c2433; --ink-2: #4c5566; --line: rgba(28, 36, 51, 0.16);
-  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --good: #23794c; --bad: #a8321f; --hi: #f2d24b; color-scheme: light; } }
+  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --u9: #2e5b78; --good: #23794c; --bad: #a8321f; --hi: #f2d24b; color-scheme: light; } }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bench); color: var(--ink); font: 400 17px/1.55 var(--serif); -webkit-font-smoothing: antialiased; }
-[data-u="u1"] { --part: var(--u1); } [data-u="u2"] { --part: var(--u2); } [data-u="u3"] { --part: var(--u3); } [data-u="u4"] { --part: var(--u4); } [data-u="u5"] { --part: var(--u5); } [data-u="u6"] { --part: var(--u6); } [data-u="u7"] { --part: var(--u7); } [data-u="u8"] { --part: var(--u8); }
+[data-u="u1"] { --part: var(--u1); } [data-u="u2"] { --part: var(--u2); } [data-u="u3"] { --part: var(--u3); } [data-u="u4"] { --part: var(--u4); } [data-u="u5"] { --part: var(--u5); } [data-u="u6"] { --part: var(--u6); } [data-u="u7"] { --part: var(--u7); } [data-u="u8"] { --part: var(--u8); } [data-u="u9"] { --part: var(--u9); }
 a { color: var(--part); text-underline-offset: 0.15em; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--part); outline-offset: 2px; border-radius: 4px; }
@@ -513,4 +513,16 @@ foreignObject .svgm { font-family: var(--serif); color: inherit; white-space: no
 @media print {
   .trophy-page .pilot-acts, .trophy-page .pilot-confirm, .trophy-page .trophy-screen-only { display: none !important; }
   .trophy-page .pilot-skill, .trophy-page .trophy-pillar, .trophy-page .trophy-ach-list li, .trophy-page .pilot-badges li, .trophy-page .trophy-hidden-wrap li { break-inside: avoid; }
+}
+
+/* Part 9 Molecular Orbital Theory builder */
+.mo-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 7px; margin: 6px 0 10px; }
+.mo-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); cursor: pointer; text-align: center; }
+.mo-slot:hover { border-color: var(--part); }
+.mo-slot[data-state="up"], .mo-slot[data-state="down"], .mo-slot[data-state="pair"] { border-color: var(--part); background: color-mix(in srgb, var(--part) 10%, var(--paper)); }
+.mo-sl-name { font-size: 12.5px; color: var(--ink-2); line-height: 1.2; }
+.mo-sl-arr { font-size: 17px; font-weight: 700; color: var(--part); min-height: 22px; line-height: 1.2; }
+@media print {
+  .mo-slots { display: none; }
+  section.model svg#m9ovsvg, section.model svg#m9svg { break-inside: avoid; max-width: 100%; height: auto; }
 }

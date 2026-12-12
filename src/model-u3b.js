@@ -20,7 +20,7 @@ function m38(host) {
   let k = 1;
   const $ = shell(host, { label: 'sigma and pi bonds', title: 'One σ in every link; the rest are π', sub: 'Solid lines are σ bonds. Dashed, colored lines are π bonds.',
     body: `${chips('k', SP.map(x => x.f), k, 'Molecule')}
-      <svg viewBox="0 0 520 190" role="img" aria-labelledby="m38t"><title id="m38t">A structure with its sigma bonds as solid lines and its pi bonds as dashed colored lines, beside sketches of the two kinds of overlap</title><g id="m38g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 190" role="img" aria-labelledby="m38t"><title id="m38t">A structure with its sigma bonds as solid lines and its pi bonds as dashed colored lines, beside sketches of the two kinds of overlap</title><g id="m38g" ${SVGT}></g></svg></div>
       <p class="margin" id="m38e" aria-live="polite"></p>` });
   const draw = () => {
     const s = SP[k], cx = 150, cy = 86; let g = ''; const { sig, pi } = sigmaPi(s);
@@ -55,8 +55,8 @@ function m39(host) {
   let k = 0;
   const $ = shell(host, { label: 'bond enthalpy', title: 'Pay to break, get paid to form', sub: 'Every bond broken costs energy; every bond formed gives some back. ΔH is the difference.',
     body: `${chips('k', BR.map(x => x.eq), 0, 'Reaction')}
-      <svg viewBox="0 0 520 190" role="img" aria-labelledby="m39t"><title id="m39t">Energy rises from the reactants to separate atoms as bonds break, then falls to the products as bonds form</title><g id="m39g" ${SVGT}></g></svg>
-      <table class="tally" id="m39tb"></table><p class="margin" id="m39e" aria-live="polite"></p>` });
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 190" role="img" aria-labelledby="m39t"><title id="m39t">Energy rises from the reactants to separate atoms as bonds break, then falls to the products as bonds form</title><g id="m39g" ${SVGT}></g></svg></div>
+      <div class="scroll"><table class="tally" id="m39tb"></table></div><p class="margin" id="m39e" aria-live="polite"></p>` });
   const draw = () => {
     const r = BR[k], { B, F, dH } = bondDH(r), top = 30, sc = 120 / Math.max(B, F), yR = top + B * sc, yP = top + F * sc;
     $('m39g').innerHTML = `<path d="M40 ${yR}h110M205 ${top}h110M360 ${yP}h105" stroke="currentColor" stroke-width="2.4"/>
@@ -87,7 +87,7 @@ function m310(host) {
   let k = 4;
   const $ = shell(host, { label: 'intermolecular forces', title: 'Which forces can it have?', sub: 'Every molecule has dispersion forces. The other two have to be earned.',
     body: `${chips('k', IMF.map(x => x.f), k, 'Molecule')}
-      <svg viewBox="0 0 520 190" role="img" aria-labelledby="m310t"><title id="m310t">Three panels, one for each force between molecules, lit when the chosen molecule has that force</title><g id="m310g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 190" role="img" aria-labelledby="m310t"><title id="m310t">Three panels, one for each force between molecules, lit when the chosen molecule has that force</title><g id="m310g" ${SVGT}></g></svg></div>
       <p class="margin" id="m310e" aria-live="polite"></p>` });
   const draw = () => {
     const s = IMF[k], on = [1, s.polar, s.hb], names = ['dispersion', 'dipole–dipole', 'hydrogen bonding'], tests = ['has electrons: always', 'is the molecule polar?', 'H on N, O or F?'];
@@ -112,7 +112,7 @@ function m311(host) {
   let k = 2;
   const $ = shell(host, { label: 'boiling points', title: 'The ones that break the trend', sub: 'Boiling points of the hydrogen compounds of four groups. Pick a family.',
     body: `${chips('k', BP.map(x => x[0]), k, 'Family')}
-      <svg viewBox="0 0 520 230" role="img" aria-labelledby="m311t"><title id="m311t">Boiling point against period for the hydrides of groups 14 to 17</title><g id="m311g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 230" role="img" aria-labelledby="m311t"><title id="m311t">Boiling point against period for the hydrides of groups 14 to 17</title><g id="m311g" ${SVGT}></g></svg></div>
       <p class="margin" id="m311e" aria-live="polite"></p>
       ${dataTable('Boiling points as a table (°C)', ['Group', 'Period 2', 'Period 3', 'Period 4', 'Period 5'], BP.map(([grp, names, t]) => [grp, ...t.map((v, i) => `${names[i]}: ${String(v).replace('-', '−')} °C`)]))}` });
   const X = i => 110 + i * 115, Y = t => 196 - (t + 180) / 300 * 176;
@@ -145,7 +145,7 @@ function m312(host) {
   const cols = ['var(--paper-2)', 'var(--part)', 'var(--bad)', 'var(--good)'];
   const $ = shell(host, { label: 'unit cells', title: 'How much of each atom is inside?', sub: 'Switch positions on and off to build a cubic unit cell. An atom on a boundary is shared with the neighboring cells.',
     body: `<div class="chips" role="group" aria-label="Atom positions">${SITES.map((s, i) => `<button type="button" data-s="${i}" aria-pressed="${on[i]}">${s[0]}</button>`).join('')}</div>
-      <svg viewBox="0 0 520 200" role="img" aria-labelledby="m312t"><title id="m312t">A cube with atoms at the chosen positions, beside a count of the atoms that belong to it</title><g id="m312g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 200" role="img" aria-labelledby="m312t"><title id="m312t">A cube with atoms at the chosen positions, beside a count of the atoms that belong to it</title><g id="m312g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m312a', 'Turn it', 0, 628, 1, 50, 'turn')}</div><p class="margin" id="m312e" aria-live="polite"></p>` });
   const draw = () => {
     const atoms = SITES.flatMap((s, i) => (on[i] ? s[1].map(v => [v, cols[i]]) : [])), { total, name } = cellCount(on);
@@ -166,8 +166,8 @@ function m313(host) {
   let k = 0;
   const $ = shell(host, { label: 'crystal density', title: 'From one atom to a density', sub: 'The atoms touch along one line of the cell. That line links the radius to the edge; the rest is mass over volume.',
     body: `${chips('k', XT.map(x => `${x[0]} (${x[1]})`), 0, 'Metal')}
-      <svg viewBox="0 0 520 190" role="img" aria-labelledby="m313t"><title id="m313t">A slice through the unit cell showing the line along which the atoms touch</title><g id="m313g" ${SVGT}></g></svg>
-      <table class="tally" id="m313tb"></table><p class="margin" id="m313e" aria-live="polite"></p>` });
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 190" role="img" aria-labelledby="m313t"><title id="m313t">A slice through the unit cell showing the line along which the atoms touch</title><g id="m313g" ${SVGT}></g></svg></div>
+      <div class="scroll"><table class="tally" id="m313tb"></table></div><p class="margin" id="m313e" aria-live="polite"></p>` });
   const draw = () => {
     const [el, type, r, M] = XT[k], [Z, rOverA, line, rel, lab] = CELL[type], { a, V, m, d } = crystal(XT[k]);
     // a slice: the cube face for simple and face-centered; the diagonal plane (a by √2 a) for body-centered
@@ -204,7 +204,7 @@ function m314(host) {
   const lam = 154; let d = 250, th = 12;
   const $ = shell(host, { label: 'Bragg diffraction', title: 'Tilt until the waves line up', sub: `X-rays of wavelength ${lam} pm reflect from two layers of atoms. The lower ray has further to go: the red part.`,
     body: `${chips('d', ['d = 200 pm', 'd = 250 pm', 'd = 300 pm'], 1, 'Spacing of the layers')}
-      <svg viewBox="0 0 520 225" role="img" aria-labelledby="m314t"><title id="m314t">Two rays reflecting from two layers of atoms, with the extra path of the lower ray marked, and a detector</title><g id="m314g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 225" role="img" aria-labelledby="m314t"><title id="m314t">Two rays reflecting from two layers of atoms, with the extra path of the lower ray marked, and a detector</title><g id="m314g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m314a', 'Angle θ', 5, 60, 0.1, th)}</div><p class="margin" id="m314e" aria-live="polite"></p>` });
   const draw = () => {
     $('m314ao').textContent = `θ = ${th.toFixed(1)}°`;

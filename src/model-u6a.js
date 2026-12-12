@@ -94,7 +94,7 @@ function m61(host) {
       <div class="pick"><label for="m61t">or type a concentration (M)</label><input id="m61t" type="text" inputmode="decimal" size="9" autocomplete="off"><button type="button" class="btn2 sm ghost" id="m61go">Set</button></div>
       <div class="pick"><button type="button" class="btn2" id="m61dil">Dilute ×10</button><button type="button" class="btn2 ghost" id="m61con">Concentrate ×10</button><button type="button" class="btn2 sm ghost" id="m61reset">Clear the steps</button></div>
       <div id="m61p" class="m53-w" aria-live="polite"></div>
-      <svg id="m61s" viewBox="0 0 520 150" role="img" aria-labelledby="m61st"><title id="m61st">pH scale</title><g id="m61g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m61s" viewBox="0 0 520 150" role="img" aria-labelledby="m61st"><title id="m61st">pH scale</title><g id="m61g" ${SVGT}></g></svg></div>
       <div id="m61r" class="gb-read" aria-live="polite"></div>
       <div id="m61w" class="gs-warn" aria-live="polite"></div>
       <p class="lab">Temperature (25 °C uses the book’s Kw; the others are the College extension, with evaluated IAPWS values)</p>${chips('md', MODES.map(m => m.label), 0, 'Temperature and value of Kw')}
@@ -243,7 +243,7 @@ function m62(host) {
   const $ = shell(host, { label: 'acid–base strength ladder', title: 'Acids and their conjugate bases on one ladder',
     sub: 'Each acid sits at its pKa; its conjugate base sits level with it on the pKb scale, which runs the other way. Select a pair, or rank three acids before checking.',
     body: `${chips('vw', VIEWS, 0, 'View')}
-      <svg id="m62s" viewBox="0 0 520 430" role="img" aria-labelledby="m62st"><title id="m62st">Strength ladder</title><g id="m62g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m62s" viewBox="0 0 520 430" role="img" aria-labelledby="m62st"><title id="m62st">Strength ladder</title><g id="m62g" ${SVGT}></g></svg></div>
       <div class="pick"><label for="m62sel">Pair</label><select id="m62sel">${RUNGS.map((r, i) => `<option value="${i}">${esc(lab(r.acid))} / ${esc(lab(r.base))}</option>`).join('')}</select></div>
       <div id="m62d" class="m53-w" aria-live="polite"></div>
       <div id="m62v"></div>

@@ -287,7 +287,7 @@ function m413(host) {
         <fieldset class="sb-end"><legend>Find</legend><label>Substance <select id="sbBs"></select></label><label>As <select id="sbBk"></select></label>
           <div class="sb-in" id="sbBin"></div></fieldset>
       </div>
-      <svg viewBox="0 0 520 200" role="img" aria-labelledby="sbT"><title id="sbT">A bridge of four piers: the given quantity, moles given, moles wanted, the wanted quantity</title><g id="sbG" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 200" role="img" aria-labelledby="sbT"><title id="sbT">A bridge of four piers: the given quantity, moles given, moles wanted, the wanted quantity</title><g id="sbG" ${SVGT}></g></svg></div>
       <div aria-live="polite" id="sbOut"></div>
       <p class="sb-note" id="sbShort"></p>` });
   const inputs = (id, kind, end) => {   // the measurements each kind of pier needs
@@ -754,7 +754,7 @@ function m416(host) {
     for (let i = 0; i <= 4; i++) { const p = Pmax * i / 4; s += `<path d="M${X(p)} ${B}v5" stroke="currentColor"/><text x="${X(p)}" y="${B + 22}" text-anchor="${i === 4 ? 'end' : 'middle'}" font-size="17">${p}</text>`; }
     const zt = []; for (let z = Math.ceil(zmin * 5) / 5; z <= zmax + 1e-9; z += 0.2) zt.push(Number(z.toFixed(1)));
     for (const z of zt.filter((_, i) => zt.length < 8 || i % 2 === 0)) s += `<path d="M${PL - 5} ${Y(z)}h5" stroke="currentColor"/><text x="${PL - 8}" y="${Y(z) + 5}" text-anchor="end" font-size="16">${z.toFixed(1)}</text>`;
-    s += `<text x="${(PL + PR) / 2}" y="${B + 46}" text-anchor="middle" font-size="17">pressure, P (atm)</text><text transform="translate(16 ${PT + H / 2}) rotate(-90)" text-anchor="middle" font-size="17">Z = PV ÷ (nRT)</text>`;
+    s += `<text x="${(PL + PR) / 2}" y="${B + 46}" text-anchor="middle" font-size="17">pressure, P (atm)</text><text transform="translate(19 ${PT + H / 2}) rotate(-90)" text-anchor="middle" font-size="17">Z = PV ÷ (nRT)</text>`;
     const line = (pts, attrs) => { let d = '', prev = null; for (const p of pts) { d += `${prev && prev.phase !== p.phase ? 'M' : (d ? 'L' : 'M')}${X(p.P).toFixed(1)} ${Y(p.Z).toFixed(1)}`; prev = p; } return `<path d="${d}" fill="none" ${attrs}/>`; };
     for (const o of others) s += line(o.c, 'stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45"') + (() => { const l = o.c.at(-1); return `<text x="${X(l.P) - 4}" y="${Y(l.Z) - 4}" text-anchor="end" font-size="13" fill-opacity="0.7">${o.x.f}</text>`; })();
     // metastable branches dashed, the mechanically unstable middle dotted: parts of the isotherm, never equilibrium states

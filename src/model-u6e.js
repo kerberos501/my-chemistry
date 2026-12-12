@@ -122,7 +122,7 @@ function mountLab(host, lesson) {
     body: `<div id="m66m"></div><div id="m66s"></div><div id="m66c"></div>
       <div id="m66p" class="m53-w" aria-live="polite"></div>
       <div id="m66r"></div>
-      <svg id="m66g" viewBox="0 0 520 170" role="img" aria-labelledby="m66gt"><title id="m66gt">Solubility display</title><defs><pattern id="m66h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="currentColor" stroke-width="1.1" opacity="0.5"/></pattern></defs><g id="m66gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m66g" viewBox="0 0 520 170" role="img" aria-labelledby="m66gt"><title id="m66gt">Solubility display</title><defs><pattern id="m66h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="currentColor" stroke-width="1.1" opacity="0.5"/></pattern></defs><g id="m66gg" ${SVGT}></g></svg></div>
       <p id="m66live" class="aside" aria-live="polite"></p>
       <details class="gb-assume"><summary>The numbers as a table</summary><div class="scroll" id="m66d"></div></details>
       <details class="gb-assume"><summary>What the model assumes</summary><ul>

@@ -80,7 +80,7 @@ function m31(host) {
   const sel = (id, cur) => `<select id="${id}">${els.map(e => `<option value="${e}"${e === cur ? ' selected' : ''}>${e} (${EN[e].toFixed(1)})</option>`).join('')}</select>`;
   const $ = shell(host, { label: 'electronegativity and bond type', title: 'Who pulls harder?', sub: 'Choose two atoms. The number beside each is its electronegativity: its pull on shared electrons.',
     body: `<div class="pick"><label>Left atom ${sel('m31a', a)}</label><label>Right atom ${sel('m31b', b)}</label></div>
-      <svg viewBox="0 0 520 200" role="img" aria-labelledby="m31t"><title id="m31t">Two atoms and the pair of electrons between them, above a scale of electronegativity difference</title><g id="m31g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 200" role="img" aria-labelledby="m31t"><title id="m31t">Two atoms and the pair of electrons between them, above a scale of electronegativity difference</title><g id="m31g" ${SVGT}></g></svg></div>
       <p class="margin" id="m31e" aria-live="polite"></p>` });
   const draw = () => {
     // The drawing shows the actual bonding; the dot on the scale shows what ΔEN alone predicts.
@@ -140,7 +140,7 @@ function m32(host) {
   let m = 0, step = 1;
   const $ = shell(host, { label: 'Lewis structures', title: 'Five steps to a Lewis structure', sub: 'Step through the method. The counter shows how many valence electrons are still to be placed.',
     body: `${chips('m', LW.map(x => x.f), 0, 'Molecule')}
-      <svg viewBox="0 0 520 170" role="img" aria-labelledby="m32t"><title id="m32t">The Lewis structure as built so far, beside a count of the electrons used</title><g id="m32g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 170" role="img" aria-labelledby="m32t"><title id="m32t">The Lewis structure as built so far, beside a count of the electrons used</title><g id="m32g" ${SVGT}></g></svg></div>
       <p style="margin:6px 0"><button type="button" class="btn2 ghost sm" id="m32p">‹ Back</button> <button type="button" class="btn2 sm" id="m32n">Next step ›</button></p><p class="margin" id="m32e" aria-live="polite"></p>` });
   const draw = () => {
     const s = LW[m], { T, nb, outer, onC, around, multi } = lewisSteps(s), single = s.bonds.map(b => [b[0], b[1], 1]);
@@ -208,9 +208,9 @@ const half = v => (Number.isInteger(v) ? sg(v) : `${v < 0 ? '−' : '+'}${Math.a
 export function resonanceChargesHtml() {   // A9.5: the table's charges in parentheses (owner request); drawings keep plain labels
   const { contributors: [c], hybrid } = resonanceCharges();
   return `<details class="m33-fc"><summary>Show formal charges</summary>
-      <table class="tally"><caption class="sr">Formal charges in either resonance contributor of nitrite</caption>
+      <div class="scroll"><table class="tally"><caption class="sr">Formal charges in either resonance contributor of nitrite</caption>
       <thead><tr><th scope="col">Atom</th><th scope="col">Formal charge in either contributor</th></tr></thead>
-      <tbody><tr><th scope="row">Nitrogen</th><td>(${sg(c.N)})</td></tr><tr><th scope="row">Double-bonded oxygen</th><td>(${sg(c.double)})</td></tr><tr><th scope="row">Single-bonded oxygen</th><td>(${sg(c.single)})</td></tr><tr><th scope="row">Total</th><td>(${sg(c.total)})</td></tr></tbody></table>
+      <tbody><tr><th scope="row">Nitrogen</th><td>(${sg(c.N)})</td></tr><tr><th scope="row">Double-bonded oxygen</th><td>(${sg(c.double)})</td></tr><tr><th scope="row">Single-bonded oxygen</th><td>(${sg(c.single)})</td></tr><tr><th scope="row">Total</th><td>(${sg(c.total)})</td></tr></tbody></table></div>
       <p>These are whole numbers because each contributor is one drawing: formal charge = valence electrons − non-bonding electrons − bonds, and the charges add up to −1, the charge on the ion. In the hybrid, each oxygen is the double-bonded one in one contributor and the single-bonded one in the other, so the drawing shows the average, (0 + (−1)) ÷ 2 = ${half(hybrid.O[0])} on each oxygen; nitrogen stays ${half(hybrid.N)} and the total is still ${half(hybrid.total)}. The −½ is a way of showing that the charge is shared equally, not a measured charge. Partial atomic charges estimated from experiment or from calculations are a different quantity: their values depend on the method used, and they need not equal 0, −1 or −½.</p></details>`;
 }
 export const RESONANCE_TEXT = 'Contributor 1: a double bond to the left oxygen and a single bond to the right oxygen, which carries the −1 formal charge. Contributor 2: the same with the two oxygens swapped. The double-headed arrow joins two drawings of one ion; it is not a reaction or an equilibrium. Hybrid, the real ion: two identical N–O bonds of order 1½, with the charge shared, −½ on each oxygen.';
@@ -218,8 +218,8 @@ function m33(host) {
   let k = 0;
   const $ = shell(host, { label: 'formal charge', title: 'Charge each atom its share', sub: 'Formal charge compares the electrons an atom brought with the electrons it is credited with in the drawing.',
     body: `${chips('k', FCS.map(x => x.name), 0, 'Structure')}
-      <svg viewBox="0 0 520 120" role="img" aria-labelledby="m33t"><title id="m33t">A Lewis structure with the formal charge written beside each atom</title><g id="m33g" ${SVGT}></g></svg>
-      <table class="tally" id="m33tb"></table><p class="margin" id="m33e" aria-live="polite"></p>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 120" role="img" aria-labelledby="m33t"><title id="m33t">A Lewis structure with the formal charge written beside each atom</title><g id="m33g" ${SVGT}></g></svg></div>
+      <div class="scroll"><table class="tally" id="m33tb"></table></div><p class="margin" id="m33e" aria-live="polite"></p>
       <figure class="m33-res" id="m33r" hidden><svg viewBox="0 0 668 136" role="img" aria-labelledby="m33rt m33rd"><title id="m33rt">The two resonance contributors of nitrite joined by a double-headed arrow, and the hybrid</title><desc id="m33rd">${esc(RESONANCE_TEXT)}</desc><g ${SVGT}>${resonancePanel()}</g></svg>
         <figcaption>Resonance: two contributors joined by ↔, and the hybrid. Neither contributor exists on its own; the ion is always the hybrid.</figcaption>${resonanceChargesHtml()}</figure>` });
   const draw = () => {
@@ -253,7 +253,7 @@ function m34(host) {
   let k = 0;
   const $ = shell(host, { label: 'octet exceptions', title: 'Count around the center', sub: 'Each bond puts two electrons around the central atom; so does each lone pair on it.',
     body: `${chips('k', OCT.map(x => x.f), 0, 'Molecule')}
-      <svg viewBox="0 0 520 170" role="img" aria-labelledby="m34t"><title id="m34t">A Lewis structure beside a count of the electrons around its central atom</title><g id="m34g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 170" role="img" aria-labelledby="m34t"><title id="m34t">A Lewis structure beside a count of the electrons around its central atom</title><g id="m34g" ${SVGT}></g></svg></div>
       <p class="margin" id="m34e" aria-live="polite"></p>` });
   const draw = () => {
     const s = OCT[k], { bonds, nb, n } = aroundCentral(s);
@@ -284,7 +284,7 @@ function m35(host) {
   const $ = shell(host, { label: 'molecular shape', title: 'Domains push apart; atoms show the shape', sub: 'Choose the number of electron domains on the central atom, then turn some of them into lone pairs.',
     body: `${chips('d', ['2 domains', '3', '4', '5', '6'], 2, 'Electron domains')}
       <div class="pick"><span>Lone pairs on the central atom <span class="stepper"><button type="button" id="m35m" aria-label="One fewer lone pair">−</button><output id="m35l"></output><button type="button" id="m35p" aria-label="One more lone pair">+</button></span></span></div>
-      <svg viewBox="0 0 520 200" role="img" aria-labelledby="m35t"><title id="m35t">A central atom with its bonded atoms and lone pairs arranged in three dimensions</title><g id="m35g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 200" role="img" aria-labelledby="m35t"><title id="m35t">A central atom with its bonded atoms and lone pairs arranged in three dimensions</title><g id="m35g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m35a', 'Turn it', 0, 628, 1, 60, 'turn')}</div><p class="margin" id="m35e" aria-live="polite"></p>` });
   const draw = () => {
     const max = dom === 5 ? 3 : dom - 2 > 2 ? 2 : dom - 2; lp = Math.min(lp, max);
@@ -337,7 +337,7 @@ function m36(host) {
   let k = 1, ang = 0.5;
   const $ = shell(host, { label: 'bond dipoles', title: 'Do the arrows cancel?', sub: 'Each red arrow points along a polar bond toward the atom that pulls harder. The thick arrow is their sum.',
     body: `${chips('k', POL.map(x => x.f), k, 'Molecule')}
-      <svg viewBox="0 0 520 200" role="img" aria-labelledby="m36t"><title id="m36t">A molecule with an arrow on each polar bond and one arrow for the total</title><g id="m36g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 200" role="img" aria-labelledby="m36t"><title id="m36t">A molecule with an arrow on each polar bond and one arrow for the total</title><g id="m36g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m36a', 'Turn it', 0, 628, 1, 50, 'turn')}</div><p class="margin" id="m36e" aria-live="polite"></p>` });
   const draw = () => {
     const s = POL[k], P = s.atoms.map(a => proj(a.p, ang, 150, 100, 62));
@@ -368,7 +368,7 @@ function m37(host) {
   let dom = 4, ang = 0.6;
   const $ = shell(host, { label: 'hybridization', title: 'Mix as many orbitals as there are domains', sub: 'Count the electron domains on the atom (lone pairs count). That many atomic orbitals mix into that many identical hybrids.',
     body: `${chips('d', ['2 domains', '3', '4', '5', '6'], 2, 'Electron domains')}
-      <svg viewBox="0 0 520 200" role="img" aria-labelledby="m37t"><title id="m37t">Atomic orbitals being mixed, and the hybrid orbitals that result, pointing to the corners of a shape</title><g id="m37g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 200" role="img" aria-labelledby="m37t"><title id="m37t">Atomic orbitals being mixed, and the hybrid orbitals that result, pointing to the corners of a shape</title><g id="m37g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m37a', 'Turn it', 0, 628, 1, 60, 'turn')}</div><p class="margin" id="m37e" aria-live="polite"></p>` });
   const draw = () => {
     const [name, angle, exs] = HYB[dom], src = ['s', 'p', 'p', 'p', 'd', 'd'];

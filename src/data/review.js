@@ -993,7 +993,7 @@ const part9 = {
       ], a: 0,
       steps: [
         'Count valence electrons: 3 + 3 = 6. The first 4 fill (σ2s)² (σ*2s)².',
-        'In the B₂–N₂ group, strong 2s–2p mixing pushes σ2p above the degenerate π2p level. The remaining 2 electrons half-fill the two π2p orbitals with parallel spins (↑, ↑ or ↓, ↓), giving bond order (4 − 2) / 2 = 1 and 2 unpaired electrons.',
+        'In the B₂–N₂ group, strong 2s–2p mixing pushes σ2p above the degenerate π2p level. The remaining 2 electrons half-fill the two π2p orbitals with parallel spins (↿, ↿ or ⇂, ⇂), giving bond order (4 − 2) / 2 = 1 and 2 unpaired electrons.',
         'Why not the others: putting σ2p below π2p would pair both electrons in σ2p (0 unpaired, contradicting experiment); B₂ has only 6 valence electrons so π*2p is empty; σ2s and σ*2s fill completely before 2p levels.',
       ],
       key: 'B₂ (6 val e⁻, s–p mixed): (σ2s)² (σ*2s)² (π2p)² → BO = 1, 2 unpaired.' },
@@ -1019,7 +1019,7 @@ const part9 = {
       steps: [
         'Count O₂ valence electrons: 6 + 6 = 12. In the O₂–F₂ ordering, σ2p lies below π2p because the larger 2s–2p energy gap weakens s–p mixing.',
         'Fill bottom-up: (σ2s)² (σ*2s)² (σ2p)² (π2p)⁴ uses 10 electrons. The remaining 2 electrons enter the degenerate antibonding π*2p pair.',
-        'By Hund’s rule, those 2 electrons occupy the two separate π*2p orbitals with parallel spins (↑, ↑ or ↓, ↓), giving 2 unpaired electrons (paramagnetic) and BO = (8 − 4) / 2 = 2.',
+        'By Hund’s rule, those 2 electrons occupy the two separate π*2p orbitals with parallel spins (↿, ↿ or ⇂, ⇂), giving 2 unpaired electrons (paramagnetic) and BO = (8 − 4) / 2 = 2.',
         'Why not the others: O₂ has 12 (not 11) valence electrons; π2p is completely filled with 4 electrons below π*2p and σ*2p; opposite spins in separate orbitals would not produce a net paramagnetic triplet state.',
       ],
       key: 'O₂ places its last two valence electrons unpaired in degenerate π*2p: BO = 2, paramagnetic.' },
@@ -1070,7 +1070,112 @@ const part9 = {
   ],
 };
 
-export const REVIEWS = [exam1, exam2, part3, part4, part5, part6, part7, part8, part9];
+const part10 = {
+  id: 'review-10', unit: 'u10', title: 'Part 10 Review',
+  sub: '8 questions · about 20 minutes. Replicates, reporting, and propagating uncertainty (10.1), calibration lines and residuals (10.2), and concentration units and density (10.3). All questions are College Chemistry I material; data marked synthetic were made up for teaching.',
+  questions: [
+    { n: 1, min: 2, lesson: '10.1', ext: true,
+      q: 'Synthetic data. Analyst P reports four results of 4.81, 4.82, 4.80, 4.81 mg for a sample whose accepted content is 5.00 mg. Analyst Q reports 4.90, 5.12, 4.95, 5.05 mg. Which description is correct?',
+      opts: [
+        'P is precise but inaccurate (systematic error); Q is accurate on average but imprecise (random error)',
+        'P is accurate because the results agree closely with each other',
+        'Q is precise because its mean is near 5.00 mg',
+        'Both have only random error, because both sets scatter',
+      ], a: 0,
+      steps: [
+        'P’s results span only 0.02 mg (precise), but their mean, 4.81 mg, is 0.19 mg below 5.00 mg: every result is shifted the same way, a systematic error.',
+        'Q’s mean is 5.005 mg (accurate on average), but its results span 0.22 mg: random error dominates.',
+        'Why not the others: agreement among results is precision, not accuracy; a mean near the accepted value is accuracy, not precision; a shift shared by every result is systematic, not random.',
+      ],
+      key: 'Precision is agreement among results; accuracy is agreement of the mean with the accepted value.' },
+    { n: 2, min: 3, lesson: '10.1', ext: true,
+      q: 'Synthetic data. Four titration volumes are 22.31, 22.36, 22.33, and 22.28 mL. Using the 1-significant-figure rule for uncertainty, how should the mean be reported with its standard uncertainty?',
+      opts: ['22.32 ± 0.02 mL', '22.32 ± 0.03 mL', '22.3 ± 0.03 mL', '22.3200 ± 0.0168 mL'], a: 0,
+      val: 0.02, sf: 1, calc: () => { const v = [22.31, 22.36, 22.33, 22.28], m = v.reduce((a, x) => a + x, 0) / 4; return Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / 3) / 2; },
+      steps: [
+        'Mean = 89.28 ÷ 4 = 22.320 mL. Deviations −0.01, +0.04, +0.01, −0.04 mL; Σ(deviation²) = 0.0034 mL²; s = $\\sqrt{0.0034 \\div 3}$ = 0.0337 mL (spread of single results).',
+        'Standard uncertainty of the mean = s ÷ $\\sqrt{4}$ = 0.0168 mL → 0.02 mL by the 1-figure rule, so the mean is rounded to two decimal places: 22.32 ± 0.02 mL. (By the leading-1 convention it would be 22.320 ± 0.017 mL.)',
+        'Why not the others: ± 0.03 mL is s, the spread of one result, not the uncertainty of the mean; 22.3 does not end at the uncertainty’s decimal place; an unrounded uncertainty is not a report.',
+      ],
+      key: 'Report the mean with $s/\\sqrt{n}$, rounded to 1 significant figure, and round the mean to the same place.' },
+    { n: 3, min: 3, lesson: '10.1', ext: true,
+      q: 'A student dissolves 0.5844 ± 0.0002 g NaCl (58.44 g mol⁻¹) and makes it up to 100.00 ± 0.08 mL (standard uncertainties, uncorrelated; ignore the uncertainty of the molar mass). What is the molarity with its standard uncertainty?',
+      opts: ['0.10000 ± 0.00009 M', '0.1000 ± 0.0001 M from significant figures alone', '0.10000 ± 0.00011 M from adding the relative uncertainties', '0.100 ± 0.001 M'], a: 0,
+      val: 0.00009, sf: 1, calc: () => (0.5844 / 58.44 / 0.10000) * Math.sqrt((0.0002 / 0.5844) ** 2 + (0.08 / 100.00) ** 2),
+      steps: [
+        'M = (0.5844 ÷ 58.44) mol ÷ 0.10000 L = 0.10000 M.',
+        'Relative uncertainties: 0.0002 ÷ 0.5844 = 0.000342 and 0.08 ÷ 100.00 = 0.00080. In quadrature: $\\sqrt{0.000342² + 0.00080²}$ = 0.000870.',
+        'u(M) = 0.10000 × 0.000870 = 0.0000870 M → 0.00009 M, so M = 0.10000 ± 0.00009 M.',
+        'Why not the others: significant figures alone give no explicit uncertainty; adding relative uncertainties directly (0.00114) is a worst-case bound; ± 0.001 M is ten times too large.',
+      ],
+      key: 'For a quotient, add the relative standard uncertainties in quadrature.' },
+    { n: 4, min: 2, lesson: '10.2', ext: true,
+      q: 'A calibration of absorbance (unitless) against concentration in mg L⁻¹ gives A = (0.1954 L mg⁻¹)c + 0.0188. What do the slope and intercept mean?',
+      opts: [
+        'The slope is the absorbance change per mg L⁻¹ (sensitivity); the intercept is the absorbance at zero concentration, such as an unsubtracted blank',
+        'The slope is a concentration and the intercept is a molar absorptivity',
+        'The intercept is the lowest concentration the method can detect, in mg L⁻¹',
+        'Both are unitless because absorbance is unitless',
+      ], a: 0,
+      steps: [
+        'Slope = ΔA ÷ Δc, with units of 1 ÷ (mg L⁻¹) = L mg⁻¹: the sensitivity of the method.',
+        'Intercept = A at c = 0, unitless like A: often an absorbance from the reagents or the cell that the blank did not remove.',
+        'Why not the others: the slope converts concentration into absorbance, so it is not a concentration; an intercept is a signal, not a concentration or a detection limit; the slope carries units of inverse concentration.',
+      ],
+      key: 'Slope: signal per concentration. Intercept: signal at zero concentration.' },
+    { n: 5, min: 3, lesson: '10.2', ext: true,
+      q: 'Synthetic data. Seven absorbance standards from 1.00 to 10.00 mg L⁻¹ give a free least-squares line with R² = 0.9895. The residuals, in order of concentration, are −0.059, −0.026, +0.009, +0.042, +0.074, +0.033, −0.071. What should the analyst conclude and do?',
+      opts: [
+        'The response curves at high absorbance; use only the linear range and dilute samples into it',
+        'The line is excellent because R² is above 0.98',
+        'One standard is faulty; delete the 10.00 mg L⁻¹ point and keep the rest',
+        'Refit the line through the origin to remove the pattern',
+      ], a: 0,
+      steps: [
+        'The residuals are negative at both ends and positive in the middle: an arch, the signature of curvature, not of random scatter.',
+        'At high absorbance the Beer–Lambert response bends below a straight line (lesson 2.7). Calibrate only over the range where the residuals show no pattern, and dilute samples into it.',
+        'Why not the others: R² can exceed 0.98 for curved data; the pattern runs across several standards, so it is not one faulty point; forcing the origin changes the slope but cannot straighten a curve.',
+      ],
+      key: 'An arch in the residuals means curvature, whatever R² says.' },
+    { n: 6, min: 3, lesson: '10.2', ext: true,
+      q: 'A calibration line over 0.50–6.00 mg L⁻¹ is A = (0.2010 L mg⁻¹)c + 0.0120. A sample diluted from 10.00 mL to 50.00 mL gives A = 0.6150. What is the concentration of the original sample?',
+      opts: ['15.0 mg L⁻¹', '3.00 mg L⁻¹', '15.3 mg L⁻¹', '0.600 mg L⁻¹'], a: 0,
+      val: 15.0, sf: 3, calc: () => ((0.6150 - 0.0120) / 0.2010) * (50.00 / 10.00),
+      steps: [
+        'Diluted solution: c = (0.6150 − 0.0120) ÷ 0.2010 = 3.000 mg L⁻¹, inside 0.50–6.00 mg L⁻¹ (interpolation).',
+        'Dilution factor = 50.00 ÷ 10.00 = 5.000; original = 3.000 × 5.000 = 15.0 mg L⁻¹.',
+        'Why not the others: 3.00 mg L⁻¹ omits the dilution; 15.3 mg L⁻¹ ignores the intercept at the same slope (0.6150 ÷ 0.2010 × 5); 0.600 mg L⁻¹ divides by the dilution factor instead of multiplying.',
+      ],
+      key: 'Subtract b, divide by m, check the range, then multiply by the dilution factor.' },
+    { n: 7, min: 2, lesson: '10.3', ext: true,
+      q: 'Which statement about density in concentration work is correct?',
+      opts: [
+        'Converting between molarity and mass percent, molality, or mole fraction needs the solution’s density; Π = iMRT with a given molarity needs no density',
+        'Every conversion between concentration units needs the density',
+        'Converting mass percent to molality needs the density of the solution',
+        'The density of pure water can be used for any aqueous solution',
+      ], a: 0,
+      steps: [
+        'Mass percent, molality, and mole fraction are built from masses and amounts, so they interconvert with molar masses alone.',
+        'Molarity has a volume of solution in its denominator; only the solution’s density turns a mass of solution into its volume. If M is given and used directly, as in Π = iMRT, no density is needed.',
+        'Why not the others: mass-based conversions need no density; mass percent to molality uses a 100 g basis and molar masses; a concentrated solution’s density differs from water’s (10.0% NaCl is 1.0707 g mL⁻¹ at 20 °C).',
+      ],
+      key: 'Density is needed only to cross between molarity and the mass-based units.' },
+    { n: 8, min: 3, lesson: '10.3', ext: true,
+      q: 'Aqueous NaCl (58.44 g mol⁻¹) is 10.0% NaCl by mass, with a measured density of 1.0707 g mL⁻¹ at 20 °C. What are its molality and molarity?',
+      opts: ['1.90 mol kg⁻¹ and 1.83 M', '1.83 mol kg⁻¹ and 1.90 M', '1.71 mol kg⁻¹ and 1.71 M', '1.90 mol kg⁻¹ and 1.90 M'], a: 0,
+      val: 1.83, sf: 3, calc: () => (10.0 / 58.44) / (100.0 / 1.0707 / 1000),
+      steps: [
+        'Basis 100.0 g of solution: 10.0 g NaCl = 0.17112 mol, and 90.0 g water.',
+        'Molality = 0.17112 mol ÷ 0.0900 kg = 1.901 mol kg⁻¹ → 1.90 mol kg⁻¹ (no density needed).',
+        'Volume of solution = 100.0 g ÷ 1.0707 g mL⁻¹ = 93.40 mL; molarity = 0.17112 mol ÷ 0.09340 L = 1.832 M → 1.83 M (density needed).',
+        'Why not the others: the values are swapped in the second option; 1.71 uses the mass of solution, not of solvent, and ignores the density; molality and molarity are not equal here.',
+      ],
+      key: 'Molality from the mass of solvent; molarity from the volume of solution via its density.' },
+  ],
+};
+
+export const REVIEWS = [exam1, exam2, part3, part4, part5, part6, part7, part8, part9, part10];
 export const reviewById = Object.fromEntries(REVIEWS.map(r => [r.id, r]));
 export const reviewForUnit = Object.fromEntries(REVIEWS.map(r => [r.unit, r]));
 /** The review questions that practise one lesson. */

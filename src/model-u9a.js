@@ -7,16 +7,34 @@
 //      and heteronuclear CO, supporting both 2p orderings (s–p mixed vs. unmixed), keyboard-operable orbital slots,
 //      equivalent degenerate-orbital checking, valence e− / bond order / unpaired count / magnetism / HOMO–LUMO readout,
 //      an accessible data table, and labeled print-ready SVG diagrams.
-import { esc, shell, chips, onChips, dataTable, putTable, SVGT } from './model-kit.js';
+import { esc, shell, chips, onChips, putTable, SVGT } from './model-kit.js';
+import { rich } from './math.js';
 import {
   OVERLAP_CASES, ORDERINGS, MOLECULES, moleculeById,
-  SLOT_ARROWS, nextSlotState, speciesLabel, valenceElectrons,
+  SLOT_ARROWS, moHarpoon, nextSlotState, speciesLabel, valenceElectrons,
   levelsFor, emptyOccupancy, groundState, analyseOccupancy, checkDiagram,
 } from './mo.js';
 
 const CHARGE_LABEL = c => (c === 0 ? '0 (neutral)' : c > 0 ? `+${c}` : `−${Math.abs(c)}`);
 const ORDER_CHOICES = ['mixed', 'unmixed'];
 const fmtBO = x => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+
+/** Renders single-barbed mirrored SVG harpoon paths matching Lesson 2.10 (up = barb left, down = barb right). */
+function harpoonPaths(st, cx, yMid, color, dx = 4) {
+  const attr = `fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+  if (st === 'up') return `<path class="harpoon up" d="${moHarpoon(cx, yMid, true)}" ${attr}/>`;
+  if (st === 'down') return `<path class="harpoon down" d="${moHarpoon(cx, yMid, false)}" ${attr}/>`;
+  if (st === 'pair') {
+    return `<path class="harpoon up" d="${moHarpoon(cx - dx, yMid, true)}" ${attr}/>`
+      + `<path class="harpoon down" d="${moHarpoon(cx + dx, yMid, false)}" ${attr}/>`;
+  }
+  return '';
+}
+
+function slotMarkHtml(st) {
+  if (st === 'empty') return '·';
+  return `<svg class="mo-harp-icon" viewBox="0 0 28 24" width="28" height="24" aria-hidden="true">${harpoonPaths(st, 14, 12, 'currentColor', 4.5)}</svg>`;
+}
 
 /** Draws one orbital lobe with fill pattern + explicit phase sign (+ or −) so phase never depends on color alone. */
 function phaseCircle(cx, cy, r, phase, labelOffsetY = 0) {
@@ -51,7 +69,7 @@ function overlapSvg(caseIdx, inPhase) {
   g += `<text x="417" y="22" font-size="10.5">nodal plane</text>`;
 
   // Section labels
-  g += `<text x="16" y="49" font-size="11" font-weight="600">1. Separated atomic orbitals (${esc(c.label)})</text>`;
+  g += `<text x="16" y="49" font-size="11" font-weight="600">1. Separated atomic orbitals (${aoPairSvg(c)})</text>`;
   g += `<text x="260" y="90" text-anchor="middle" font-size="15" font-weight="700">${inPhase ? '+' : '−'}</text>`;
   g += `<text x="16" y="148" font-size="11" font-weight="600">2. Combined molecular orbital: ${esc(info.name)}</text>`;
 
@@ -181,9 +199,8 @@ function diagramSvg(molId, charge, orderingId, occ, analysis) {
     slotXs.forEach((sx, k) => {
       const st = lv.states[k];
       g += `<line x1="${sx - 20}" y1="${y}" x2="${sx + 20}" y2="${y}" stroke="${barColor}" stroke-width="${isHomo || isLumo ? 2.6 : 1.9}"/>`;
-      const arrow = SLOT_ARROWS[st];
-      if (arrow) {
-        g += `<text x="${sx}" y="${y - 5}" text-anchor="middle" font-size="15" font-weight="700" fill="${barColor}">${arrow}</text>`;
+      if (st !== 'empty') {
+        g += harpoonPaths(st, sx, y - 13, barColor, 4);
       }
     });
 
@@ -233,11 +250,11 @@ function mountMO(host, lesson) {
         <div id="m9ovc"></div>
         <div id="m9ovp"></div>
         <div id="m9ovpr" class="m53-w" aria-live="polite"></div>
-        <svg id="m9ovsvg" viewBox="0 0 520 264" role="img" aria-labelledby="m9ovt">
+        <div class="scroll fig-scroll"><svg id="m9ovsvg" viewBox="0 0 520 264" role="img" aria-labelledby="m9ovt">
           <title id="m9ovt">Orbital phase and overlap diagram</title>
           <defs><pattern id="m9hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1.4" opacity="0.55"/></pattern></defs>
           <g id="m9ovg" ${SVGT}></g>
-        </svg>
+        </svg></div>
         <div id="m9ovr" class="gb-read" aria-live="polite"></div>
         <div id="m9ovtab"></div>
       </div>
@@ -245,12 +262,12 @@ function mountMO(host, lesson) {
         <div id="m9mol"></div>
         <div id="m9chg"></div>
         <div id="m9ord"></div>
-        <svg id="m9svg" viewBox="0 0 520 338" role="img" aria-labelledby="m9t">
+        <div class="scroll fig-scroll"><svg id="m9svg" viewBox="0 0 520 338" role="img" aria-labelledby="m9t">
           <title id="m9t">Qualitative molecular orbital energy-level diagram</title>
           <g id="m9g" ${SVGT}></g>
-        </svg>
+        </svg></div>
         <div id="m9read" class="gb-read" aria-live="polite"></div>
-        <p class="lab">Place electrons (activate any orbital slot to cycle: empty → ↑ → ↓ → ↑↓ → empty)</p>
+        <p class="lab">${rich('Place electrons (activate any orbital slot to cycle: empty → ↿ → ⇂ → ↿⇂ → empty)')}</p>
         <div id="m9slots" class="mo-slots" role="group" aria-label="Molecular orbital electron slots"></div>
         <div class="pick">
           <button type="button" class="btn2" id="m9chk">Check my diagram</button>
@@ -270,7 +287,7 @@ function mountMO(host, lesson) {
 
   /* ---- Overlap & phase view (9.1) ---- */
   const renderOverlapControls = () => {
-    $('m9ovc').innerHTML = chips('oc', OVERLAP_CASES.map(x => x.label), ovCase, 'Atomic orbital pair');
+    $('m9ovc').innerHTML = chips('oc', OVERLAP_CASES.map(aoPairTex), ovCase, 'Atomic orbital pair');
     onChips(host, 'oc', i => { ovCase = i; ovPredicted = null; renderOverlap(); });
     $('m9ovp').innerHTML = chips('op', ['In-phase (bonding)', 'Out-of-phase (antibonding)'], ovInPhase ? 0 : 1, 'Phase combination');
     onChips(host, 'op', i => { ovInPhase = i === 0; ovPredicted = null; renderOverlap(); });
@@ -291,7 +308,7 @@ function mountMO(host, lesson) {
 
     // Quick predict-check prompt for node count
     if (ovPredicted === null) {
-      $('m9ovpr').innerHTML = `<p><b>Quick check:</b> For ${esc(c.label)} (${ovInPhase ? 'in-phase' : 'out-of-phase'}), does an internuclear nodal plane form between the two nuclei?</p>
+      $('m9ovpr').innerHTML = `<p><b>Quick check:</b> For ${rich(aoPairTex(c))} (${ovInPhase ? 'in-phase' : 'out-of-phase'}), does an internuclear nodal plane form between the two nuclei?</p>
         <div class="chips" role="group" aria-label="Node prediction"><button type="button" data-on="0">No (0 internuclear nodes)</button><button type="button" data-on="1">Yes (1 internuclear node)</button></div>`;
       host.querySelectorAll('[data-on]').forEach(b => b.addEventListener('click', () => {
         ovPredicted = Number(b.dataset.on);
@@ -302,14 +319,13 @@ function mountMO(host, lesson) {
       $('m9ovpr').innerHTML = `<p><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(info.name)} has <b>${info.internuclearNodes}</b> internuclear nodal plane${info.internuclearNodes === 1 ? '' : 's'} (${esc(info.summary)})</p>`;
     }
 
-    putTable($('m9ovtab'), dataTable(
-      'All six overlap combinations as a table',
-      ['AO pair', 'Phase', 'Resulting MO', 'Type', 'Internuclear nodes', 'Total nodal planes'],
-      OVERLAP_CASES.flatMap(x => [
-        [x.label, 'In-phase (+/+)', x.inPhase.name, x.inPhase.kind, String(x.inPhase.internuclearNodes), String(x.inPhase.totalNodalPlanes)],
-        [x.label, 'Out-of-phase (+/−)', x.outOfPhase.name, x.outOfPhase.kind, String(x.outOfPhase.internuclearNodes), String(x.outOfPhase.totalNodalPlanes)],
-      ])
-    ));
+    // The AO pair column is rendered as maths so its orbital subscripts (2p_z, 2p_x) match the lesson text;
+    // every other cell is plain text, escaped as in the shared model-kit dataTable.
+    const ovRows = OVERLAP_CASES.flatMap(x => [
+      [aoPairTex(x), 'In-phase (+/+)', x.inPhase.name, x.inPhase.kind, String(x.inPhase.internuclearNodes), String(x.inPhase.totalNodalPlanes)],
+      [aoPairTex(x), 'Out-of-phase (+/−)', x.outOfPhase.name, x.outOfPhase.kind, String(x.outOfPhase.internuclearNodes), String(x.outOfPhase.totalNodalPlanes)],
+    ]);
+    putTable($('m9ovtab'), `<details class="gb-assume"><summary>${esc('All six overlap combinations as a table')}</summary><div class="scroll"><table class="mx-tab mo-ov-tab"><thead><tr>${['AO pair', 'Phase', 'Resulting MO', 'Type', 'Internuclear nodes', 'Total nodal planes'].map(h => `<th scope="col">${rich(h)}</th>`).join('')}</tr></thead><tbody>${ovRows.map(r => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${rich(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div></details>`);
   };
 
   /* ---- MO Builder view (9.2 & 9.3) ---- */
@@ -389,12 +405,11 @@ function mountMO(host, lesson) {
         const btn = $(`m9s-${sid}`);
         if (!btn) return;
         const st = occ[sid] ?? 'empty';
-        const arr = SLOT_ARROWS[st] || '·';
         const subLabel = lv.slots === 2 ? `${lv.label} (${idx === 0 ? 'a' : 'b'})` : lv.label;
         const stateWords = st === 'empty' ? 'empty' : st === 'up' ? '1 electron (spin up)' : st === 'down' ? '1 electron (spin down)' : '2 paired electrons';
         btn.dataset.state = st;
         btn.setAttribute('aria-label', `${subLabel}, ${lv.kind}: ${stateWords}. Activate to cycle.`);
-        btn.querySelector('.mo-sl-arr').textContent = arr;
+        btn.querySelector('.mo-sl-arr').innerHTML = slotMarkHtml(st);
       });
     }
 
@@ -411,29 +426,28 @@ function mountMO(host, lesson) {
 
     $('m9fb').innerHTML = feedbackHtml;
 
-    // Accessible data table (always present for keyboard, screen readers, and print)
-    const rows = [...analysis.perLevel].reverse().map((lv, idx) => {
+    // Accessible data table (always present for keyboard, screen readers, and print; each orbital slot is rendered
+    // as its own subtle visual group instead of a vertical bar separator so degenerate pairs never look like an extra shaft)
+    const head = ['Orbital', 'Type', 'Slots placed', 'Placed e⁻', 'Ground state e⁻', 'Frontier role'];
+    const rows = [...analysis.perLevel].reverse().map(lv => {
       const expLv = expected.perLevel.find(e => e.id === lv.id);
       const role = [analysis.homo?.id === lv.id ? 'HOMO' : '', analysis.lumo?.id === lv.id ? 'LUMO' : ''].filter(Boolean).join(', ') || '—';
       return [
         lv.label,
         lv.kind,
-        lv.states.map(s => SLOT_ARROWS[s] || 'empty').join(' | '),
+        renderOccupancySlots(lv.states),
         `${lv.electrons} / ${lv.capacity}`,
         expLv ? `${expLv.electrons} / ${expLv.capacity}` : '—',
         role,
       ];
     });
-    putTable($('m9tab'), dataTable(
-      `MO occupancy table for ${label} (high energy to low)`,
-      ['Orbital', 'Type', 'Slots placed', 'Placed e⁻', 'Ground state e⁻', 'Frontier role'],
-      rows
-    ));
+    const moTableHtml = `<details class="gb-assume"><summary>${esc(`MO occupancy table for ${label} (high energy to low)`)}</summary><div class="scroll"><table class="mx-tab"><thead><tr>${head.map(h => `<th scope="col">${rich(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => (i ? `<td>${i === 2 ? c : esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+    putTable($('m9tab'), moTableHtml);
   };
 
   $('m9chk').addEventListener('click', () => {
     const res = checkDiagram(molId, charge, occ, orderingId);
-    feedbackHtml = `<p><b>${res.ok ? 'Check passed.' : 'Not yet.'}</b> ${esc(res.summary)} ${esc(res.details)}</p>`;
+    feedbackHtml = `<p><b>${res.ok ? 'Check passed.' : 'Not yet.'}</b> ${esc(res.summary)} ${rich(res.details)}</p>`;
     renderBuilder();
   });
   $('m9fill').addEventListener('click', () => {
@@ -467,6 +481,27 @@ function mountMO(host, lesson) {
   rebuildSlots();
   renderBuilder();
   syncTabs();
+}
+
+/** The atomic-orbital pair of an overlap case in the book's maths notation ($2p_z + 2p_z$ …); 2s needs none. */
+export const aoPairTex = c => c.labelTex ?? c.label;
+/** The same pair for an SVG text line: each AO subscript (z, x) as a lowered, smaller italic tspan. */
+export function aoPairSvg(c) {
+  const tex = aoPairTex(c);
+  return tex.replace(/\$([^$]*)\$/g, (_, m) => m.replace(/(\d)([a-z])_([a-z])/g, (_, n, l, sub) => `${n}<tspan font-style="italic">${l}</tspan><tspan font-style="italic" font-size="8" dy="2.5">${sub}</tspan><tspan dy="-2.5">\u200B</tspan>`))
+    .replace(/&(?!amp;|lt;|gt;)/g, '&amp;');
+}
+
+/** Renders orbital slot occupancies for the MO data table as visually distinct orbital groups (no vertical bar separator). */
+export function renderOccupancySlots(states) {
+  const slots = states.map(s => {
+    const st = s in SLOT_ARROWS ? s : 'empty';
+    const text = SLOT_ARROWS[st] || 'empty';
+    return `<span class="mo-occ-slot" data-state="${st}">${rich(text)}</span>`;
+  });
+  // The comma is real, in-flow text drawn transparent and the space after it is an ordinary space, so a copied or
+  // selected group reads "↿, ↿" on one line while the boxes alone carry the visual grouping.
+  return `<span class="mo-occ-group">${slots.join('<span class="mo-occ-sep">,</span> ')}</span>`;
 }
 
 export default {

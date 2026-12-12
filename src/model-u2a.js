@@ -29,7 +29,7 @@ export const firstLaw = (q, w) => q + w;
 function m21(host) {
   let q = 250, w = -90;
   const $ = shell(host, { label: 'heat and work', title: 'Heat and work: keep the books', sub: 'The gas in the cylinder is the system. Everything else is the surroundings. Arrows pointing into the gas are positive.',
-    body: `<svg viewBox="0 0 520 236" role="img" aria-labelledby="m21t"><title id="m21t">A gas under a piston, with arrows for heat and work, and bars for q, w and the change in energy</title><g id="m21g" ${SVGT}></g></svg>
+    body: `<div class="scroll fig-scroll"><svg viewBox="0 0 520 236" role="img" aria-labelledby="m21t"><title id="m21t">A gas under a piston, with arrows for heat and work, and bars for q, w and the change in energy</title><g id="m21g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m21q', 'Heat, q', -300, 300, 10, q)}${slider('m21w', 'Work, w', -300, 300, 10, w)}</div>
       <p class="margin" id="m21e" aria-live="polite"></p>
       <p class="challenge"><b>Challenge.</b> Make the gas absorb heat and expand, and still finish with exactly the energy it started with. <span id="m21d"></span></p>` });
@@ -65,7 +65,7 @@ function m22(host) {
   const pick = k => `<label>${k ? 'Right' : 'Left'} <select data-s="${k}">${MAT.map(([n, c], i) => `<option value="${i}"${i === sel[k] ? ' selected' : ''}>${n} (${c} J/(g·°C))</option>`).join('')}</select></label>`;
   const $ = shell(host, { label: 'specific heat', title: 'Same heat, different rise', sub: 'Both samples have the same mass, start at 20.0 °C and absorb the same heat.',
     body: `<div class="pick">${pick(0)}${pick(1)}</div>
-      <svg viewBox="0 0 520 216" role="img" aria-labelledby="m22t"><title id="m22t">Two samples on burners, each with a thermometer</title><g id="m22g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 216" role="img" aria-labelledby="m22t"><title id="m22t">Two samples on burners, each with a thermometer</title><g id="m22g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m22m', 'Mass of each', 10, 200, 5, m)}${slider('m22q', 'Heat added to each', 0, 5000, 50, q)}</div>
       <p class="margin" id="m22e" aria-live="polite"></p><div id="m22d"></div>` });
   const draw = () => {
@@ -107,7 +107,7 @@ function m23(host) {
   let k = 1, mm = 50, Tm = 95, mw = 100;
   const $ = shell(host, { label: 'calorimetry', title: 'Hot metal into cool water', sub: 'The water starts at 20.0 °C in an insulated cup. Watch the two temperatures meet.',
     body: `${chips('k', METAL.map(x => x[0]), k, 'Metal')}
-      <svg viewBox="0 0 520 226" role="img" aria-labelledby="m23t"><title id="m23t">Temperature against time for the metal and the water, and bars for the heat each one loses or gains</title><g id="m23g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 226" role="img" aria-labelledby="m23t"><title id="m23t">Temperature against time for the metal and the water, and bars for the heat each one loses or gains</title><g id="m23g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m23a', 'Mass of metal', 10, 100, 1, mm)}${slider('m23b', 'Metal starts at', 40, 100, 1, Tm)}${slider('m23c', 'Mass of water', 50, 200, 5, mw)}</div>
       <p class="margin" id="m23e" aria-live="polite"></p><div id="m23d"></div>` });
   const draw = () => {
@@ -149,7 +149,7 @@ function m24(host) {
   const MULT = [0.5, 1, 2];
   const $ = shell(host, { label: 'enthalpy diagram', title: 'Two shelves and the gap between them', sub: 'The height of each shelf is the enthalpy of what stands on it. ΔH is the step from reactants to products.',
     body: `${chips('r', ENTH.map(x => `${side(x.L)} → ${side(x.R)}`.replace(/\((s|l|g)\)/g, '')), 0, 'Reaction')}
-      <svg viewBox="0 0 520 252" role="img" aria-labelledby="m24t"><title id="m24t">An enthalpy diagram with a shelf for the reactants and a shelf for the products</title><g id="m24g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 252" role="img" aria-labelledby="m24t"><title id="m24t">An enthalpy diagram with a shelf for the reactants and a shelf for the products</title><g id="m24g" ${SVGT}></g></svg></div>
       <div class="pick"><button type="button" class="btn2 ghost sm" id="m24v">Reverse the equation</button>${chips('m', ['× ½', '× 1', '× 2'], 1, 'Multiply the equation')}</div>
       <p class="margin" id="m24e" aria-live="polite"></p>` });
   const draw = () => {
@@ -247,8 +247,8 @@ function m26(host) {
   let r = 0;
   const $ = shell(host, { label: 'enthalpies of formation', title: 'Measure everything from the elements', sub: 'Every element in its standard state sits at zero. A compound sits at its ΔH°f, above or below.',
     body: `${chips('r', FORM.map(x => `${side(x.L)} → ${side(x.R)}`), 0, 'Reaction')}
-      <svg viewBox="0 0 520 200" role="img" aria-labelledby="m26t"><title id="m26t">Total enthalpy of formation of the reactants and of the products, measured from the elements at zero</title><g id="m26g" ${SVGT}></g></svg>
-      <table class="tally" id="m26tb"></table><p class="margin" id="m26e" aria-live="polite"></p>` });
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 200" role="img" aria-labelledby="m26t"><title id="m26t">Total enthalpy of formation of the reactants and of the products, measured from the elements at zero</title><g id="m26g" ${SVGT}></g></svg></div>
+      <div class="scroll"><table class="tally" id="m26tb"></table></div><p class="margin" id="m26e" aria-live="polite"></p>` });
   const draw = () => {
     const x = FORM[r], { a, b, dH } = formationDH(x);
     const span = Math.max(60, Math.abs(a), Math.abs(b)), up = Math.max(0, a, b), dn = Math.max(0, -a, -b), S = 150 / Math.max(up + dn, span), y0 = 24 + up * S, y = v => y0 - v * S, col = dH < 0 ? HOT : COLD;
@@ -279,7 +279,7 @@ export const photon = nm => { const nu = cL / (nm * 1e-9); return { nu, E: hP * 
 function m27(host) {
   let nm = 532;
   const $ = shell(host, { label: 'light waves', title: 'Squeeze the wave', sub: 'All light travels at the same speed, so a shorter wavelength means more waves pass each second.',
-    body: `<svg viewBox="0 0 520 206" role="img" aria-labelledby="m27t"><title id="m27t">A light wave drawn above the spectrum, with its frequency and photon energy</title><g id="m27g" ${SVGT}></g></svg>
+    body: `<div class="scroll fig-scroll"><svg viewBox="0 0 520 206" role="img" aria-labelledby="m27t"><title id="m27t">A light wave drawn above the spectrum, with its frequency and photon energy</title><g id="m27g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m27l', 'Wavelength, λ', 100, 1000, 2, nm)}</div><p class="margin" id="m27e" aria-live="polite"></p>` });
   const strip = Array.from({ length: 75 }, (_, i) => { const w = 380 + i * 5; return `<rect x="${20 + (w - 100) / 900 * 480}" y="150" width="2.9" height="16" fill="${colourOf(w + 2)}"/>`; }).join('');
   const draw = () => {

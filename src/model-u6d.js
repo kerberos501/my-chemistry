@@ -133,7 +133,7 @@ function mountTitration(host) {
       <div id="m65p" class="m53-w" aria-live="polite"></div>
       <div class="ctrl">${slider('m65v', 'titrant added (mL)', 0, 40, DRIP, v)}</div>
       <div class="pick"><button type="button" class="btn2" id="m65drip">Drip 0.10 mL</button><button type="button" class="btn2 ghost" id="m65reset">Reset</button></div>
-      <svg id="m65g" viewBox="0 0 520 300" role="img" aria-labelledby="m65gt"><title id="m65gt">Titration curve</title><defs><pattern id="m65hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="currentColor" stroke-width="1.2" opacity="0.45"/></pattern></defs><g id="m65gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m65g" viewBox="0 0 520 300" role="img" aria-labelledby="m65gt"><title id="m65gt">Titration curve</title><defs><pattern id="m65hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="currentColor" stroke-width="1.2" opacity="0.45"/></pattern></defs><g id="m65gg" ${SVGT}></g></svg></div>
       <p id="m65live" class="aside" aria-live="polite"></p>
       <div id="m65r"></div>
       <div id="m65sp"></div>

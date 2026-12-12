@@ -68,7 +68,7 @@ function mount(host) {
       <div class="chips" role="group" aria-label="Views"><button type="button" id="m82prev">Previous view</button><button type="button" id="m82next">Next view</button>
         <button type="button" id="m82bridge" aria-pressed="true">Salt bridge in</button><button type="button" id="m82play" aria-pressed="false">Run the motion</button></div>
       <p id="m82v" class="m81-why"></p>
-      <svg id="m82g" viewBox="0 0 520 320" role="img" aria-labelledby="m82gt m82gd"><title id="m82gt">Galvanic cell</title><desc id="m82gd"></desc><g id="m82gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m82g" viewBox="0 0 520 320" role="img" aria-labelledby="m82gt m82gd"><title id="m82gt">Galvanic cell</title><desc id="m82gd"></desc><g id="m82gg" ${SVGT}></g></svg></div>
       <div id="m82p" aria-live="polite"></div>
       <div class="ctrl" id="m82mc" hidden>${slider('m82m', 'electrons transferred (mmol)', 1, 20, 1, 10)}</div>
       <div id="m82d"></div>

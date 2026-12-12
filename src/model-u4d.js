@@ -5,7 +5,7 @@ import * as K from './kinetics.js';
 import { graph, num } from './model-u4c.js';
 import { getPilot } from './achievements-pilot.js';
 
-const svgBox = (id, title) => `<svg id="${id}" viewBox="0 0 520 280" role="img" aria-labelledby="${id}t ${id}d"><title id="${id}t">${esc(title)}</title><desc id="${id}d"></desc><g id="${id}g" font-family="Source Serif 4, Georgia, serif" font-size="13.5" fill="currentColor"></g></svg>`;
+const svgBox = (id, title) => `<div class="scroll fig-scroll"><svg id="${id}" viewBox="0 0 520 280" role="img" aria-labelledby="${id}t ${id}d"><title id="${id}t">${esc(title)}</title><desc id="${id}d"></desc><g id="${id}g" font-family="Source Serif 4, Georgia, serif" font-size="13.5" fill="currentColor"></g></svg></div>`;
 const ticks = (lo, hi, step) => { const out = []; for (let v = lo; v <= hi + 1e-9; v += step) out.push(Math.round(v * 1e6) / 1e6); return out; };
 const predictRow = (attr, opts, label) => `<p class="lab" aria-hidden="true">${esc(label)}</p>${chips(attr, opts, -1, label)}<p id="${attr}f" class="m81-why" aria-live="polite"></p>`;
 /** A round axis: [lo, hi, step] covering [a, b] with about four steps of 1, 2, 2.5 or 5 × 10ⁿ. */

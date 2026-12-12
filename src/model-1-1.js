@@ -24,7 +24,7 @@ export function mountModel(host, onStamp) {
     <h2>Pull a sample apart</h2>
     <p class="sub">Pick a compound, change the size of the sample, and watch the two jars.</p>
     <div class="chips" role="group" aria-label="Compound">${COMPOUNDS.map(c => `<button type="button" data-c="${c.id}" aria-pressed="${c === comp}">${esc(c.name)}</button>`).join('')}</div>
-    <svg viewBox="0 0 520 230" role="img" aria-labelledby="m11t"><title id="m11t">A sample decomposed into two jars, one for each element</title>
+    <div class="scroll fig-scroll"><svg viewBox="0 0 520 230" role="img" aria-labelledby="m11t"><title id="m11t">A sample decomposed into two jars, one for each element</title>
       <g font-family="Source Serif 4, Georgia, serif" font-size="14" fill="currentColor">
         <rect id="m11s" x="24" y="60" width="120" height="120" rx="6" fill="var(--paper-2)" stroke="currentColor" stroke-width="1.5"/>
         <text id="m11sl" x="84" y="200" text-anchor="middle"></text>
@@ -36,7 +36,7 @@ export function mountModel(host, onStamp) {
           <rect x="-6" y="32" width="112" height="10" rx="3" fill="currentColor" opacity="0.75"/>
           <text id="m11l${i}" x="50" y="216" text-anchor="middle"></text>
           <text id="m11m${i}" x="50" y="24" text-anchor="middle" font-weight="650" font-size="16"></text></g>`).join('')}
-      </g></svg>
+      </g></svg></div>
     <div class="ctrl"><label for="m11r">Sample</label><input id="m11r" type="range" min="1" max="30" step="0.1" value="${mass}"><output id="m11o" for="m11r"></output></div>
     <p class="margin" id="m11eq" aria-live="polite"></p>
     <p class="challenge"><b>Challenge.</b> Make a sample of magnesium oxide that holds exactly ${TARGET.toFixed(2)} g of oxygen. Then check: is the ratio any different in the other three compounds’ own samples? <span id="m11c"></span></p>

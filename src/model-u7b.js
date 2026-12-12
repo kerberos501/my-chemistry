@@ -163,7 +163,7 @@ function mountGibbs(host) {
       <p id="m74eq" class="m53-w"></p>
       <div id="m74p" class="m53-w" aria-live="polite"></div>
       <div id="m74r" aria-live="polite"></div>
-      <svg id="m74g" viewBox="0 0 520 280" role="img" aria-labelledby="m74gt"><title id="m74gt">ΔG° against temperature</title><g id="m74gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m74g" viewBox="0 0 520 280" role="img" aria-labelledby="m74gt"><title id="m74gt">ΔG° against temperature</title><g id="m74gg" ${SVGT}></g></svg></div>
       <div id="m74d"></div>
       <div class="pick"><button type="button" class="btn2 ghost" id="m74reset">Reset</button></div>
       ${dataTable('The four cases', ['ΔH°', 'ΔS°', 'With ΔH° and ΔS° held constant'], [['negative', 'positive', 'ΔG° < 0 at every temperature in the model'], ['positive', 'negative', 'ΔG° > 0 at every temperature in the model'], ['negative', 'negative', 'favored below the crossover'], ['positive', 'positive', 'favored above the crossover']])}
@@ -303,7 +303,7 @@ function mountEquilibrium(host) {
         <div class="ctrl">${slider('m76xi', 'extent of reaction ξ (mol)', -1, 1, 0.005, 0)}</div>
       </div>
       <div id="m76p" class="m53-w" aria-live="polite"></div>
-      <svg id="m76g" viewBox="0 0 520 280" role="img" aria-labelledby="m76gt"><title id="m76gt">Equilibrium graph</title><g id="m76gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m76g" viewBox="0 0 520 280" role="img" aria-labelledby="m76gt"><title id="m76gt">Equilibrium graph</title><g id="m76gg" ${SVGT}></g></svg></div>
       <div id="m76r" aria-live="polite"></div>
       <div id="m76d"></div>
       <div class="pick"><button type="button" class="btn2 ghost" id="m76reset">Reset</button></div>

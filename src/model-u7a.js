@@ -42,7 +42,7 @@ function mountMicrostates(host) {
         <div class="ctrl">${slider('m71q', 'energy quanta shared', Q_RANGE[0], Q_RANGE[1], 1, q)}</div>
       </div>
       <div id="m71p" class="m53-w" aria-live="polite"></div>
-      <svg id="m71g" viewBox="0 0 520 260" role="img" aria-labelledby="m71gt"><title id="m71gt">Microstates for each macrostate</title><g id="m71gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m71g" viewBox="0 0 520 260" role="img" aria-labelledby="m71gt"><title id="m71gt">Microstates for each macrostate</title><g id="m71gg" ${SVGT}></g></svg></div>
       <div id="m71r" aria-live="polite"></div>
       <div id="m71d"></div>
       <details class="gb-assume"><summary>What the model assumes</summary><ul>
@@ -133,7 +133,7 @@ function mountUniverse(host) {
       <div class="ctrl">${slider('m73t', 'temperature of the surroundings (K)', 198.15, 398.15, 1, T)}</div>
       <p id="m73eq" class="m53-w"></p>
       <div id="m73p" class="m53-w" aria-live="polite"></div>
-      <svg id="m73g" viewBox="0 0 520 204" role="img" aria-labelledby="m73gt"><title id="m73gt">Entropy changes of the system, surroundings and universe</title><g id="m73gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m73g" viewBox="0 0 520 204" role="img" aria-labelledby="m73gt"><title id="m73gt">Entropy changes of the system, surroundings and universe</title><g id="m73gg" ${SVGT}></g></svg></div>
       <div id="m73r" aria-live="polite"></div>
       <div id="m73d"></div>
       <details class="gb-assume"><summary>What the model assumes</summary><ul>

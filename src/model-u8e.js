@@ -47,7 +47,7 @@ function mount(host) {
     sub: 'Choose a system, predict the products, then reveal the half-reactions. For plating, set the current, time and efficiency.',
     body: `<div>${chips('m86m', SYSTEMS.map(s => s.label), mode, 'System')}</div>
       <div id="m86cond" class="chips" role="group" aria-label="Condition" hidden><button type="button" id="m86dil" aria-pressed="false">Use a dilute NaCl solution instead</button></div>
-      <svg id="m86g" viewBox="0 0 520 300" role="img" aria-labelledby="m86gt m86gd"><title id="m86gt">Electrolytic cell</title><desc id="m86gd"></desc><g id="m86gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m86g" viewBox="0 0 520 300" role="img" aria-labelledby="m86gt m86gd"><title id="m86gt">Electrolytic cell</title><desc id="m86gd"></desc><g id="m86gg" ${SVGT}></g></svg></div>
       <p id="m86c" class="m81-why"></p>
       <div id="m86p" aria-live="polite"></div>
       <div id="m86q" hidden>

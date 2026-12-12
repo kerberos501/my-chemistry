@@ -28,7 +28,7 @@ function mount(host) {
   const $ = shell(host, { label: 'half-reaction balancer', title: 'Balance it half by half',
     sub: 'Choose a reaction. Before each step appears, predict it; then check the atom and charge tally.',
     body: `<div id="m81rx">${chips('m81r', REACTIONS.map(reactionLabel), r, 'Reaction')}</div>
-      <svg id="m81g" viewBox="0 0 520 96" role="img" aria-labelledby="m81gt m81gd"><title id="m81gt">Progress through the ten steps</title><desc id="m81gd"></desc><g id="m81gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m81g" viewBox="0 0 520 96" role="img" aria-labelledby="m81gt m81gd"><title id="m81gt">Progress through the ten steps</title><desc id="m81gd"></desc><g id="m81gg" ${SVGT}></g></svg></div>
       <ol id="m81s" class="m81-steps"></ol>
       <div id="m81p" class="m53-w" aria-live="polite"></div>
       <div class="chips" role="group" aria-label="Step controls"><button type="button" id="m81reset">Start this reaction again</button></div>

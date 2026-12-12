@@ -26,7 +26,7 @@ export default {
       ],
       eq: {
         sym: '$$\\psi_{\\text{bond}} = c_1\\phi_A + c_2\\phi_B \\qquad \\psi_{\\text{anti}}^* = c_1\\phi_A - c_2\\phi_B$$',
-        words: 'combining two atomic orbitals $\phi_A$ and $\phi_B$ yields one lower-energy bonding molecular orbital (in phase, no internuclear node) and one higher-energy antibonding molecular orbital (out of phase, one internuclear node); the total number of orbitals is conserved',
+        words: 'combining two atomic orbitals $\\phi_A$ and $\\phi_B$ yields one lower-energy bonding molecular orbital (in phase, no internuclear node) and one higher-energy antibonding molecular orbital (out of phase, one internuclear node); the total number of orbitals is conserved',
       },
       info: [
         'Orbital phase (+ or −) is the sign of the wave function ψ, never electric charge; electron probability density depends on ψ².',
@@ -102,8 +102,8 @@ export default {
         {
           title: 'Bonding versus antibonding combinations',
           body: [
-            'When two identical atomic orbitals overlap in phase, their amplitudes add in the region between the nuclei: $(\phi_A + \phi_B)^2 = \phi_A^2 + \phi_B^2 + 2\phi_A\phi_B$. That extra interference term $+2\phi_A\phi_B$ concentrates electron density between the two positively charged nuclei, shielding their repulsion and pulling both nuclei inward. The resulting bonding molecular orbital lies lower in energy than the separated atomic orbitals.',
-            'When the same two atomic orbitals combine out of phase, their amplitudes subtract: $(\phi_A - \phi_B)^2 = \phi_A^2 + \phi_B^2 - 2\phi_A\phi_B$. Midway between the nuclei $\phi_A = \phi_B$, so the wave function passes through zero along an internuclear node. Electron density is pushed to the outer sides of the nuclei, exposing the nuclei to each other and raising the energy above the starting atomic orbitals.',
+            'When two identical atomic orbitals overlap in phase, their amplitudes add in the region between the nuclei: $(\\phi_A + \\phi_B)^2 = \\phi_A^2 + \\phi_B^2 + 2\\phi_A\\phi_B$. That extra interference term $+2\\phi_A\\phi_B$ concentrates electron density between the two positively charged nuclei, shielding their repulsion and pulling both nuclei inward. The resulting bonding molecular orbital lies lower in energy than the separated atomic orbitals.',
+            'When the same two atomic orbitals combine out of phase, their amplitudes subtract: $(\\phi_A - \\phi_B)^2 = \\phi_A^2 + \\phi_B^2 - 2\\phi_A\\phi_B$. Midway between the nuclei $\\phi_A = \\phi_B$, so the wave function passes through zero along an internuclear node. Electron density is pushed to the outer sides of the nuclei, exposing the nuclei to each other and raising the energy above the starting atomic orbitals.',
           ],
         },
         {
@@ -121,8 +121,8 @@ export default {
           rows: [
             ['2s + 2s', 'Head-on (along bond axis)', 'σ2s (0 internuclear, 0 total)', 'σ*2s (1 internuclear, 1 total)'],
             ['$2p_z + 2p_z$', 'Head-on (along bond axis)', 'σ2p (0 internuclear, 2 total)', 'σ*2p (1 internuclear, 3 total)'],
-            ['$2p_x + 2p_x$', 'Side-on (perpendicular)', '$\pi_{2p_x}$ (0 internuclear, 1 total)', '$\pi^*_{2p_x}$ (1 internuclear, 2 total)'],
-            ['$2p_y + 2p_y$', 'Side-on (perpendicular)', '$\pi_{2p_y}$ (0 internuclear, 1 total)', '$\pi^*_{2p_y}$ (1 internuclear, 2 total)'],
+            ['$2p_x + 2p_x$', 'Side-on (perpendicular)', '$\\pi_{2p_x}$ (0 internuclear, 1 total)', '$\\pi^*_{2p_x}$ (1 internuclear, 2 total)'],
+            ['$2p_y + 2p_y$', 'Side-on (perpendicular)', '$\\pi_{2p_y}$ (0 internuclear, 1 total)', '$\\pi^*_{2p_y}$ (1 internuclear, 2 total)'],
           ],
           source: 'Standard linear combination of atomic orbitals (LCAO) symmetry classification for second-period diatomics (bond axis defined as z).',
           notes: [
@@ -251,13 +251,13 @@ export default {
         'Valence electron count for a second-period diatomic: sum each atom’s n = 2 electrons (B = 3, C = 4, N = 5, O = 6, F = 7, Ne = 8), subtract +charge, or add |−charge|.',
         'B₂–N₂ qualitative energy order (strong s–p mixing): σ2s < σ*2s < π2p (2 orbitals) < σ2p < π*2p (2 orbitals) < σ*2p.',
         'O₂–Ne₂ qualitative energy order (weak s–p mixing): σ2s < σ*2s < σ2p < π2p (2 orbitals) < π*2p (2 orbitals) < σ*2p.',
-        'Degenerate π2p and π*2p levels each hold 2 orbitals (4 electrons max). For 2 electrons in a degenerate pair, both (↑, ↑) and (↓, ↓) are valid, equivalent ground-state occupancies.',
+        'Degenerate π2p and π*2p levels each hold 2 orbitals (4 electrons max). For 2 electrons in a degenerate pair, both (↿, ↿) and (⇂, ⇂) are valid, equivalent ground-state occupancies.',
         'Switching between the two 2p orderings changes the unpaired count of B₂ (2 unpaired with s–p mixing vs. 0 without it) and C₂, which provides direct experimental evidence for s–p mixing.',
       ],
       teach: {
         moDiagram: ['MO diagram', 'A qualitative energy-level diagram showing how atomic orbitals from the constituent atoms combine into molecular orbitals and how the molecule’s electrons populate those levels.'],
         homonuclearDiatomic: ['homonuclear diatomic', 'A two-atom molecule or ion made of two atoms of the same element, such as B₂, N₂, O₂, or F₂, whose starting atomic orbitals have identical energies.'],
-        degenerateOrbitals: ['degenerate orbitals', 'Two or more orbitals that have the exact same energy, such as the $\pi_{2p_x}$ and $\pi_{2p_y}$ pair (or $\pi^*_{2p_x}$ and $\pi^*_{2p_y}$ pair) in a linear diatomic molecule.'],
+        degenerateOrbitals: ['degenerate orbitals', 'Two or more orbitals that have the exact same energy, such as the $\\pi_{2p_x}$ and $\\pi_{2p_y}$ pair (or $\\pi^*_{2p_x}$ and $\\pi^*_{2p_y}$ pair) in a linear diatomic molecule.'],
         spMixing: ['s–p mixing', 'Interaction between σ molecular orbitals built from 2s and $2p_z$ atomic orbitals of the same symmetry when their energies are close; in B₂–N₂ it pushes σ2p above the degenerate π2p level.'],
       },
       needs: ['orbital', 'pauli', 'electronConfig', 'aufbau', 'hund', 'valenceElectron', 'coreElectron', 'sigmaBond', 'piBond', 'bondOrder', 'molecularOrbital', 'bondingMO', 'antibondingMO'],
@@ -271,7 +271,7 @@ export default {
         ],
         a: 0,
       },
-      explain: 'Because s–p mixing places the degenerate π2p pair below σ2p in B₂, the 5th and 6th valence electrons enter π2p. By Hund’s rule they occupy the two separate π2p orbitals with parallel spins (↑, ↑ or ↓, ↓), giving 2 unpaired electrons and a bond order of 1.',
+      explain: 'Because s–p mixing places the degenerate π2p pair below σ2p in B₂, the 5th and 6th valence electrons enter π2p. By Hund’s rule they occupy the two separate π2p orbitals with parallel spins (↿, ↿ or ⇂, ⇂), giving 2 unpaired electrons and a bond order of 1.',
       worked: {
         q: 'Fill the valence MO diagram for diboron, B₂ (6 valence electrons), using the B₂–N₂ ordering. Determine its valence MO configuration, bond order, and number of unpaired electrons.',
         steps: [
@@ -303,11 +303,11 @@ export default {
         'Using the O₂–F₂ ordering (σ2p below π2p) for B₂, which falsely predicts 0 unpaired electrons instead of 2.',
         'Pairing two electrons in one degenerate π orbital before half-filling both degenerate orbitals.',
         'Counting 1s core electrons in the valence diagram without putting 2 in σ1s and 2 in σ*1s, skewing the electron total.',
-        'Forgetting to divide $(n_{\text{bonding}} - n_{\text{antibonding}})$ by 2 when calculating bond order.',
+        'Forgetting to divide by 2 when calculating $\\text{bond order} = \\dfrac{n_{\\text{bonding}} - n_{\\text{antibonding}}}{2}$.',
       ],
       ask: [
         'Why does Ne₂ have a bond order of 0 even though it fills four bonding molecular orbitals?',
-        'If two students draw B₂ with (↑, ↑) vs. (↓, ↓) in the π2p pair, why are both diagrams equally correct?',
+        'If two students draw B₂ with (↿, ↿) vs. (⇂, ⇂) in the π2p pair, why are both diagrams equally correct?',
         'Why does s–p mixing affect σ2s and σ2p strongly while leaving π2p and π*2p unmixed with 2s?',
       ],
       sections: [
@@ -321,8 +321,8 @@ export default {
         {
           title: 'Applying Pauli and Hund rules to degenerate π levels',
           body: [
-            'The two side-on combinations $\pi_{2p_x}$ and $\pi_{2p_y}$ are perpendicular copies of the same interaction, so they are strictly degenerate orbitals—equal in energy. The same holds for the antibonding pair $\pi^*_{2p_x}$ and $\pi^*_{2p_y}$. Each individual orbital slot holds at most two electrons with opposite spins (Pauli exclusion), so a degenerate π level holds up to four electrons.',
-            'When 2 electrons enter a degenerate π level (as in B₂’s π2p or O₂’s π*2p), Hund’s rule minimizes electron–electron repulsion by placing one electron in each orbital with parallel spins. Either (↑, ↑) or (↓, ↓) is a completely valid ground-state representation; likewise, 1 electron in a degenerate pair can sit in either orbital with spin ↑ or ↓, and 3 electrons can pair in either orbital while the single electron occupies the partner.',
+            'The two side-on combinations $\\pi_{2p_x}$ and $\\pi_{2p_y}$ are perpendicular copies of the same interaction, so they are strictly degenerate orbitals—equal in energy. The same holds for the antibonding pair $\\pi^*_{2p_x}$ and $\\pi^*_{2p_y}$. Each individual orbital slot holds at most two electrons with opposite spins (Pauli exclusion), so a degenerate π level holds up to four electrons.',
+            'When 2 electrons enter a degenerate π level (as in B₂’s π2p or O₂’s π*2p), Hund’s rule minimizes electron–electron repulsion by placing one electron in each orbital with parallel spins. Either (↿, ↿) or (⇂, ⇂) is a completely valid ground-state representation; likewise, 1 electron in a degenerate pair can sit in either orbital with spin ↿ or ⇂, and 3 electrons can pair in either orbital while the single electron occupies the partner.',
           ],
         },
         {
@@ -335,7 +335,7 @@ export default {
         {
           title: 'Reading bond order across the second period',
           body: [
-            'Applying BO = $(n_{\text{bonding}} - n_{\text{antibonding}})/2$ from B₂ to Ne₂ yields a smooth rise and fall: B₂ (1) → C₂ (2) → N₂ (3) → O₂ (2) → F₂ (1) → Ne₂ (0). From B₂ to N₂, every added electron enters a bonding orbital (π2p then σ2p), increasing bond order by 0.5 per electron. After N₂, all four valence bonding MOs are full, so every additional electron enters an antibonding orbital (π*2p then σ*2p), lowering bond order by 0.5 per electron until Ne₂ reaches 0.',
+            'Applying BO = $(n_{\\text{bonding}} - n_{\\text{antibonding}})/2$ from B₂ to Ne₂ yields a smooth rise and fall: B₂ (1) → C₂ (2) → N₂ (3) → O₂ (2) → F₂ (1) → Ne₂ (0). From B₂ to N₂, every added electron enters a bonding orbital (π2p then σ2p), increasing bond order by 0.5 per electron. After N₂, all four valence bonding MOs are full, so every additional electron enters an antibonding orbital (π*2p then σ*2p), lowering bond order by 0.5 per electron until Ne₂ reaches 0.',
           ],
         },
       ],
@@ -387,7 +387,7 @@ export default {
       ],
       misconceptions: [
         { wrong: 's–p mixing changes the order of the antibonding π*2p and σ*2p orbitals too.', right: 'In both B₂–N₂ and O₂–F₂, π*2p remains below σ*2p. Only the bonding σ2p and π2p levels swap positions.' },
-        { wrong: 'Only (↑, ↑) is correct for two electrons in a degenerate π pair.', right: 'Spin-up and spin-down are equivalent in the absence of an external magnetic field, so (↓, ↓) is just as valid a ground-state configuration as (↑, ↑); what Hund’s rule forbids is pairing them in one slot or making them antiparallel (↑, ↓).' },
+        { wrong: 'Only (↿, ↿) is correct for two electrons in a degenerate π pair.', right: 'Spin-up and spin-down are equivalent in the absence of an external magnetic field, so (⇂, ⇂) is just as valid a ground-state configuration as (↿, ↿); what Hund’s rule forbids is pairing them in one slot or making them antiparallel (↿, ⇂).' },
         { wrong: 'A bond order of 2 in C₂ means one σ bond and one π bond, just like a typical Lewis double bond.', right: 'In C₂’s simplified valence MO diagram, σ2s and σ*2s cancel, leaving four bonding electrons in π2p—two π bonds and zero net σ bond.' },
       ],
       practice: [
@@ -427,19 +427,19 @@ export default {
         {
           q: 'Which two placements of 2 electrons in the degenerate π2p pair are BOTH valid ground-state occupancies?',
           opts: [
-            '(↑, ↑) and (↓, ↓)',
-            '(↑, ↑) and (↑↓, empty)',
-            '(↑, ↓) and (↓, ↑)',
-            '(↑↓, empty) and (empty, ↑↓)',
+            '(↿, ↿) and (⇂, ⇂)',
+            '(↿, ↿) and (↿⇂, empty)',
+            '(↿, ⇂) and (⇂, ↿)',
+            '(↿⇂, empty) and (empty, ↿⇂)',
           ],
           a: 0,
           why: [
             'Correct: both place one electron in each degenerate orbital with parallel spins, obeying Hund’s rule.',
-            'Wrong: (↑↓, empty) pairs electrons early in one orbital, violating Hund’s rule.',
-            'Wrong: (↑, ↓) has antiparallel spins in separate degenerate orbitals, violating Hund’s rule.',
+            'Wrong: (↿⇂, empty) pairs electrons early in one orbital, violating Hund’s rule.',
+            'Wrong: (↿, ⇂) has antiparallel spins in separate degenerate orbitals, violating Hund’s rule.',
             'Wrong: both pair the electrons in a single orbital before half-filling the degenerate level.',
           ],
-          explain: 'Hund’s rule requires degenerate orbitals to be half-filled with parallel spins before pairing. Because up and down are equivalent spin axes without a field, (↑, ↑) and (↓, ↓) are equivalent ground states.',
+          explain: 'Hund’s rule requires degenerate orbitals to be half-filled with parallel spins before pairing. Because up and down are equivalent spin axes without a field, (↿, ↿) and (⇂, ⇂) are equivalent ground states.',
         },
         {
           q: 'Why does the σ2p orbital drop below π2p when moving from N₂ to O₂?',
@@ -451,7 +451,7 @@ export default {
           ],
           a: 0,
           why: [
-            'Correct: as $Z_{\text{eff}}$ increases across the period, the more penetrating 2s orbital drops faster than 2p, reducing s–p mixing.',
+            'Correct: as $Z_{\\text{eff}}$ increases across the period, the more penetrating 2s orbital drops faster than 2p, reducing s–p mixing.',
             'Wrong: oxygen atoms have filled 2s² orbitals just like nitrogen.',
             'Wrong: O₂ has both π2p and π*2p orbitals formed from $2p_x$ and $2p_y$.',
             'Wrong: the ordering change arises from the 2s–2p energy separation on the atoms, not from π*2p occupancy.',
@@ -468,9 +468,9 @@ export default {
         },
       ],
       summary: [
-        'Count n = 2 valence electrons (adjusting for charge), fill MOs bottom-up with Pauli and Hund rules, and compute BO = $(n_{\text{bonding}} - n_{\text{antibonding}})/2$.',
+        'Count n = 2 valence electrons (adjusting for charge), fill MOs bottom-up with Pauli and Hund rules, and compute BO = $(n_{\\text{bonding}} - n_{\\text{antibonding}})/2$.',
         's–p mixing places π2p below σ2p for B₂–N₂; a wider 2s–2p gap keeps σ2p below π2p for O₂–Ne₂.',
-        'In degenerate π levels, equivalent parallel-spin placements (such as ↑, ↑ and ↓, ↓) represent the same ground state.',
+        'In degenerate π levels, equivalent parallel-spin placements (such as ↿, ↿ and ⇂, ⇂) represent the same ground state.',
       ],
     },
 
@@ -517,13 +517,13 @@ export default {
         ],
         a: 0,
       },
-      explain: 'In O₂, the degenerate π*2p antibonding level is half-filled (2 electrons). The 13th valence electron enters one of those antibonding π*2p orbitals, increasing $n_{\text{antibonding}}$ from 4 to 5 and lowering the bond order from 2 to (8 − 5) / 2 = 1.5, which weakens and lengthens the O–O bond.',
+      explain: 'In O₂, the degenerate π*2p antibonding level is half-filled (2 electrons). The 13th valence electron enters one of those antibonding π*2p orbitals, increasing $n_{\\text{antibonding}}$ from 4 to 5 and lowering the bond order from 2 to (8 − 5) / 2 = 1.5, which weakens and lengthens the O–O bond.',
       worked: {
         q: 'Rank O₂⁺, O₂, O₂⁻, and O₂²⁻ from shortest to longest O–O bond using their valence MO diagrams, and state which species are paramagnetic and which are diamagnetic.',
         steps: [
           'Count valence electrons: O₂⁺ has 11, O₂ has 12, O₂⁻ has 13, and O₂²⁻ has 14. All four share the same 10-electron core below π*2p: (σ2s)² (σ*2s)² (σ2p)² (π2p)⁴ (8 bonding, 2 antibonding).',
           'Place the remaining electrons into the degenerate antibonding π*2p level using Hund’s rule: O₂⁺ gets (π*2p)¹ (1 unpaired); O₂ gets (π*2p)² (2 unpaired); O₂⁻ gets (π*2p)³ (1 unpaired); O₂²⁻ gets (π*2p)⁴ (0 unpaired).',
-          'Compute bond orders with BO = $(8 - n_{\text{anti}})/2$: O₂⁺ = (8 − 3)/2 = 2.5; O₂ = (8 − 4)/2 = 2; O₂⁻ = (8 − 5)/2 = 1.5; O₂²⁻ = (8 − 6)/2 = 1.',
+          'Compute bond orders with BO = $(8 - n_{\\text{anti}})/2$: O₂⁺ = (8 − 3)/2 = 2.5; O₂ = (8 − 4)/2 = 2; O₂⁻ = (8 − 5)/2 = 1.5; O₂²⁻ = (8 − 6)/2 = 1.',
           'Order from highest bond order (shortest bond) to lowest bond order (longest bond): O₂⁺ < O₂ < O₂⁻ < O₂²⁻.',
           'Identify magnetism from unpaired counts: O₂⁺ (1), O₂ (2), and O₂⁻ (1) are paramagnetic; only O₂²⁻ (0) is diamagnetic.',
         ],
@@ -681,7 +681,7 @@ export default {
             'Correct: an MO mixes more heavily with whichever starting atomic orbital lies closer to it in energy.',
             'Wrong: oxygen has 6 valence electrons while carbon has 4.',
             'Wrong: both atoms contribute to both bonding and antibonding MOs, just with unequal weights.',
-            'Wrong: bonding orbitals are weighted toward the more electronegative atom (larger $Z_{\text{eff}}$, lower AO energy).',
+            'Wrong: bonding orbitals are weighted toward the more electronegative atom (larger $Z_{\\text{eff}}$, lower AO energy).',
           ],
           explain: 'In heteronuclear combinations, the bonding MO sits closer in energy to the lower-energy AO (oxygen) and takes more oxygen character; the antibonding MO sits closer to the higher-energy AO (carbon) and takes more carbon character.',
         },

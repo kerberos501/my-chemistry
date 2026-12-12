@@ -32,7 +32,7 @@ function mount(host) {
     body: `<div>${chips('m83a', COUPLES.map(c => c.label), a, 'First couple')}</div><div>${chips('m83b', COUPLES.map(c => c.label), b, 'Second couple')}</div>
       <div class="chips" role="group" aria-label="Options"><button type="button" id="m83rev" aria-pressed="false">Write the cell the other way round</button><button type="button" id="m83dbl" aria-pressed="false">Double the cathode half-reaction</button></div>
       <div id="m83p" aria-live="polite"></div>
-      <svg id="m83g" viewBox="0 0 520 330" role="img" aria-labelledby="m83gt m83gd"><title id="m83gt">Standard reduction potentials in order</title><desc id="m83gd"></desc><g id="m83gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m83g" viewBox="0 0 520 330" role="img" aria-labelledby="m83gt m83gd"><title id="m83gt">Standard reduction potentials in order</title><desc id="m83gd"></desc><g id="m83gg" ${SVGT}></g></svg></div>
       <div id="m83r" aria-live="polite"></div>
       <div id="m83d"></div>
       <details class="gb-assume"><summary>What the model assumes</summary><ul>
@@ -90,7 +90,7 @@ function mountTriangle(host) {
     body: `<div>${chips('m84a', COUPLES.map(c => c.label), a, 'First couple')}</div><div>${chips('m84b', COUPLES.map(c => c.label), b, 'Second couple')}</div>
       <div class="chips" role="group" aria-label="Options"><button type="button" id="m84dbl" aria-pressed="false">Double the reaction</button><button type="button" id="m84rev" aria-pressed="false">Write it the other way round</button></div>
       <p id="m84eq" class="m81-line"></p>
-      <svg id="m84g" viewBox="0 0 520 300" role="img" aria-labelledby="m84gt m84gd"><title id="m84gt">The E°, ΔG° and K triangle</title><desc id="m84gd"></desc><g id="m84gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m84g" viewBox="0 0 520 300" role="img" aria-labelledby="m84gt m84gd"><title id="m84gt">The E°, ΔG° and K triangle</title><desc id="m84gd"></desc><g id="m84gg" ${SVGT}></g></svg></div>
       <div id="m84r" aria-live="polite"></div>
       <div id="m84d"></div>
       <details class="gb-assume"><summary>What the model assumes</summary><ul>

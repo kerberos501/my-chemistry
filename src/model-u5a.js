@@ -77,10 +77,10 @@ function m51(host) {
       <div class="ctrl">${slider('m51f', 'Forward rate constant', 0.1, 2, 0.1, kf)}${slider('m51r', 'Reverse rate constant', 0.1, 2, 0.1, kr)}</div>
       <div class="gb-run"><button class="btn2" type="button" id="m51go" aria-pressed="false">Run</button><button class="btn2 ghost" type="button" id="m51step">Step 1 time unit</button><button class="btn2 ghost" type="button" id="m51end">Jump to the end</button><button class="btn2 ghost" type="button" id="m51new">New run</button>
         <label class="gb-chk"><input type="checkbox" id="m51follow"> Follow one particle</label></div>
-      <svg viewBox="0 0 520 190" role="img" aria-labelledby="m51bt" id="m51box"><title id="m51bt">The box of particles: A as filled circles, B as hollow squares (or joined pairs for 2 A ⇌ B)</title><g id="m51p" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 190" role="img" aria-labelledby="m51bt" id="m51box"><title id="m51bt">The box of particles: A as filled circles, B as hollow squares (or joined pairs for 2 A ⇌ B)</title><g id="m51p" ${SVGT}></g></svg></div>
       <p class="m51-read" id="m51read" aria-live="polite"></p>
-      <svg viewBox="0 0 520 212" role="img" aria-labelledby="m51ct"><title id="m51ct">Concentration against time: the simulation as solid and dashed lines, the rate equations as dotted lines</title><g id="m51c" ${SVGT}></g></svg>
-      <svg viewBox="0 0 520 212" role="img" aria-labelledby="m51rt"><title id="m51rt">Rate against time: forward and reverse event rates, each averaged over half a time unit</title><g id="m51g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 212" role="img" aria-labelledby="m51ct"><title id="m51ct">Concentration against time: the simulation as solid and dashed lines, the rate equations as dotted lines</title><g id="m51c" ${SVGT}></g></svg></div>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 212" role="img" aria-labelledby="m51rt"><title id="m51rt">Rate against time: forward and reverse event rates, each averaged over half a time unit</title><g id="m51g" ${SVGT}></g></svg></div>
       <p class="margin" id="m51e" aria-live="polite"></p><div id="m51d"></div>
       <details class="gb-assume"><summary>What the model assumes</summary><ul>
         <li>One elementary step in a closed, well-mixed box at constant temperature: forward rate $k_\\text{f}[\\ce{A}]$ (or $k_\\text{f}[\\ce{A}]^2$ for 2 A ⇌ B) and reverse rate $k_\\text{r}[\\ce{B}]$.</li>

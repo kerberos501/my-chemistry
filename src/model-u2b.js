@@ -18,7 +18,7 @@ function m28(host) {
   let ni = 4, nf = 2;
   const $ = shell(host, { label: 'hydrogen energy levels', title: 'Jump between the levels', sub: 'The rungs are the only energies the electron can have. Choose where it starts and where it ends.',
     body: `<div class="pick"><span>Starts at n = ${stepper('m28i', 'the starting level')}</span><span>Ends at n = ${stepper('m28f', 'the final level')}</span></div>
-      <svg viewBox="0 0 520 250" role="img" aria-labelledby="m28t"><title id="m28t">The energy levels of hydrogen with an arrow for the chosen jump, above the visible lines of its spectrum</title><g id="m28g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 250" role="img" aria-labelledby="m28t"><title id="m28t">The energy levels of hydrogen with an arrow for the chosen jump, above the visible lines of its spectrum</title><g id="m28g" ${SVGT}></g></svg></div>
       <p class="margin" id="m28e" aria-live="polite"></p><div id="m28d"></div>` });
   const y = n => 26 + 168 / (n * n), LINES = [[3, 656], [4, 486], [5, 434], [6, 410]];
   putTable($('m28d'), dataTable('The levels and the visible lines as a table', ['Level', 'Energy (× 10⁻¹⁸ J)', 'Visible line when it falls to n = 2'],
@@ -54,7 +54,7 @@ function m29(host) {
   const row = (attr, label, vals, show) => `<div class="qrow"><span>${label}</span>${vals.map(v => `<button type="button" data-${attr}="${v}">${show(v)}</button>`).join('')}</div>`;
   const $ = shell(host, { label: 'quantum numbers', title: 'Which orbitals exist?', sub: 'Choose n, then l, then mₗ. Choices that are not allowed are grayed out.',
     body: `${row('n', 'n', [1, 2, 3, 4], v => v)}${row('l', 'l', [0, 1, 2, 3], v => `${v} (${LET[v]})`)}${row('m', 'mₗ', [-3, -2, -1, 0, 1, 2, 3], v => String(v).replace('-', '−'))}
-      <svg viewBox="0 0 520 198" role="img" aria-labelledby="m29t"><title id="m29t">The shape of the chosen orbital, beside a map of every orbital in the shell</title><g id="m29g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 198" role="img" aria-labelledby="m29t"><title id="m29t">The shape of the chosen orbital, beside a map of every orbital in the shell</title><g id="m29g" ${SVGT}></g></svg></div>
       <p class="margin" id="m29e" aria-live="polite"></p>` });
   const lobe = (ang, len, wid) => `<ellipse cx="${len / 2 + 4}" cy="0" rx="${len / 2}" ry="${wid}" transform="rotate(${ang})" fill="var(--part)" opacity="0.5" stroke="var(--part)" stroke-width="1.4"/>`;
   const draw = () => {
@@ -118,7 +118,7 @@ export function occupancyText(occ) {
 function m210(host) {
   let Z = 26;
   const $ = shell(host, { label: 'electron configurations', title: 'Deal in the electrons', sub: 'Slide through the elements. Each new electron takes the lowest free place; within a subshell they spread out before they pair.',
-    body: `<svg viewBox="0 0 520 262" role="img" aria-labelledby="m210t"><title id="m210t">Orbital boxes filled with half-arrows for the chosen element (up and down spins), above a small periodic table colored by block</title><g id="m210g" ${SVGT}></g></svg>
+    body: `<div class="scroll fig-scroll"><svg viewBox="0 0 520 262" role="img" aria-labelledby="m210t"><title id="m210t">Orbital boxes filled with half-arrows for the chosen element (up and down spins), above a small periodic table colored by block</title><g id="m210g" ${SVGT}></g></svg></div>
       <p class="sr" id="m210o"></p>
       <div class="ctrl">${slider('m210z', 'Atomic number', 1, 36, 1, Z)}</div><p class="margin" id="m210e" aria-live="polite"></p>` });
   const pos = z => (z === 1 ? [0, 0] : z === 2 ? [0, 17] : z <= 10 ? [1, z <= 4 ? z - 3 : z + 7] : z <= 18 ? [2, z <= 12 ? z - 11 : z - 1] : [3, z - 19]);
@@ -170,7 +170,7 @@ export function zeffSimple(Z) { const core = Z <= 10 ? 2 : 10; return { core, ze
 function m211(host) {
   let Z = 11;
   const $ = shell(host, { label: 'effective nuclear charge', title: 'What a valence electron feels', sub: 'The shaded core electrons sit between the nucleus and the outer shell and cancel part of its charge.',
-    body: `<svg viewBox="0 0 520 250" role="img" aria-labelledby="m211t"><title id="m211t">An atom drawn as a nucleus, a core of inner electrons and an outer shell, with bars comparing the effective nuclear charge across the period</title><g id="m211g" ${SVGT}></g></svg>
+    body: `<div class="scroll fig-scroll"><svg viewBox="0 0 520 250" role="img" aria-labelledby="m211t"><title id="m211t">An atom drawn as a nucleus, a core of inner electrons and an outer shell, with bars comparing the effective nuclear charge across the period</title><g id="m211g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m211z', 'Element', 3, 18, 1, Z)}</div><p class="margin" id="m211e" aria-live="polite"></p>` });
   const draw = () => {
     const { core, zeff } = zeffSimple(Z), first = Z <= 10 ? 3 : 11, R = (Z <= 10 ? 78 : 104) - (zeff - 1) * 4.5, rc = Z <= 10 ? 24 : 46;
@@ -182,7 +182,7 @@ function m211(host) {
       <text y="${rc - 8}" text-anchor="middle" font-size="11.5">${core} core e⁻</text><circle r="15" fill="var(--bad)"/><text y="4.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="12.5">+${Z}</text>
       <path d="M0 ${-R + 9}V${-rc - 3}" stroke="var(--bad)" stroke-width="${1.5 + zeff * 0.9}" stroke-linecap="round"/>${val}</g>
       <text x="140" y="246" text-anchor="middle" font-size="12" font-style="italic">the red line is the pull on one valence electron</text>
-      <text x="404" y="24" text-anchor="middle" font-size="12.5">effective nuclear charge across period ${Z <= 10 ? 2 : 3}</text>${bars}`;
+      <text x="396" y="24" text-anchor="middle" font-size="12.5">effective nuclear charge across period ${Z <= 10 ? 2 : 3}</text>${bars}`;
     $('m211z' + 'o').textContent = `${Z}  ${SYM[Z]}`;
     $('m211e').innerHTML = `Z(eff) ≈ Z − core electrons = ${Z} − ${core} = +${zeff}<small>Across a period the nucleus gains a proton each step but the core stays the same, so the pull on the outer shell grows and the shell is drawn inward.${Z === 11 || Z === 3 ? ' A new period starts a new shell outside a bigger core, so the pull drops back to +1.' : ''} This is a rough estimate. It assumes each core electron cancels one proton completely and that electrons in the same shell do not shield one another at all; neither is exactly true, so more careful calculations give somewhat different values. The trend across the period is what it shows reliably.</small>`;
   };
@@ -208,7 +208,7 @@ export function pesPeaks(z) {
 function m212(host) {
   let Z = 8, quiz = null;
   const $ = shell(host, { label: 'photoelectron spectra', title: 'Read the peaks', sub: 'Each peak is one subshell. Further left means held more tightly; taller means more electrons.',
-    body: `<svg viewBox="0 0 520 234" role="img" aria-labelledby="m212t"><title id="m212t">A schematic photoelectron spectrum, not to scale: one peak for each subshell in order of binding energy, highest on the left, each as tall as the number of electrons in it, grouped by shell</title><g id="m212g" ${SVGT}></g></svg>
+    body: `<div class="scroll fig-scroll"><svg viewBox="0 0 520 234" role="img" aria-labelledby="m212t"><title id="m212t">A schematic photoelectron spectrum, not to scale: one peak for each subshell in order of binding energy, highest on the left, each as tall as the number of electrons in it, grouped by shell</title><g id="m212g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m212z', 'Element', 1, 20, 1, Z)}</div>
       <p class="margin" id="m212e" aria-live="polite"></p>
       <div id="m212a"></div>
@@ -273,7 +273,7 @@ function m213(host) {
   const $ = shell(host, { label: 'atomic and ionic radius', title: 'Atoms and ions, drawn to scale', sub: 'The main-group elements of the first four periods. Press an element to compare the atom with its ion.',
     body: `${chips('v', ['Atoms', 'Atoms and their ions', 'Ten-electron ions'], 0, 'View')}
       <div class="pick" id="m213p"><label>Element <select id="m213s">${GRID.flat().filter(Boolean).map(el => `<option${el === 'Na' ? ' selected' : ''}>${el}</option>`).join('')}</select></label> <span class="gs-note">or press an element in the drawing</span></div>
-      <svg viewBox="0 0 520 250" role="img" aria-labelledby="m213t"><title id="m213t">Circles for atoms and ions drawn to scale and arranged as in the periodic table</title><g id="m213g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 250" role="img" aria-labelledby="m213t"><title id="m213t">Circles for atoms and ions drawn to scale and arranged as in the periodic table</title><g id="m213g" ${SVGT}></g></svg></div>
       <p class="margin" id="m213e" aria-live="polite"></p>
       ${dataTable('The radii in the drawing as a table (pm)', ['Element', 'Atom', 'Reported standard deviation', 'Kind of radius', 'Common ion', 'Ion'], GRID.flat().filter(Boolean).map(el => [el, RAD[el] == null ? '—' : String(RAD[el]), RAD[el] == null ? '—' : String(RAD_SD[el]), radKind(el), ION[el] ? `${el}${ich(ION[el][1])}` : '—', ION[el] ? String(ION[el][0]) : '—']))}` });
   const S = 0.108;
@@ -340,7 +340,7 @@ function m214(host) {
   const atom = n => `a hypothetical atom with ${n} valence electron${n > 1 ? 's' : ''}`;
   const $ = shell(host, { label: 'ionization energy', title: 'What it costs to remove an electron', sub: 'First: the cost of the first electron across two periods, for real atoms. Then: every electron in turn from a hypothetical atom.',
     body: `${chips('v', ['First, across the table', ...[1, 2, 3, 4, 5, 6].map(n => `Hypothetical: ${n} valence e⁻`)], 0, 'View')}
-      <svg viewBox="0 0 520 226" role="img" aria-labelledby="m214t"><title id="m214t">A chart of ionization energies</title><g id="m214g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 226" role="img" aria-labelledby="m214t"><title id="m214t">A chart of ionization energies</title><g id="m214g" ${SVGT}></g></svg></div>
       <p class="margin" id="m214e" aria-live="polite"></p><div id="m214a"></div><p class="gs-note" id="m214n" hidden>${HYPO_NOTE}</p>` });
   const draw = () => {
     if (v === 0) {

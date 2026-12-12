@@ -14,7 +14,7 @@ export function yieldOf(mg, act) {
 function m18(host) {
   let mg = 12.0, act = 16.0;
   const $ = shell(host, { label: 'percent yield', title: 'Theoretical line, actual level', sub: '2 Mg(s) + O₂(g) → 2 MgO(s), with oxygen in excess. The dashed line is what the stoichiometry promises.',
-    body: `<svg viewBox="0 0 520 210" role="img" aria-labelledby="m18t"><title id="m18t">A jar of product with a dashed line at the theoretical yield</title><g id="m18g" ${SVGT}></g></svg>
+    body: `<div class="scroll fig-scroll"><svg viewBox="0 0 520 210" role="img" aria-labelledby="m18t"><title id="m18t">A jar of product with a dashed line at the theoretical yield</title><g id="m18g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m18a', 'Magnesium burned', 5, 25, 0.1, mg)}${slider('m18b', 'MgO collected', 0, 45, 0.1, act)}</div>
       <p class="margin" id="m18e" aria-live="polite"></p>
       <p class="challenge"><b>Challenge.</b> Burn 12.0 g of magnesium. The reaction runs at a 75% yield: set the jar to the mass you would collect. <span id="m18d"></span></p>` });
@@ -51,7 +51,7 @@ function m19(host) {
   let s = 0, n = 0.15, V = 500;
   const $ = shell(host, { label: 'molarity', title: 'Dissolve, then dilute', sub: 'Filled dots are cations, open dots are anions. Change the moles dissolved or the volume of solution.',
     body: `${chips('s', SOLN.map(x => x.f), 0, 'Compound')}
-      <svg viewBox="0 0 520 214" role="img" aria-labelledby="m19t"><title id="m19t">A beaker of solution with its dissolved ions drawn as dots</title><g id="m19g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 214" role="img" aria-labelledby="m19t"><title id="m19t">A beaker of solution with its dissolved ions drawn as dots</title><g id="m19g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m19n', 'Compound dissolved', 0.05, 0.5, 0.01, n)}${slider('m19v', 'Volume of solution', 100, 1000, 10, V)}</div>
       <p class="margin" id="m19e" aria-live="polite"></p>
       <p class="challenge"><b>Challenge.</b> Make 0.30 M NaCl and note the chloride concentration. Then make 0.20 M MgCl₂. Which solution has more chloride ions per liter?</p>` });
@@ -144,8 +144,8 @@ function m111(host) {
   const COL = ['var(--u1)', 'var(--u2)', 'var(--u3)', 'var(--u4)'];
   const $ = shell(host, { label: 'spectator ions', title: 'Who reacts, and who only watches?', sub: 'Four kinds of ion drift in the beaker. Mix them and see which ones find each other.',
     body: `${chips('q', NET.map(x => x.label), 0, 'Solutions')}
-      <svg viewBox="0 0 520 220" role="img" aria-labelledby="m111t"><title id="m111t">Ions drifting in a beaker; the ones that form an insoluble compound sink</title>
-        <rect x="42" y="28" width="436" height="174" fill="color-mix(in srgb, var(--part) 7%, var(--paper))"/><path d="M40 10v188a6 6 0 0 0 6 6h428a6 6 0 0 0 6-6V10" fill="none" stroke="currentColor" stroke-width="1.6"/><g id="m111g" font-family="Source Serif 4, Georgia, serif" font-size="10" font-weight="650" text-anchor="middle"></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 220" role="img" aria-labelledby="m111t"><title id="m111t">Ions drifting in a beaker; the ones that form an insoluble compound sink</title>
+        <rect x="42" y="28" width="436" height="174" fill="color-mix(in srgb, var(--part) 7%, var(--paper))"/><path d="M40 10v188a6 6 0 0 0 6 6h428a6 6 0 0 0 6-6V10" fill="none" stroke="currentColor" stroke-width="1.6"/><g id="m111g" font-family="Source Serif 4, Georgia, serif" font-size="10" font-weight="650" text-anchor="middle"></g></svg></div>
       <p style="margin:8px 0"><button type="button" class="btn2" id="m111b"></button></p>
       <dl class="eqs" id="m111e" aria-live="polite"></dl>` });
   const setup = () => {
@@ -234,7 +234,7 @@ function m112(host) {
   let t = TIT[0], V = 0;
   const $ = shell(host, { label: 'titration', title: 'Titrate an acid of unknown strength', sub: `The burette holds ${MB.toFixed(3)} M NaOH. The flask holds acid and an indicator that turns pink when base is in excess.`,
     body: `${chips('t', TIT.map(x => `${x.Va.toFixed(1)} mL of ${x.f}`), 0, 'Acid in the flask')}
-      <svg viewBox="0 0 520 256" role="img" aria-labelledby="m112t"><title id="m112t">A burette above a flask; the solution in the flask turns pink just past the equivalence point</title><g id="m112g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 256" role="img" aria-labelledby="m112t"><title id="m112t">A burette above a flask; the solution in the flask turns pink just past the equivalence point</title><g id="m112g" ${SVGT}></g></svg></div>
       <p class="ph-readout"><output id="m112ph" for="m112v" aria-label="pH of the solution in the flask">pH 1.00</output> <span id="m112ind">colorless</span></p>
       <div class="ctrl">${slider('m112v', 'NaOH added', 0, 40, 0.1, 0)}</div>
       <p class="margin" id="m112e" aria-live="polite"></p>
@@ -303,11 +303,11 @@ function m113(host) {
   let r = RED[0], k = 0, o = 0;
   const $ = shell(host, { label: 'electron transfer', title: 'Follow the electrons', sub: 'A metal strip stands in a solution. Run the reaction and count what each side loses and gains.',
     body: `${chips('r', RED.map(x => x.label), 0, 'Reaction')}
-      <svg viewBox="0 0 520 226" role="img" aria-labelledby="m113t"><title id="m113t">A metal strip in a solution, beside a number line of oxidation numbers</title><g id="m113g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 226" role="img" aria-labelledby="m113t"><title id="m113t">A metal strip in a solution, beside a number line of oxidation numbers</title><g id="m113g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m113k', 'Run the reaction', 0, 6, 1, 0)}</div>
       <p class="margin" id="m113e" aria-live="polite"></p>
       <p class="lab" style="margin-top:14px">Bookkeeping: find the oxidation number that is not given by a rule</p>
-      ${chips('o', OXN.map(x => x.f), 0, 'Species')}<table class="tally" id="m113o"></table><p class="hint" id="m113h"></p>` });
+      ${chips('o', OXN.map(x => x.f), 0, 'Species')}<div class="scroll"><table class="tally" id="m113o"></table></div><p class="hint" id="m113h"></p>` });
   const draw = () => {
     const f = k / r.steps, blue = r.blue[0] + (r.blue[1] - r.blue[0]) * f, w = 30 - 9 * f, d = r.gas ? 0 : 8 * f;
     const tr = transfer(r, k), nIon = tr.ionsLeft, nNew = tr.formed;
@@ -326,7 +326,7 @@ function m113(host) {
       <path d="M${ax(-1) - 10} 114H${ax(3) + 10}" stroke="currentColor" stroke-width="1.3"/>${[-1, 0, 1, 2, 3].map(n => `<path d="M${ax(n)} 109v10" stroke="currentColor" stroke-width="1.3"/><text x="${ax(n)}" y="134" text-anchor="middle" font-size="12.5">${signed(n)}</text>`).join('')}
       <text x="${ax(1)}" y="22" text-anchor="middle" font-size="12" font-style="italic">oxidation number</text>
       ${arrow(yA, 0, r.ox, 'var(--bad)')}<text x="${ax(1)}" y="${yA - 26}" text-anchor="middle" font-weight="650">${r.M}: 0 → ${signed(r.ox)}, loses ${r.ox} e⁻</text><text x="${ax(1)}" y="${yA - 10}" text-anchor="middle" font-size="12.5">oxidized: the reducing agent</text>
-      ${arrow(yB, r.q, 0, 'var(--good)')}<text x="${ax(1)}" y="${yB + 22}" text-anchor="middle" font-weight="650">${r.el}: ${signed(r.q)} → 0, gains ${r.q} e⁻</text><text x="${ax(1)}" y="${yB + 38}" text-anchor="middle" font-size="12.5">reduced: ${r.ion} is the oxidizing agent</text>`;
+      ${arrow(yB, r.q, 0, 'var(--good)')}<text x="${ax(1)}" y="${yB + 22}" text-anchor="middle" font-weight="650">${r.el}: ${signed(r.q)} → 0, gains ${r.q} e⁻</text><text x="${ax(1) - 5}" y="${yB + 38}" text-anchor="middle" font-size="12.5">reduced: ${r.ion} is the oxidizing agent</text>`;
     $('m113k' + 'o').textContent = `${k} of ${r.steps}`;
     $('m113e').innerHTML = `${esc(r.eq)}<small>So far: ${tr.atoms} ${r.M} atom${tr.atoms === 1 ? ' has' : 's have'} given up ${tr.lost} e⁻, and ${tr.ions} ${r.ion} ion${tr.ions === 1 ? ' has' : 's have'} taken ${tr.gained} e⁻. Electrons lost always equal electrons gained: that is what fixes the coefficients.</small>`;
   };

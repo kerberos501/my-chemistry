@@ -62,7 +62,7 @@ function m410(host) {
       <div class="ctrl">${slider('m410e', 'uncatalysed barrier, Eₐ', 50, 150, 5, ea)}</div>
       <div class="ctrl">${slider('m410c', 'catalysed barrier', 10, 145, 5, eaCat)}</div>
       <div class="m52-row"><p class="lab" aria-hidden="true">Catalysed path drawn as</p>${chips('m410k', ['one step', 'two steps (conceptual)'], two, 'Catalysed path drawn as')}</div>
-      <svg id="m410s" viewBox="0 0 520 280" role="img" aria-labelledby="m410st m410sd"><title id="m410st">Energy profiles of the uncatalysed and catalysed pathways</title><desc id="m410sd"></desc><g id="m410g" font-family="Source Serif 4, Georgia, serif" font-size="13.5" fill="currentColor"></g></svg>
+      <div class="scroll fig-scroll"><svg id="m410s" viewBox="0 0 520 280" role="img" aria-labelledby="m410st m410sd"><title id="m410st">Energy profiles of the uncatalysed and catalysed pathways</title><desc id="m410sd"></desc><g id="m410g" font-family="Source Serif 4, Georgia, serif" font-size="13.5" fill="currentColor"></g></svg></div>
       <div id="m410r" aria-live="polite"></div>
       <div id="m410d"></div>
       <details class="gb-assume"><summary>How much faster? (College)</summary><div id="m410x"></div></details>

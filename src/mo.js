@@ -42,6 +42,7 @@ export const OVERLAP_CASES = Object.freeze([
   Object.freeze({
     id: '2pz-2pz',
     label: '2pz + 2pz (head-on)',
+    labelTex: '$2p_z$ + $2p_z$ (head-on)',
     aoLabel: '2p_z',
     symmetry: 'σ',
     inPhase: Object.freeze({
@@ -66,6 +67,7 @@ export const OVERLAP_CASES = Object.freeze([
   Object.freeze({
     id: '2px-2px',
     label: '2px + 2px (side-on)',
+    labelTex: '$2p_x$ + $2p_x$ (side-on)',
     aoLabel: '2p_x',
     symmetry: 'π',
     inPhase: Object.freeze({
@@ -167,12 +169,24 @@ export const moleculeById = Object.freeze(Object.fromEntries(MOLECULES.map(m => 
 /** Allowed occupancy values for a single orbital slot (Pauli-compliant: at most 2 opposite-spin electrons). */
 export const SLOT_STATES = Object.freeze(['empty', 'up', 'down', 'pair']);
 
+/** Single-barbed electron-spin harpoons matching Lesson 2.10: up = barb left (↿, U+21BF), down = barb right (⇂, U+21C2). */
 export const SLOT_ARROWS = Object.freeze({
   empty: '',
-  up: '↑',
-  down: '↓',
-  pair: '↑↓',
+  up: '↿',
+  down: '⇂',
+  pair: '↿⇂',
 });
+
+/** Mirrored single-barbed SVG harpoon geometry matching Lesson 2.10 (src/model-u2b.js HARPOON):
+ *  up has shaft pointing up with single barb to the LEFT; down is rotated 180° with barb to the RIGHT. */
+export const MO_HARPOON = Object.freeze({ shaft: 18, barbX: 4.5, barbY: 6.5 });
+export function moHarpoon(x, yMid, up) {
+  const { shaft, barbX, barbY } = MO_HARPOON;
+  const s = up ? -1 : 1;
+  const tip = yMid + s * shaft / 2;
+  const tail = yMid - s * shaft / 2;
+  return `M${x} ${tail}V${tip}L${x + s * barbX} ${tip - s * barbY}`;
+}
 
 export function nextSlotState(cur) {
   const i = SLOT_STATES.indexOf(cur);
@@ -388,7 +402,7 @@ export function checkDiagram(moleculeId, charge, occ, orderingId) {
         summary: `Check Hund’s rule in the degenerate ${lv.label} level.`,
         details: pairedEarly
           ? `Place one electron in each degenerate ${lv.label} orbital before pairing them.`
-          : `Give the two electrons in separate degenerate ${lv.label} orbitals parallel spins (both ↑ or both ↓).`,
+          : `Give the two electrons in separate degenerate ${lv.label} orbitals parallel spins (both ↿ or both ⇂).`,
         actual,
         expected,
       };

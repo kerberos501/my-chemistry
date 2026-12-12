@@ -383,13 +383,16 @@ if (typeof document !== 'undefined' && document.body) {
 }
 
 // Anything wider than its space scrolls in its own box, never the page: a maths box (.mx), the shared wrapper of a
-// table or ICE table (.scroll), or, on a narrow screen, a model's frame (section.model). mark() makes such a box
+// table or ICE table (.scroll; a drawing's own wrapper is .scroll.fig-scroll), or, on a narrow screen, a model's frame (section.model). mark() makes such a box
 // reachable by keyboard (a tab stop, so the arrow keys scroll it natively) only while it actually overflows, and names
 // it briefly; a model frame already has its name, so it only gains or loses the tab stop. Nothing else is changed.
 export const SCROLLERS = '.mx, .scroll, section.model';
-const NAMES = { mx: 'Wide equation, scrolls sideways', scroll: 'Wide table, scrolls sideways' };
+const NAMES = { mx: 'Wide equation, scrolls sideways', scroll: 'Wide table, scrolls sideways', fig: 'Wide diagram, scrolls sideways' };
+// A box inside a closed section (other than in its always-visible summary) cannot be reached, so it is never a tab stop,
+// even where the engine still lays it out while the section is closed (Chrome hides it with content-visibility).
+const shut = box => { const d = box.closest('details:not([open])'); return !!d && box.closest('summary')?.parentElement !== d; };
 function mark(box) {
-  const ox = getComputedStyle(box).overflowX, over = (ox === 'auto' || ox === 'scroll') && box.scrollWidth > box.clientWidth + 1, kind = box.classList.contains('mx') ? 'mx' : box.classList.contains('scroll') ? 'scroll' : 'model';
+  const ox = getComputedStyle(box).overflowX, over = !shut(box) && (ox === 'auto' || ox === 'scroll') && box.scrollWidth > box.clientWidth + 1, kind = box.classList.contains('mx') ? 'mx' : box.classList.contains('fig-scroll') ? 'fig' : box.classList.contains('scroll') ? 'scroll' : 'model';
   if (over && !box.hasAttribute('tabindex')) {
     box.tabIndex = 0; box.dataset.scrollable = kind;
     if (NAMES[kind]) { box.setAttribute('role', 'group'); box.setAttribute('aria-label', NAMES[kind]); }
@@ -422,13 +425,21 @@ if (typeof ResizeObserver !== 'undefined' && typeof document !== 'undefined' && 
   // size, so the wrapper is never resized and would keep a stale answer; the contents of each .scroll wrapper are
   // watched as well, and any change in their size re-checks the wrapper.
   const contents = new ResizeObserver(entries => entries.forEach(e => { const box = e.target.parentElement; if (box?.matches('.scroll')) mark(box); }));
-  const watch = n => {
-    (n.matches(SCROLLERS) ? [n] : []).concat([...n.querySelectorAll(SCROLLERS)]).forEach(b => { sizes.observe(b); if (b.matches('.scroll')) for (const c of b.children) contents.observe(c); });
-    if (n.parentElement?.matches('.scroll')) contents.observe(n);
-    if (native) n.querySelectorAll('msqrt, mroot').forEach(q => q.firstElementChild && sizes.observe(q.firstElementChild));
-  };
   const due = new Set(); let queued = false;
   const flush = () => { queued = false; due.forEach(b => b.isConnected && mark(b)); due.clear(); };
+  const recheck = boxes => { boxes.forEach(b => due.add(b)); if (due.size && !queued) { queued = true; requestAnimationFrame(flush); } };
+  const watch = n => {
+    const boxes = (n.matches(SCROLLERS) ? [n] : []).concat([...n.querySelectorAll(SCROLLERS)]);
+    boxes.forEach(b => { sizes.observe(b); if (b.matches('.scroll')) for (const c of b.children) contents.observe(c); });
+    if (n.parentElement?.matches('.scroll')) contents.observe(n);
+    if (native) n.querySelectorAll('msqrt, mroot').forEach(q => q.firstElementChild && sizes.observe(q.firstElementChild));
+    recheck(boxes);   // checked once as it appears, even if no size change is ever reported for it
+  };
+  // A box inside a closed section ("What the model assumes", a worked example) has no size until the section opens, and
+  // not every engine reports that change to a ResizeObserver, so the boxes in a section are re-checked when it opens or
+  // closes, and every box when the window changes size (a phone turned, a window narrowed, the text zoomed).
+  document.addEventListener('toggle', e => { if (e.target instanceof Element && e.target.matches('details')) recheck([...e.target.querySelectorAll(SCROLLERS)]); }, true);
+  addEventListener('resize', () => recheck([...document.querySelectorAll(SCROLLERS)]));
   new MutationObserver(records => {
     for (const r of records) {
       for (const n of r.addedNodes) if (n.nodeType === 1) watch(n);
@@ -440,23 +451,36 @@ if (typeof ResizeObserver !== 'undefined' && typeof document !== 'undefined' && 
 }
 // Three or more spaces between equations in a key-equation line become a gap the line can wrap at.
 const SEG = /\\\$|\$\$([^$]+)\$\$|\$([^$]+)\$/g;
+// Inline single-barbed electron-spin harpoons matching Lesson 2.10 / MO Builder geometry (shaft 18, barb 4.5 × 6.5).
+// Keeps original Unicode in source data, plain(), and copyable .sr text while avoiding STIX Two Math's descender drop
+// (yMin = −160) and 3.2× asymmetric sidebearings (lsb 70 vs 227) in running body text.
+const HARP_STROKE = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const HARP_SVG = {
+  '↿': `<span class="mo-harp-inline" data-spin="up"><svg class="mo-harp-svg" viewBox="0 0 11 22" aria-hidden="true" focusable="false"><path class="harpoon up" d="M7.75 20V2L3.25 8.5" ${HARP_STROKE}/></svg><span class="sr">↿</span></span>`,
+  '⇂': `<span class="mo-harp-inline" data-spin="down"><svg class="mo-harp-svg" viewBox="0 0 11 22" aria-hidden="true" focusable="false"><path class="harpoon down" d="M3.25 2V20L7.75 13.5" ${HARP_STROKE}/></svg><span class="sr">⇂</span></span>`,
+  '↿⇂': `<span class="mo-harp-inline" data-spin="pair"><svg class="mo-harp-svg" viewBox="0 0 20 22" aria-hidden="true" focusable="false"><path class="harpoon up" d="M7.25 20V2L2.75 8.5" ${HARP_STROKE}/><path class="harpoon down" d="M12.75 2V20L17.25 13.5" ${HARP_STROKE}/></svg><span class="sr">↿⇂</span></span>`,
+};
+const escRich = s => {
+  const e = escText(s);
+  return e.includes('↿') || e.includes('⇂') ? e.replace(/↿⇂|↿|⇂/g, m => HARP_SVG[m]) : e;
+};
 /** True if a string contains maths. */
 export const hasMath = s => /(^|[^\\])\$/.test(String(s ?? ''));
 /** HTML for a string of the book's text: text escaped exactly as before, maths between $ signs typeset. */
 export function rich(s) {
   const str = String(s ?? '');
-  if (!str.includes('$')) return escText(str);
+  if (!str.includes('$')) return escRich(str);
   // A key-equation line lists several equations separated by wide spaces: each (with its label, such as "BCC:") is
   // kept together as one group, and the line wraps between groups.
   if (/ {3,}/.test(str)) return str.split(/ {3,}/).map(g => `<span class="eqg">${rich(g)}</span>`).join('<span class="gap"> </span>');
   let out = '', last = 0;
   for (const m of str.matchAll(SEG)) {
-    out += escText(str.slice(last, m.index)); last = m.index + m[0].length;
+    out += escRich(str.slice(last, m.index)); last = m.index + m[0].length;
     if (m[0] === '\\$') { out += '$'; continue; }
     const src = m[1] ?? m[2], display = m[1] !== undefined;
     out += native ? typeset(src, display) : `<span class="mfb">${escText(linear(src))}</span>`;
   }
-  return out + escText(str.slice(last));
+  return out + escRich(str.slice(last));
 }
 /** Plain text for a string of the book's text: maths replaced by its linear form (for docs, titles and search). */
 export function plain(s) {

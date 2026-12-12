@@ -56,7 +56,7 @@ function mount(host) {
       <div class="ctrl">${slider('m85a', 'log₁₀ of the anode-side ion concentration', LOG_RANGE[0], LOG_RANGE[1], 0.1, la)}</div>
       <div class="ctrl">${slider('m85c', 'log₁₀ of the cathode-side ion concentration', LOG_RANGE[0], LOG_RANGE[1], 0.1, lc)}</div>
       <div id="m85r" aria-live="polite"></div>
-      <svg id="m85g" viewBox="0 0 520 280" role="img" aria-labelledby="m85gt m85gd"><title id="m85gt">E against log₁₀Q</title><desc id="m85gd"></desc><g id="m85gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m85g" viewBox="0 0 520 280" role="img" aria-labelledby="m85gt m85gd"><title id="m85gt">E against log₁₀Q</title><desc id="m85gd"></desc><g id="m85gg" ${SVGT}></g></svg></div>
       <div id="m85d"></div>
       <h3 class="m81-why">Run-down (0.100 L in each compartment)</h3>
       <div class="ctrl">${slider('m85p', 'progress toward equilibrium (not time), %', 0, 100, 1, 0)}</div>

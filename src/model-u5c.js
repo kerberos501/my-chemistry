@@ -198,10 +198,10 @@ function mountReactor(host, lesson) {
       <p class="m54-state" id="rcs"></p>
       <p class="lab" aria-hidden="true">Vessel</p>${chips('vm', ['Fixed volume', 'Fixed pressure (piston)'], 0, 'Vessel')}
       <div id="rcc" class="rc-ctrl"></div>
-      <svg viewBox="0 0 520 96" role="img" aria-labelledby="rcnt"><title id="rcnt">Q and K before, immediately after and at the new equilibrium, on a logarithmic number line</title><g id="rcn" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 96" role="img" aria-labelledby="rcnt"><title id="rcnt">Q and K before, immediately after and at the new equilibrium, on a logarithmic number line</title><g id="rcn" ${SVGT}></g></svg></div>
       <p class="margin" id="rce" aria-live="polite"></p>
       <div id="rct"></div>
-      <svg viewBox="0 0 520 140" role="img" aria-labelledby="rcrt"><title id="rcrt">An illustrative approach to the new equilibrium (a visualization, not measured kinetics)</title><g id="rcr" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 140" role="img" aria-labelledby="rcrt"><title id="rcrt">An illustrative approach to the new equilibrium (a visualization, not measured kinetics)</title><g id="rcr" ${SVGT}></g></svg></div>
       <div class="gb-run"><button class="btn2 ghost" type="button" id="rcreset">Start again</button></div>
       <details class="gb-assume"><summary>What the model assumes</summary><ul>
         <li>Every K and ΔH° is an illustrative practice value with the correct sign, not a measured constant. Gas K values are given in atm; the engine works with a standard pressure of 1 bar and converts (K(bar) = K(atm) × 1.01325^Δn).</li>

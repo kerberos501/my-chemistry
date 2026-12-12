@@ -37,7 +37,7 @@ function m48(host) {
   const $ = shell(host, { label: 'energy profiles', title: 'Read the hill, not the drop',
     sub: 'Activation energy is measured from the valley before each peak. ΔH, the overall drop, says nothing about speed. The energies are illustrative, not measured data.',
     body: `${chips('k', PROFILES.map(p => p.name), 0, 'Profiles')}
-      <svg viewBox="0 0 520 230" role="img" aria-labelledby="m48t"><title id="m48t">Energy profiles: potential energy against reaction progress</title><g id="m48g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 230" role="img" aria-labelledby="m48t"><title id="m48t">Energy profiles: potential energy against reaction progress</title><g id="m48g" ${SVGT}></g></svg></div>
       <p class="margin" id="m48e" aria-live="polite"></p><div id="m48d"></div>` });
   const draw = () => {
     const P = PROFILES[k], n = P.panels.length, W = 500 / n, Y = e => 112 - e * 0.95;
@@ -117,7 +117,7 @@ function m49(host) {
       <div class="ctrl">${slider('m49a', '[A]', 0.1, 1, 0.05, conc[0])}${slider('m49b', '[B]', 0.1, 1, 0.05, conc[1])}</div>
       <p class="lab" aria-hidden="true">How much faster the fast steps are</p>
       ${chips('s', SPEEDS.map(s => `${s}×`), sp, 'How much faster the fast steps are')}
-      <svg viewBox="0 0 520 170" role="img" aria-labelledby="m49t"><title id="m49t">Bars comparing the simulated rate when each reactant is doubled</title><g id="m49g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 170" role="img" aria-labelledby="m49t"><title id="m49t">Bars comparing the simulated rate when each reactant is doubled</title><g id="m49g" ${SVGT}></g></svg></div>
       <p class="margin" id="m49e" aria-live="polite"></p><div id="m49d"></div>
       <details class="gb-assume"><summary>What the simulation assumes</summary><ul>
         <li>Hypothetical species, constant temperature and volume, and arbitrary but consistent units (M and s).</li>

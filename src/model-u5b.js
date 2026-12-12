@@ -30,7 +30,7 @@ function m54(host) {
     body: `${chips('rx', REACTIONS54.map(r => `$${r.tex}$`), 0, 'Reaction')}
       <p class="m54-state" id="m54s"></p>
       <div class="ctrl">${slider('m54k', 'log K', -12, 12, 0.5, logK)}${slider('m54c', 'Starting concentration (log scale)', -3, 1, 0.1, logc)}</div>
-      <svg viewBox="0 0 520 150" role="img" aria-labelledby="m54t"><title id="m54t">Bars for the equilibrium concentration of each species</title><g id="m54g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 150" role="img" aria-labelledby="m54t"><title id="m54t">Bars for the equilibrium concentration of each species</title><g id="m54g" ${SVGT}></g></svg></div>
       <p class="margin" id="m54e" aria-live="polite"></p><div id="m54d"></div>
       <h3 class="m52-h">Change the equation</h3>
       ${chips('op', OPS, 0, 'Change the equation')}
@@ -163,7 +163,7 @@ function m56(host) {
       <p class="m54-state" id="m56s"></p>
       <div class="ctrl" id="m56c"></div>
       <p class="lab" aria-hidden="true">Your prediction</p>${chips('pr', DIRS.map(d => d[1]), -1, 'Your prediction')}
-      <svg viewBox="0 0 520 96" role="img" aria-labelledby="m56t"><title id="m56t">Q and K on a logarithmic number line</title><g id="m56g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 96" role="img" aria-labelledby="m56t"><title id="m56t">Q and K on a logarithmic number line</title><g id="m56g" ${SVGT}></g></svg></div>
       <p class="margin" id="m56e" aria-live="polite"></p>
       <div class="gb-run"><button class="btn2" type="button" id="m56go">Let it react</button></div>
       <div id="m56d"></div>

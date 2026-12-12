@@ -4,7 +4,7 @@ const BASE = 'https://openstax.org/books/chemistry-2e/pages/';
 const S = {
   '1.5': ['1.5 Measurement Uncertainty, Accuracy, and Precision', '1-5-measurement-uncertainty-accuracy-and-precision'],
   '2.1': ['2.1 Early Ideas in Atomic Theory', '2-1-early-ideas-in-atomic-theory'], '2.7': ['2.7 Chemical Nomenclature', '2-7-chemical-nomenclature'],
-  '3.1': ['3.1 Formula Mass and the Mole Concept', '3-1-formula-mass-and-the-mole-concept'], '3.3': ['3.3 Molarity', '3-3-molarity'],
+  '3.1': ['3.1 Formula Mass and the Mole Concept', '3-1-formula-mass-and-the-mole-concept'], '3.3': ['3.3 Molarity', '3-3-molarity'], '3.4': ['3.4 Other Units for Solution Concentrations', '3-4-other-units-for-solution-concentrations'],
   '4.1': ['4.1 Writing and Balancing Chemical Equations', '4-1-writing-and-balancing-chemical-equations'], '4.2': ['4.2 Classifying Chemical Reactions', '4-2-classifying-chemical-reactions'],
   '4.3': ['4.3 Reaction Stoichiometry', '4-3-reaction-stoichiometry'], '4.4': ['4.4 Reaction Yields', '4-4-reaction-yields'],
   '5.1': ['5.1 Energy Basics', '5-1-energy-basics'], '5.2': ['5.2 Calorimetry', '5-2-calorimetry'], '5.3': ['5.3 Enthalpy', '5-3-enthalpy'],
@@ -37,6 +37,7 @@ const MAP = {
   '7.1': '16.2', '7.2': '16.3', '7.3': '16.3', '7.4': '16.4', '7.5': '12.7', '7.6': '16.4', '7.7': '16.4',
   '8.1': '17.1', '8.2': '17.2', '8.3': '17.3', '8.4': '17.4', '8.5': '17.4', '8.6': '17.7',
   '9.1': '8.4', '9.2': '8.4', '9.3': '8.4',
+  '10.1': '1.5', '10.2': '1.5', '10.3': '3.4',
 };
 /** The OpenStax section to read alongside a lesson: { title, url }, or undefined. */
 export const readMore = id => (MAP[id] ? { title: S[MAP[id]][0], url: BASE + S[MAP[id]][1] } : undefined);

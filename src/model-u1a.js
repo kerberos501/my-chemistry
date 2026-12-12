@@ -98,7 +98,7 @@ function m13(host) {
   const $ = shell(host, { label: 'ion tiles', title: 'Build a formula from ion tiles', sub: 'Each tile is as wide as its charge. Add tiles until the two rows are the same length.',
     body: `<div class="pick"><label>Cation <select id="m13c">${opt(CAT, c, 1)}</select></label>${step('c', 'cation')}
       <label>Anion <select id="m13a">${opt(AN, a, -1)}</select></label>${step('a', 'anion')}</div>
-      <svg viewBox="0 0 520 132" role="img" aria-labelledby="m13t"><title id="m13t">A row of cation tiles above a row of anion tiles</title><g id="m13g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 132" role="img" aria-labelledby="m13t"><title id="m13t">A row of cation tiles above a row of anion tiles</title><g id="m13g" ${SVGT}></g></svg></div>
       <p class="margin" id="m13r" aria-live="polite"></p>
       <p class="challenge"><b>Challenge.</b> Build aluminum sulfate. How many of each ion does one formula unit need, and where do the brackets go? <span id="m13d"></span></p>` });
   const U = 27, X0 = 16;
@@ -146,7 +146,7 @@ function m14(host) {
   const pick = k => `<label>${k ? 'Right' : 'Left'} pan <select data-s="${k}">${SUBS.map((s, i) => `<option value="${i}"${i === sel[k] ? ' selected' : ''}>${s.name} (${subn(s.f)})</option>`).join('')}</select></label>`;
   const $ = shell(host, { label: 'counting by weighing', title: 'Same mass, different count', sub: 'Both pans hold the same mass. Each dot is 0.1 mol: 6.022 × 10²² particles.',
     body: `<div class="pick">${pick(0)}${pick(1)}</div>
-      <svg viewBox="0 0 520 220" role="img" aria-labelledby="m14t"><title id="m14t">Two pans holding the same mass of two substances, drawn as dots of 0.1 mol each</title><g id="m14g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 220" role="img" aria-labelledby="m14t"><title id="m14t">Two pans holding the same mass of two substances, drawn as dots of 0.1 mol each</title><g id="m14g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m14r', 'Mass in each pan', 1, 100, 0.1, mass)}</div>
       <p class="margin" id="m14e" aria-live="polite"></p>
       <div id="m14d2"></div>
@@ -194,7 +194,7 @@ function m15(host) {
     body: `${chips('e', EQS.map(q => [...q.L, ...q.R].map(s => s[0]).join(' · ')), 0, 'Equation')}
       <div class="eqrow" id="m15q"></div>
       <div class="pans"><div><p class="lab">Reactants</p><div class="pan" id="m15l"></div></div><div><p class="lab">Products</p><div class="pan" id="m15p"></div></div></div>
-      <table class="tally" id="m15t"></table><p class="margin" id="m15r" aria-live="polite"></p>` });
+      <div class="scroll"><table class="tally" id="m15t"></table></div><p class="margin" id="m15r" aria-live="polite"></p>` });
   const draw = () => {
     const q = EQS[e], sp = [...q.L, ...q.R], nL = q.L.length;
     $('m15q').innerHTML = sp.map(([f, , st], i) => `${i === nL ? '<span class="arrow">→</span>' : i ? '<span class="arrow">+</span>' : ''}<span class="term"><span class="stepper"><button type="button" data-k="${i}-" aria-label="Lower the coefficient of ${f}">−</button><output>${k[i]}</output><button type="button" data-k="${i}+" aria-label="Raise the coefficient of ${f}">+</button></span><b>${f}${st ? `<span style="font-weight:400">(${st})</span>` : ''}</b></span>`).join('');
@@ -227,7 +227,7 @@ function m16(host) {
   let p = 0, g = 10.0;
   const $ = shell(host, { label: 'the mole bridge', title: 'Cross the bridge: grams, moles, moles, grams', sub: 'Pick a reaction and a starting mass. Every mass-to-mass problem crosses the same three spans.',
     body: `${chips('p', BR.map(r => r.eq), 0, 'Reaction')}
-      <svg viewBox="0 0 520 190" role="img" aria-labelledby="m16t"><title id="m16t">A bridge of four piers: grams of A, moles of A, moles of B, grams of B</title><g id="m16g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 190" role="img" aria-labelledby="m16t"><title id="m16t">A bridge of four piers: grams of A, moles of A, moles of B, grams of B</title><g id="m16g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m16r', 'Starting mass', 1, 100, 0.1, g)}</div>
       <p class="margin" id="m16e" aria-live="polite"></p>
       <div id="m16d"></div>
@@ -268,7 +268,7 @@ function m17(host) {
   let r = LIM[0], nA = r.nA, nB = r.nB, prog = 0;
   const $ = shell(host, { label: 'limiting reactant', title: 'Which hopper empties first?', sub: 'Set the moles of each reactant, then run the reaction. The hoppers drain in the ratio of the equation.',
     body: `${chips('r', LIM.map(x => x.eq), 0, 'Reaction')}
-      <svg viewBox="0 0 520 226" role="img" aria-labelledby="m17t"><title id="m17t">Two reactant hoppers and a product jar, with a bar for moles divided by coefficient under each reactant</title><g id="m17g" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg viewBox="0 0 520 226" role="img" aria-labelledby="m17t"><title id="m17t">Two reactant hoppers and a product jar, with a bar for moles divided by coefficient under each reactant</title><g id="m17g" ${SVGT}></g></svg></div>
       <div class="ctrl">${slider('m17a', 'Reactant 1', 0.5, 5, 0.1, nA)}${slider('m17b', 'Reactant 2', 0.5, 5, 0.1, nB)}${slider('m17p', 'Run the reaction', 0, 100, 1, 0)}</div>
       <p class="margin" id="m17e" aria-live="polite"></p>
       <div id="m17t2"></div>

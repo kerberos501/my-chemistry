@@ -12,7 +12,7 @@
 :root {
   --bench: #27312f; --paper: #f8f4e9; --paper-2: #efe8d6; --rule: rgba(46, 92, 110, 0.13);
   --ink: #1c2433; --ink-2: #4c5566; --line: rgba(28, 36, 51, 0.16);
-  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --u9: #2e5b78; --part: var(--u1);
+  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --u9: #2e5b78; --u10: #4a4a9c; --part: var(--u1);
   --good: #23794c; --bad: #a8321f; --hi: #f2d24b;
   --serif: "Book Superscripts", "Source Serif 4", "STIX Two Math", Georgia, "Times New Roman", serif; --hand: "Book Superscripts", "Caveat", "Segoe Script", cursive;
   color-scheme: light;
@@ -20,19 +20,19 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bench: #141a19; --paper: #23272b; --paper-2: #2b3035; --rule: rgba(150, 190, 205, 0.09);
     --ink: #ece7da; --ink-2: #b3b0a6; --line: rgba(236, 231, 218, 0.18);
-    --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --u9: #7db4d8; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
+    --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --u9: #7db4d8; --u10: #aeaef0; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
 }
 :root[data-theme="dark"] { --bench: #141a19; --paper: #23272b; --paper-2: #2b3035; --rule: rgba(150, 190, 205, 0.09);
   --ink: #ece7da; --ink-2: #b3b0a6; --line: rgba(236, 231, 218, 0.18);
-  --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --u9: #7db4d8; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
+  --u1: #6fb0ec; --u2: #f0935c; --u3: #6cc795; --u4: #c58fdb; --u5: #5cc3cf; --u6: #e994b0; --u7: #f0b468; --u8: #cdd27a; --u9: #7db4d8; --u10: #aeaef0; --good: #6cc795; --bad: #f08a78; --hi: #6b5a12; color-scheme: dark; }
 /* Printing always uses the light colours, whatever the screen theme, so text and equations print dark on white paper. */
 @media print { :root:root, :root:root[data-theme="dark"] { --bench: #fff; --paper: #fff; --paper-2: #f3efe4; --rule: rgba(46, 92, 110, 0.13); --ink: #1c2433; --ink-2: #4c5566; --line: rgba(28, 36, 51, 0.16);
-  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --u9: #2e5b78; --good: #23794c; --bad: #a8321f; --hi: #f2d24b; color-scheme: light; } }
+  --u1: #1c63a8; --u2: #c2531a; --u3: #23794c; --u4: #74308c; --u5: #0b6f7c; --u6: #9b3b5a; --u7: #8a4b08; --u8: #5c6110; --u9: #2e5b78; --u10: #4a4a9c; --good: #23794c; --bad: #a8321f; --hi: #f2d24b; color-scheme: light; } }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bench); color: var(--ink); font: 400 17px/1.55 var(--serif); -webkit-font-smoothing: antialiased; }
-[data-u="u1"] { --part: var(--u1); } [data-u="u2"] { --part: var(--u2); } [data-u="u3"] { --part: var(--u3); } [data-u="u4"] { --part: var(--u4); } [data-u="u5"] { --part: var(--u5); } [data-u="u6"] { --part: var(--u6); } [data-u="u7"] { --part: var(--u7); } [data-u="u8"] { --part: var(--u8); } [data-u="u9"] { --part: var(--u9); }
+[data-u="u1"] { --part: var(--u1); } [data-u="u2"] { --part: var(--u2); } [data-u="u3"] { --part: var(--u3); } [data-u="u4"] { --part: var(--u4); } [data-u="u5"] { --part: var(--u5); } [data-u="u6"] { --part: var(--u6); } [data-u="u7"] { --part: var(--u7); } [data-u="u8"] { --part: var(--u8); } [data-u="u9"] { --part: var(--u9); } [data-u="u10"] { --part: var(--u10); }
 a { color: var(--part); text-underline-offset: 0.15em; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--part); outline-offset: 2px; border-radius: 4px; }
@@ -100,8 +100,23 @@ ol.steps li[hidden] { display: none; }
 .model { background: var(--paper); border: 1px solid var(--line); border-radius: 5px; padding: 14px 16px 16px; margin-bottom: 16px; }
 .model h2 { font: 620 16px/1.3 var(--serif); margin-bottom: 4px; } .model .sub { font-size: 14.5px; color: var(--ink-2); margin-bottom: 8px; }
 .model svg { display: block; width: 100%; height: auto; }
-.model .ctrl { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 12px; align-items: center; font-size: 15px; margin-top: 6px; }
-.model input[type=range] { width: 100%; accent-color: var(--part); }
+/* Slider rows (.ctrl holds label, range, value triples). In a grid, auto tracks grow to their content before a 1fr
+   track gets anything, and a range input at width 100% asks for no width of its own, so a long label plus a wide value
+   used to leave the slider a few pixels wide. Now the label and value columns are capped (they wrap instead) and the
+   slider keeps at least 9rem; the value column keeps 8.5em, so the track does not change length as the value's text
+   changes while it is dragged; where the box holding the row is narrower than 36rem each label and value share a line
+   above a full-width slider. The model panel is a size container, so a narrow column on a wide screen stacks too, and
+   so is a fieldset that holds a slider row (lesson 4.15 puts two side by side): the nearest one decides. */
+.model, .model fieldset:has(> .ctrl) { container-type: inline-size; }
+.model .ctrl { display: grid; grid-template-columns: fit-content(32%) minmax(9rem, 1fr) fit-content(28%); gap: 6px 12px; align-items: center; font-size: 15px; margin-top: 6px; }
+.model .ctrl > output { min-width: 8.5em; font-variant-numeric: tabular-nums; }
+@container (max-width: 36rem) {
+  .model .ctrl { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); grid-auto-flow: row dense; row-gap: 2px; }
+  .model .ctrl > label { grid-column: 1; }
+  .model .ctrl > output { grid-column: 2; min-width: 0; text-align: right; }
+  .model .ctrl > input[type=range] { grid-column: 1 / -1; margin-bottom: 8px; }
+}
+.model input[type=range] { width: 100%; min-width: 0; margin-inline: 0; accent-color: var(--part); }
 .model .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
 .model .chips button { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 11px; cursor: pointer; font-size: 14.5px; }
 .model .chips button[aria-pressed="true"] { background: var(--part); border-color: var(--part); color: var(--paper); }
@@ -172,6 +187,9 @@ ol.steps li[hidden] { display: none; }
 .model .big .sf { color: var(--part); font-weight: 700; border-bottom: 2.5px solid var(--part); } .model .big .sf.amb { border-bottom-style: dotted; opacity: 0.7; } .model .big .ns { color: var(--ink-2); opacity: 0.6; }
 .btn2.sm { padding: 3px 9px; font-size: 13.5px; }
 .model .pick { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 15px; margin-bottom: 8px; }
+/* A picker label holding a select ("Piston [fixed: you set the volume]") may wrap, with the select on its own line and as
+   wide as the panel allows, so neither crosses the panel edge on a narrow screen (4.11, 4.12 at 320 px). */
+.model .pick > label { max-width: 100%; }
 .model select { font: inherit; color: inherit; background: var(--paper); border: 1.5px solid var(--line); border-radius: 5px; padding: 4px 6px; max-width: 100%; }
 .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--paper); }
 .stepper button { border: 0; background: none; width: 28px; height: 28px; cursor: pointer; font-size: 17px; line-height: 1; color: var(--part); font-weight: 700; } .stepper button:hover { background: color-mix(in srgb, var(--part) 12%, transparent); }
@@ -202,7 +220,20 @@ form.challenge { align-items: center; }
 .rq .parts { display: grid; gap: 7px; margin-bottom: 8px; } .rq .parts label { display: flex; gap: 10px; align-items: center; } .rq .parts input { width: 5.5em; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 5px; background: var(--paper); } .rq .parts input.right-ans { border-color: var(--good); } .rq .parts input.wrong-ans { border-color: var(--bad); }
 .rq .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; } .rq .key { font: 600 20px/1.3 var(--hand); color: var(--part); margin-top: 8px; }
 .revlink { margin-top: 10px; font-size: 15.5px; } .revlink a { font-weight: 600; } .practice { font-size: 15px; }
+/* On a narrow screen a 520-wide model drawing keeps a 430 px minimum so its labels stay readable, and scrolls sideways
+   inside its own box (.scroll.fig-scroll, a named tab stop only while it overflows, src/math.js), the pattern first
+   used for the Part 9 MO drawings. A panel holding such a box does not scroll as a whole, so its headings,
+   instructions, controls, readouts, feedback and tables stay within the panel width and no table scrolls inside a
+   scrolling panel. A panel without one keeps overflow-x: auto as a fallback, so nothing is ever cut off. */
+.fig-scroll { overflow-x: auto; }
 @media (max-width: 560px) { .model { overflow-x: auto; } .model svg[viewBox^="0 0 520"] { min-width: 430px; } .pans { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { section.model:has(.fig-scroll) { overflow-x: visible; } }
+/* Lesson 10.3 unit map: two layouts of the same drawing (src/model-u10a.js). A model narrower than 460 px shows the tall,
+   stacked one, so its labels keep a readable size instead of shrinking or scrolling; a wider model and print show the
+   wide one. The hidden layout is display:none, so it is neither seen nor read out. */
+.unit-map .um-tall svg { max-width: 340px; margin: 0 auto; }
+.unit-map .um-tall { display: none; }
+@container (max-width: 459px) { .unit-map .um-wide { display: none; } .unit-map .um-tall { display: block; } }
 
 /* Part 2 models */
 .qrow { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 6px; font-size: 14.5px; } .qrow > span { min-width: 2em; font-weight: 650; color: var(--part); }
@@ -289,8 +320,9 @@ table.gs-what thead th { color: var(--ink-2); font-size: 13px; border-bottom: 1.
 
 /* the gas-stoichiometry bridge (model 4.13) */
 .sb-eq { font: 560 17px/1.4 var(--serif); margin: 2px 0 8px; }
-.sb-ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 8px; }
-.sb-end { border: 1px solid var(--line); border-radius: 5px; padding: 6px 10px 8px; margin: 0; display: grid; gap: 5px; font-size: 14.5px; }
+/* On a 320 px screen the panel is narrower than 230 px, so each fieldset of a .sb-ends row (4.13 bridge ends and the other Part 4 gas panels) takes the full width instead of crossing the panel edge. */
+.sb-ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; margin-bottom: 8px; }
+.sb-end { border: 1px solid var(--line); border-radius: 5px; padding: 6px 10px 8px; margin: 0; min-width: 0; display: grid; gap: 5px; font-size: 14.5px; }
 .sb-end legend { font-weight: 620; color: var(--part); padding: 0 4px; }
 .sb-in { display: grid; gap: 5px; } .sb-end input { padding: 3px 6px; border: 1.5px solid var(--line); border-radius: 4px; background: var(--paper); width: 6em; }
 .sb-note { font-size: 14.5px; color: var(--ink-2); margin-top: 6px; }
@@ -325,7 +357,7 @@ table.gs-what thead th { color: var(--ink-2); font-size: 13px; border-bottom: 1.
 .gb-key .ln.dash { background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 9px); }
 .sb-end.off { opacity: .55; }
 /* 4.16 real gases */
-.rg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; align-items: start; margin-top: 8px; }
+.rg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; align-items: start; margin-top: 8px; }
 .rg-pic { max-width: 220px; justify-self: center; }
 .model .ctrl[hidden] { display: none; }
 .rg-pic { margin: 0 auto; } .rg-pic figcaption { font-size: 13.5px; color: var(--ink-2); font-style: italic; margin-top: 4px; }
@@ -521,8 +553,35 @@ foreignObject .svgm { font-family: var(--serif); color: inherit; white-space: no
 .mo-slot:hover { border-color: var(--part); }
 .mo-slot[data-state="up"], .mo-slot[data-state="down"], .mo-slot[data-state="pair"] { border-color: var(--part); background: color-mix(in srgb, var(--part) 10%, var(--paper)); }
 .mo-sl-name { font-size: 12.5px; color: var(--ink-2); line-height: 1.2; }
-.mo-sl-arr { font-size: 17px; font-weight: 700; color: var(--part); min-height: 22px; line-height: 1.2; }
+.mo-sl-arr { display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; color: var(--part); min-height: 24px; line-height: 1.2; }
+.mo-harp-icon, .model svg.mo-harp-icon { display: block; width: 28px; height: 24px; }
+.mo-harp-inline { display: inline; position: relative; white-space: nowrap; }
+.mo-harp-svg, .model svg.mo-harp-svg { display: inline-block; height: 0.96em; width: auto; vertical-align: -0.11em; overflow: visible; }
+/* Each degenerate group stays on one line and copies as one line ("↿, ↿"): the group is inline and each orbital box
+   inline-block, never flex, and its hidden text stays in the line (not absolutely positioned), because a flex item or
+   an out-of-flow box is copied as a line of its own. The comma between boxes is transparent in-flow text. */
+.mo-occ-group { display: inline; white-space: nowrap; }
+.mo-occ-slot { display: inline-block; min-width: 2.1em; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper-2); line-height: 1.25; white-space: nowrap; text-align: center; vertical-align: middle; }
+.mo-occ-slot .mo-harp-inline > .sr { position: static; display: inline-block; width: 0; height: auto; overflow: visible; clip-path: none; color: transparent; vertical-align: top; }
+.mo-occ-sep { color: transparent; }
+/* 9.1 overlap table: the AO pair row headers mix plain text (2s) and maths (2p_z), which MathML draws at normal weight,
+   so the whole column is set at normal weight to look alike. */
+.mo-ov-tab tbody th { font-weight: 400; }
+.mo-occ-slot[data-state="empty"] { color: var(--ink-2); font-size: 12.5px; }
 @media print {
   .mo-slots { display: none; }
+  .mo-harp-svg { color: inherit; }
+  .mo-occ-slot { background: none; border-color: #666; }
   section.model svg#m9ovsvg, section.model svg#m9svg { break-inside: avoid; max-width: 100%; height: auto; }
+  .fig-scroll { overflow: visible; }
+}
+
+/* Part 10 quantitative-work bench */
+.quant-row { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0; font-size: 15px; }
+.quant-row input { font: inherit; width: 6.5em; padding: 3px 6px; border: 1.5px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); }
+.quant-sl { margin: 6px 0; }
+@media print {
+  .quant-row, .quant-sl { display: none; }
+  section.model svg#m10rsvg, section.model svg#m10csvg, section.model svg#m10nsvg { break-inside: avoid; max-width: 100%; height: auto; }
+  .unit-map .um-wide { display: block; } .unit-map .um-tall { display: none; }
 }

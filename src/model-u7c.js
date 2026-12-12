@@ -37,7 +37,7 @@ function mount(host) {
     body: `<div id="m75rx"></div><div id="m75d"></div>
       <div class="pick"><button type="button" class="btn2" id="m75cat" aria-pressed="false">Show the catalyzed pathway</button><button type="button" class="btn2 ghost" id="m75reset">Reset</button></div>
       <div id="m75p" class="m53-w" aria-live="polite"></div>
-      <svg id="m75g" viewBox="0 0 520 260" role="img" aria-labelledby="m75gt"><title id="m75gt">Energy profile with and without the catalyst</title><g id="m75gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m75g" viewBox="0 0 520 260" role="img" aria-labelledby="m75gt"><title id="m75gt">Energy profile with and without the catalyst</title><g id="m75gg" ${SVGT}></g></svg></div>
       <div id="m75r" aria-live="polite"></div>
       <div id="m75t"></div>
       <div class="gb-read"><p class="gb-p"><span class="lab">Favorability is a separate question</span><b>ΔG decides whether the reaction is favorable</b><small>ΔG = ΔH − TΔS needs entropy, which an energy profile does not show, so no ΔG can be read from this picture. A catalyst changes neither ΔG° nor K (lessons 7.4 and 7.6).</small></p></div>

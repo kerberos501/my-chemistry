@@ -22,6 +22,7 @@ export const EXAMS = [
   { id: 'E7', title: 'Exam 7', topic: 'Thermodynamics: entropy and Gibbs energy', unit: 'u7' },
   { id: 'E8', title: 'Exam 8', topic: 'Electrochemistry', unit: 'u8' },
   { id: 'E9', title: 'Part 9 Check', topic: 'Molecular orbital theory', unit: 'u9' },
+  { id: 'E10', title: 'Part 10 Check', topic: 'Quantitative work and solution concentrations', unit: 'u10' },
 ];
 
 /** Topics a full AP® Chemistry course (or a typical general chemistry course) includes that this course does not teach.

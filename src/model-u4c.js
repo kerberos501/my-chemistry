@@ -39,7 +39,7 @@ export function graph(spec) {
   for (const m of spec.marks ?? []) inner += `<circle cx="${f(X(m.x))}" cy="${f(Y(m.y))}" r="${m.r ?? 5}" fill="none" stroke="currentColor" stroke-width="2"/>${m.label ? `<text x="${f(X(m.x) + (m.dx ?? 8))}" y="${f(Y(m.y) + (m.dy ?? -8))}" font-size="11.5">${esc(m.label)}</text>` : ''}`;
   return g + `<g clip-path="url(#${spec.id}c)">${inner}</g>`;
 }
-const svgBox = (id, title) => `<svg id="${id}" viewBox="0 0 520 280" role="img" aria-labelledby="${id}t ${id}d"><title id="${id}t">${esc(title)}</title><desc id="${id}d"></desc><g id="${id}g" ${SVGT}></g></svg>`;
+const svgBox = (id, title) => `<div class="scroll fig-scroll"><svg id="${id}" viewBox="0 0 520 280" role="img" aria-labelledby="${id}t ${id}d"><title id="${id}t">${esc(title)}</title><desc id="${id}d"></desc><g id="${id}g" ${SVGT}></g></svg></div>`;
 const ticks = (lo, hi, step) => { const out = []; for (let v = lo; v <= hi + 1e-9; v += step) out.push(Math.round(v * 1e6) / 1e6); return out; };
 const predictRow = (attr, opts, label = 'Your prediction') => `<p class="lab" aria-hidden="true">${esc(label)}</p>${chips(attr, opts, -1, label)}<p id="${attr}f" class="m81-why" aria-live="polite"></p>`;
 

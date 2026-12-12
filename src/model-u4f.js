@@ -31,7 +31,7 @@ function m47(host) {
       <div class="ctrl">${slider('m47b', 'higher temperature, T₂', 200, 1000, 10, T2)}</div>
       <div class="ctrl">${slider('m47e', 'activation energy, Eₐ', 2, 60, 0.5, Ea)}</div>
       <div class="m52-row"><p class="lab" aria-hidden="true">Magnify the vertical axis to see the tail</p>${chips('m47m', MAGNIFY.map(m => `× ${m}`), mi, 'Magnify the vertical axis')}</div>
-      <svg id="m47s" viewBox="0 0 520 280" role="img" aria-labelledby="m47st m47sd"><title id="m47st">Distribution of molecular translational energies at two temperatures, with the activation energy marked</title><desc id="m47sd"></desc><g id="m47g" font-family="Source Serif 4, Georgia, serif" font-size="13.5" fill="currentColor"></g></svg>
+      <div class="scroll fig-scroll"><svg id="m47s" viewBox="0 0 520 280" role="img" aria-labelledby="m47st m47sd"><title id="m47st">Distribution of molecular translational energies at two temperatures, with the activation energy marked</title><desc id="m47sd"></desc><g id="m47g" font-family="Source Serif 4, Georgia, serif" font-size="13.5" fill="currentColor"></g></svg></div>
       <div id="m47r" aria-live="polite"></div>
       <div id="m47d"></div>
       <details class="gb-assume"><summary>Arrhenius comparison (College)</summary><div id="m47x"></div></details>

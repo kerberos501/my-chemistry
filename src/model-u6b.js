@@ -128,9 +128,9 @@ function mountIonization(host, startMode) {
       <p id="m63v" class="gs-warn" aria-live="polite"></p>
       <div id="m63ice"></div>
       <p class="lab">Schematic tally (not a count of real molecules)</p>
-      <svg id="m63t" viewBox="0 0 520 120" role="img" aria-labelledby="m63tt"><title id="m63tt">Particle tally</title><g id="m63tg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m63t" viewBox="0 0 520 120" role="img" aria-labelledby="m63tt"><title id="m63tt">Particle tally</title><g id="m63tg" ${SVGT}></g></svg></div>
       <p class="lab">Percent ${mode === 'acid' ? 'ionized' : 'protonated'} against concentration</p>
-      <svg id="m63g" viewBox="0 0 520 260" role="img" aria-labelledby="m63gt"><title id="m63gt">Graph of percent ionized against concentration</title><g id="m63gg" ${SVGT}></g></svg>
+      <div class="scroll fig-scroll"><svg id="m63g" viewBox="0 0 520 260" role="img" aria-labelledby="m63gt"><title id="m63gt">Graph of percent ionized against concentration</title><g id="m63gg" ${SVGT}></g></svg></div>
       <div id="m63d"></div>
       <details class="gb-assume"><summary>What the model assumes</summary><ul>
         <li>Ideal solutions at 25 °C: concentrations in place of activities, with the book’s Kw = 1.0 × 10⁻¹⁴. “Full equilibrium” means the complete ideal charge and mass balance including water’s own ions (src/acidbase.js), not an activity-based thermodynamic treatment.</li>

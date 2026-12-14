@@ -39,7 +39,7 @@ main.innerHTML = `
   <p>The order of the lessons was worked out from the concepts each topic depends on: every concept is taught in the lesson where it is first needed, and every lesson lists what it builds on. A script (<code>tools/check.mjs</code>) checks that nothing is used before it is taught.</p>
   <p id="progress-note">Students can opt in to track their progress on supported activities. Progress is stored in the browser on that device. The feature requires no account.</p>
   <div class="stats"><div><b>${LESSONS.length}</b>lessons</div><div><b>${Object.keys(CONCEPTS).length}</b>key concepts</div></div>
-  <nav class="toc" aria-label="On this page"><a href="#progression">Progression</a><a href="#prior">Assumed knowledge</a><a href="#outside">Not yet in this book</a>${UNITS.map(u => `<a href="#notes-${u.id}">Part ${u.n} notes</a>`).join('')}</nav>
+  <nav class="toc" aria-label="On this page"><a href="#progression">Progression</a><a href="#prior">Assumed knowledge</a>${OUTSIDE.length ? '<a href="#outside">Not yet in this book</a>' : ''}${UNITS.map(u => `<a href="#notes-${u.id}">Part ${u.n} notes</a>`).join('')}</nav>
 
   <h2 id="progression">Progression</h2>
   <p>Read each row as: this lesson introduces these concepts and depends on those earlier lessons.</p>
@@ -50,9 +50,9 @@ main.innerHTML = `
   <ul>${Object.values(PRIOR).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
   <p>Natural logarithms are not assumed: lesson 4.5 introduces them where they are first used.</p>
 
-  <h2 id="outside">Not yet in this book</h2>
+  ${OUTSIDE.length ? `<h2 id="outside">Not yet in this book</h2>
   <p>The book does not teach the topics below yet. Those that belong to later lessons of Semester 2 are planned; the others are outside this course. The AP® topic codes listed with them are the author’s mapping to the AP® Chemistry Course and Exam Description (effective Fall 2024). College Board has not reviewed this mapping or this book; a class preparing for the AP® Chemistry Exam should check the current course description.</p>
-  <div class="scroll"><table><thead><tr><th>Topic</th><th>AP® Chemistry unit</th><th>Note</th></tr></thead><tbody>${OUTSIDE.map(o => `<tr><td>${esc(o.topic)}</td><td class="n">${esc(o.ap)}</td><td>${esc(o.note ?? '')}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Topic</th><th>AP® Chemistry unit</th><th>Note</th></tr></thead><tbody>${OUTSIDE.map(o => `<tr><td>${esc(o.topic)}</td><td class="n">${esc(o.ap)}</td><td>${esc(o.note ?? '')}</td></tr>`).join('')}</tbody></table></div>` : ''}
 
   ${notes}`;
 

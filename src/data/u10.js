@@ -497,7 +497,7 @@ export default {
         'Recognize when a density is not needed, such as when a given molarity is used directly in Π = iMRT.',
         'Choose a convenient basis for each conversion and keep full precision until the final answer.',
       ],
-      forward: [],
+      forward: ['freezingPointDepression', 'osmoticPressure'],
       traps: [
         'Dividing by the mass of solution instead of the mass of solvent when calculating molality.',
         'Using the density of water instead of the density of the solution to find its volume.',

@@ -36,6 +36,9 @@ export const FILES = {
   'model-u8e': () => import('./model-u8e.js').then(m => m.default),
   'model-u9a': () => import('./model-u9a.js').then(m => m.default),
   'model-u10a': () => import('./model-u10a.js').then(m => m.default),
+  'model-u11a': () => import('./model-u11a.js').then(m => m.default),
+  'model-u11b': () => import('./model-u11b.js').then(m => m.default),
+  'model-u11c': () => import('./model-u11c.js').then(m => m.default),
 };
 
 const lessons = (file, ids) => Object.fromEntries(ids.map(id => [id, file]));
@@ -74,6 +77,9 @@ export const BUILT = {
   ...lessons('model-u8e', ['8.6']),
   ...lessons('model-u9a', ['9.1', '9.2', '9.3']),
   ...lessons('model-u10a', ['10.1', '10.2', '10.3']),
+  ...lessons('model-u11a', ['11.1', '11.2']),
+  ...lessons('model-u11b', ['11.3', '11.4', '11.5', '11.6']),
+  ...lessons('model-u11c', ['11.7', '11.8', '11.9']),
 };
 
 /** The function that draws a lesson's model, or null if it has none. Each file is fetched once. */

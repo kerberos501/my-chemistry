@@ -85,7 +85,7 @@ export function reviewPage(book, r, focus, nav) {
   book.innerHTML = `<article class="spread single" data-u="${r.unit}"><div class="page cover">
       <p class="lesson-no">Review · ${r.questions.length} questions</p>
       <div class="rev-head"><h1 class="title" style="margin-bottom:0">${esc(r.title)}</h1><span class="score" id="score" aria-live="polite"></span></div>
-      <p style="max-width:44em">${esc(r.sub)}. Answer each question first, then show the working one step at a time. Every question links back to the lesson that teaches it. Your score is remembered on this device only.</p>
+      <p style="max-width:44em">${esc(r.sub.replace(/\.$/, ''))}. Answer each question first, then show the working one step at a time. Every question links back to the lesson that teaches it. Your score is remembered on this device only.</p>
       <p style="margin-top:10px"><button class="btn2 ghost sm" type="button" id="again">Clear my answers and start again</button></p>
       ${pilotScope ? '<div id="pilotHost"></div>' : ''}
       <div class="rev-list">${r.questions.map(q => card(q)).join('')}</div>

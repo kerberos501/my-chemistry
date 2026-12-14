@@ -13,6 +13,7 @@ const S = {
   '7.2': ['7.2 Covalent Bonding', '7-2-covalent-bonding'], '7.3': ['7.3 Lewis Symbols and Structures', '7-3-lewis-symbols-and-structures'], '7.4': ['7.4 Formal Charges and Resonance', '7-4-formal-charges-and-resonance'],
   '7.5': ['7.5 Strengths of Ionic and Covalent Bonds', '7-5-strengths-of-ionic-and-covalent-bonds'], '7.6': ['7.6 Molecular Structure and Polarity', '7-6-molecular-structure-and-polarity'],
   '8.2': ['8.2 Hybrid Atomic Orbitals', '8-2-hybrid-atomic-orbitals'], '8.3': ['8.3 Multiple Bonds', '8-3-multiple-bonds'], '8.4': ['8.4 Molecular Orbital Theory', '8-4-molecular-orbital-theory'],
+  '11.1': ['11.1 The Dissolution Process', '11-1-the-dissolution-process'], '11.3': ['11.3 Solubility', '11-3-solubility'], '11.4': ['11.4 Colligative Properties', '11-4-colligative-properties'],
   '10.1': ['10.1 Intermolecular Forces', '10-1-intermolecular-forces'], '10.6': ['10.6 Lattice Structures in Crystalline Solids', '10-6-lattice-structures-in-crystalline-solids'],
   '12.1': ['12.1 Chemical Reaction Rates', '12-1-chemical-reaction-rates'], '12.2': ['12.2 Factors Affecting Reaction Rates', '12-2-factors-affecting-reaction-rates'], '12.3': ['12.3 Rate Laws', '12-3-rate-laws'],
   '12.4': ['12.4 Integrated Rate Laws', '12-4-integrated-rate-laws'], '12.5': ['12.5 Collision Theory', '12-5-collision-theory'], '12.6': ['12.6 Reaction Mechanisms', '12-6-reaction-mechanisms'], '12.7': ['12.7 Catalysis', '12-7-catalysis'],
@@ -38,6 +39,7 @@ const MAP = {
   '8.1': '17.1', '8.2': '17.2', '8.3': '17.3', '8.4': '17.4', '8.5': '17.4', '8.6': '17.7',
   '9.1': '8.4', '9.2': '8.4', '9.3': '8.4',
   '10.1': '1.5', '10.2': '1.5', '10.3': '3.4',
+  '11.1': '11.1', '11.2': '11.3', '11.3': '11.4', '11.4': '11.4', '11.5': '11.4', '11.6': '11.4', '11.7': '11.4', '11.8': '11.4', '11.9': '11.4',
 };
 /** The OpenStax section to read alongside a lesson: { title, url }, or undefined. */
 export const readMore = id => (MAP[id] ? { title: S[MAP[id]][0], url: BASE + S[MAP[id]][1] } : undefined);

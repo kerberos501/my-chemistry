@@ -1,7 +1,8 @@
 import { SEMESTERS, UNITS, LESSONS, lessonById, GLOSSARY, CONCEPTS, EXAMS } from './data/index.js';
-import { esc, rich, store, checkAnswer, formatNumber, formatAnswer, ambiguousNote, figuresHint, inWords, listAnd, keepFocus } from './ui.js';
+import { esc, rich, store, checkAnswer, formatNumber, formatAnswer, ambiguousNote, figuresHint, inWords, keepFocus } from './ui.js';
 import { BUILT, loadModel } from './models.js';
 import { reviewById, reviewForUnit, practiceFor } from './data/review.js';
+import { examLegend } from './data/scope.js';
 import { reviewPage } from './review.js';
 import { readMore } from './data/openstax.js';
 import { SKETCH } from './sketches.js';
@@ -21,8 +22,7 @@ const markDone = id => { const d = done(); if (!d[id]) { d[id] = 1; store.set('d
 
 // The book describes itself from the course data, so adding a part or a semester needs no change here.
 const STRAP = `a chemistry book in ${inWords(UNITS.length)} parts`;
-const examName = e => (/^Exam\b/.test(e.title) ? e.title : `the ${e.title}`);
-const LEGEND = `Each part ends with one of the course exams: ${listAnd(UNITS.map(u => { const e = EXAMS.find(x => x.unit === u.id); return e ? `Part ${u.n} with ${examName(e)}` : null; }).filter(Boolean))}.`;
+const LEGEND = examLegend(UNITS, EXAMS, reviewForUnit);
 document.querySelector('.bar .mark span')?.replaceChildren(STRAP);
 
 function cover() {

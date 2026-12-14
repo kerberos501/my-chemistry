@@ -1,5 +1,6 @@
 // Course-level scope: each part's exam by title and broad topic, the mathematics the book assumes, and topics outside the course.
 // Nothing here describes individual exam items.
+import { listAnd } from '../ui.js';
 
 export const PRIOR = {
   ratio: 'Working with ratios and proportions',
@@ -23,11 +24,25 @@ export const EXAMS = [
   { id: 'E8', title: 'Exam 8', topic: 'Electrochemistry', unit: 'u8' },
   { id: 'E9', title: 'Part 9 Check', topic: 'Molecular orbital theory', unit: 'u9' },
   { id: 'E10', title: 'Part 10 Check', topic: 'Quantitative work and solution concentrations', unit: 'u10' },
+  { id: 'E11', title: 'Part 11 Check', topic: 'Solutions and colligative properties', unit: 'u11' },
 ];
+
+/** The contents line on the course exams. A part is paired with its exam once its review page is open; a part still
+ *  being written says only what students can open now, so the line never advertises a page that is not there. */
+export function examLegend(units, exams, reviewForUnit) {
+  const examName = e => (/^Exam\b/.test(e.title) ? e.title : `the ${e.title}`);
+  const paired = units.map(u => { const e = exams.find(x => x.unit === u.id); return e && reviewForUnit[u.id] ? `Part ${u.n} with ${examName(e)}` : null; }).filter(Boolean);
+  const open = units.filter(u => !reviewForUnit[u.id]).map(u => {
+    const e = exams.find(x => x.unit === u.id), ls = u.lessons;
+    const now = ls.length === 1 ? `lesson ${ls[0].id} is` : `lessons ${ls[0].id}–${ls.at(-1).id} are`;
+    return `Part ${u.n} is still being written: ${now} open now, and ${e ? `its review page and ${examName(e)} come` : 'its review page comes'} later.`;
+  });
+  return [`Each part ends with one of the course exams: ${listAnd(paired)}.`, ...open].join(' ');
+}
 
 /** Topics a full AP® Chemistry course (or a typical general chemistry course) includes that this course does not teach.
  *  Listed so the omission is a decision, not an accident. `codes` are the AP topic codes concerned; test/scope.test.mjs checks that none of
  *  them is taught in full (src/data/ced.js). */
-export const OUTSIDE = [
-  { topic: 'Colligative properties', ap: 'Outside the AP® course description (recorded exclusion 3.8)', codes: [], note: 'Listed because general chemistry courses often include them.' },
-];
+// Colligative properties left this list when Part 11 Batch 11B taught them (lessons 11.5–11.9); the list is now empty, and
+// teachers.html omits its "Not yet in this book" section while it stays empty.
+export const OUTSIDE = [];
